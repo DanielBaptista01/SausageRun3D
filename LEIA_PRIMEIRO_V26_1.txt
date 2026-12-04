@@ -1,0 +1,51 @@
+SAUSAGE RUN 3D — HOTFIX HUD V26.1 | UNITY 6.6
+
+OBJETIVO
+1. Remover o painel tecnico de debug que aparece no canto inferior esquerdo
+   (ex.: '[63 MOUSE] Aguardando entrada no bau | fonte=nenhuma').
+2. Tornar o HUD legivel, sem texto borrado/sobreposto e sem barra de missao inferior.
+
+O QUE FOI ALTERADO
+- Assets/_SausageRun3D/InGameV26/Scripts/SRCompactHudV26.cs
+  * Layout mais limpo: energia do Scooby no topo esquerdo e biscoitos/objetivo no topo central.
+  * Fontes 34/36/24, contraste maior, sombra discreta, mais espaco interno e pixelPerfect.
+  * Sem cartao inferior de missao, para liberar a visualizacao do corredor.
+  * Preserva leitura dos dados existentes do jogo, quando disponiveis.
+  * Esconde textos de telemetria UGUI reconhecidos e o fundo de painel correspondente quando seguro.
+  * Nao desliga componentes de gameplay nem flags de HUD essenciais.
+- Assets/_SausageRun3D/InGameV26/Editor/SRDebugOverlayCleanerV261.cs
+  * Diagnostica se o painel inferior vem de um script IMGUI (OnGUI).
+  * Procura marcadores fortes como '[63 MOUSE]' e 'Aguardando entrada no bau' nos scripts do projeto.
+  * Com confirmacao especifica do usuario, faz copia do .cs e insere bloqueio da exibicao
+    SOMENTE no metodo OnGUI do script identificado. Update, IA, fisica e demais metodos continuam.
+  * Nao altera script se nao houver correspondencia confiavel; neste caso, informe o caminho ao desenvolvedor.
+
+INSTALACAO
+1. Pare Play Mode e feche o Unity Editor.
+2. Faca copia de seguranca do projeto; especialmente do SRCompactHudV26.cs original.
+3. Extraia ZIP na raiz da pasta do projeto que contem Assets/, substituindo o script V26 existente.
+4. NAO apague arquivos .meta existentes.
+5. Abra Unity, aguarde compilacao. Entre em Play e verifique o novo HUD superior sem barra inferior.
+6. Se o painel inferior com '[63 MOUSE]' ainda estiver visivel, pare Play.
+7. Acesse Tools > Sausage Run 3D > Gameplay > 26.1 - Remover painel debug e melhorar HUD.
+8. Clique em 1 - DIAGNOSTICAR HUD E PAINEL INFERIOR.
+9. Se SR_InGameUI_V26 estiver na cena, clique em 2 - ATIVAR HUD V26.1 COM BACKUP DA CENA.
+10. Se o diagnostico identificar o script responsavel pelo texto [63 MOUSE],
+    confirme o arquivo correto e selecione 'Confirmo: ocultar a funcao OnGUI'.
+11. Clique em 3 - BACKUP + OCULTAR PAINEL DEBUG DO SCRIPT SELECIONADO.
+12. Aguarde compilar novamente; entre em Play. Verifique que debug desapareceu e que
+    botoes, interacoes, barra de energia e contador continuam funcionando.
+
+ATENCAO
+- O reparo do codigo em OnGUI afeta qualquer cena que utilize o mesmo componente e pode
+  esconder outros avisos criados pelo MESMO OnGUI. Revise o script encontrado no diagnostico
+  antes de confirmar. Ha backup .cs.txt em Assets/_SausageRun3D/InGameV26/BackupScriptsV261.
+- Se nenhum script corresponder, a ferramenta NAO altera scripts por tentativa. Pesquise
+  manualmente no projeto 'Aguardando entrada no bau' para identificar o texto original.
+- Este hotfix nao modifica a cena .unity diretamente nem corrige eventos de audio/movimento.
+- Uma fonte melhor (se o projeto contiver) pode ser atribuida no campo Readable Font
+  do componente SRCompactHudV26, sem necessidade de baixar fontes.
+
+VALIDACAO
+O ZIP e os textos de codigo passaram por verificacao estrutural automatica.
+Compilacao e testes de visibilidade in-game precisam ocorrer na Unity do usuario.

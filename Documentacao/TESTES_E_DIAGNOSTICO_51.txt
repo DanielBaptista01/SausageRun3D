@@ -1,0 +1,47 @@
+ETAPA 51 — DIAGNOSTICO E MATRIZ DE TESTES
+
+EVIDENCIA DISPONIVEL
+- Captura 20/11: partes marrons nas laterais da Game View e conteudo da sala
+  exposto a partir do corredor. Sintomas compativeis com camera sobreposta
+  ao modelo do Scooby e/or atravessando superfices.
+- Modelo Scooby base Blender fornecido em turnos anteriores: um Skinned Mesh
+  unico com rig. Nao foi alterado nem substituido no pacote 51.
+- Scene binaria .unity fornecida: nao foi possivel validar todos os componentes
+  em runtime nem compilar esta cena na Unity 6.6.
+
+CAUSAS QUE ESTA CORRECAO TRATA
+1) Camera pode ultrapassar collider ao se aproximar de superficie fina.
+2) Mesh Renderer pode nao ter Collider preciso (mesmo que seja visivel).
+3) Near Clip pode cortar o proximo poligono mostrando o outro lado.
+4) Camera pode atravessar propria superficie deformada do Scooby.
+5) Scripts 43/47/49 podem reposicionar a camera ou mudar a malha depois
+   de outros controladores.
+
+VALIDAR EM PLAY MODE NA UNITY (NAO EXECUTADO AQUI)
+[ ] Menus Sausage Run e Tools/Scooby mostram comando 51.
+[ ] Sem erros vermelhos de compilacao.
+[ ] Antes de APLICAR: posicao VERDE fica acima da testa REAL e atras do nariz.
+[ ] Corredor: aproximar de cada parede e virar em todos os angulos.
+[ ] Sala: encostar camera em sofa/TV/armario/rack e observar cantos.
+[ ] Em nenhum caso mostrar interior de modelos fechados com colliders adequados.
+[ ] Olhar para baixo: so superfices externas de Scooby, sem fragmentos.
+[ ] Frente: focinho verdadeiro visivel, sem orelhas artificiais.
+[ ] Cima/baixo/esquerda/direita: sem atravessamento da cabeca.
+[ ] Caminhada/agachamento/salto: camera segue head sem revelar interior.
+[ ] Mordida/arraste/baus: mecanicas originais inalteradas.
+[ ] Baú de esconderijo: camera especial continua funcionando, sem reset de controle.
+[ ] WASD: direcoes originais, sem alterar a gravidade, colisoes ou velocidade.
+[ ] Câmeras secundarias e Scene View: Scooby completo, sem malha recortada.
+[ ] Teste perto de malhas abertas/double-sided: revisar geometria e shader.
+[ ] Monitorar Editor Console para SR51 proxies criados/avisos.
+
+OBSERVACOES DE DESEMPENHO
+O custo de criar MeshColliders privados pode ser perceptivel em cenas grandes.
+Uma camada extra de colisao isolada NAO modifica fisica, mas usa memoria/CPU.
+O BakeMesh + reconstrução do MeshCollider do Scooby ocorre periodicamente;
+monitore o Profiler e aumente intervaloBakeCorpo se necessario.
+
+CRITERIO REAL DE ACEITE
+Nenhuma excecao de script nem penetracao nos testes de Play Mode acima.
+Nao afirmar '100% garantido' para geometria nao inspecionada ou materiais
+sem Back Face Culling. A integridade do ZIP NAO substitui testes Unity.

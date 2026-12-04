@@ -1,0 +1,47 @@
+{
+  "package": "Maria Unity Safe Integrator V17",
+  "unity_version": "6000.6.6f1",
+  "source_scene_reviewed": "implement_maria.unity (Unity 6 binary serialization)",
+  "includes_fbx": false,
+  "requires_model": "Maria_Modelo3D.fbx",
+  "required_animation_fbx": [
+    "Maria_Anim_Idle.fbx",
+    "Maria_Anim_Walk.fbx",
+    "Maria_Anim_Run.fbx",
+    "Maria_Anim_Search.fbx",
+    "Maria_Anim_Alert.fbx",
+    "Maria_Anim_Catch.fbx",
+    "Maria_Anim_CrouchEnter.fbx",
+    "Maria_Anim_CrouchHold.fbx",
+    "Maria_Anim_CrouchExit.fbx",
+    "Maria_Anim_Jump.fbx",
+    "Maria_Anim_Turn.fbx"
+  ],
+  "files": [
+    {
+      "path": "LEIA_PRIMEIRO_MARIA_UNITY_V17.txt",
+      "bytes": 4794,
+      "sha256": "c0a92131d580750b8674b3f2bd4ac5af6f2cac47f94a92ab9fcfab7a65dc2b3d"
+    },
+    {
+      "path": "Assets/_SausageRun3D/Editor/MariaV17/MariaUnityInstallerV17.cs",
+      "bytes": 38482,
+      "sha256": "c2fbb07082fbd6e455e338f2af86acce5b3dcb6277e1a0c306baa7acc3355a9c"
+    },
+    {
+      "path": "Assets/_SausageRun3D/MariaV17/Textures/Maria_character-3dModel-Bom_normal.png",
+      "bytes": 1615101,
+      "sha256": "538799562a2ff4efdc3065a26aa73ffb727257cccb5e8c88fdf657668b1a1b31"
+    },
+    {
+      "path": "Assets/_SausageRun3D/MariaV17/Textures/Maria_character-3dModel-Bom_basecolor.jpg",
+      "bytes": 682156,
+      "sha256": "e3d6746b98d402504365c5746b1f4fb819e44b2b76ca369c96636010b3b2a747"
+    },
+    {
+      "path": "Assets/_SausageRun3D/Scripts/Maria/MariaAnimationBridgeV17.cs",
+      "bytes": 3845,
+      "sha256": "5541b36b22804186b1ec5bbf71e129d6aee611d561f102e3013821586a74d889"
+    }
+  ]
+}

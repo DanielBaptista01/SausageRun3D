@@ -1,0 +1,7 @@
+V37 | 2026-11-29
+- Remove atraso de busca por menu ativo (V36): pre-bind em menus inativos.
+- Prioridade tardia e hook de render para impedir flash do menu antigo.
+- Graficos do menu fonte mantidos invisiveis desde que sao encontrados.
+- Recarregamento de cena: nao fecha primeiro ESC solicitado pelo jogador.
+- Quatro opcoes alinhadas nas mesmas colunas (rotulo, controle, valor).
+- Preservados cliques/sliders/teclas/musica/pause original.

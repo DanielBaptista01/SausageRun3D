@@ -1,0 +1,72 @@
+RELATORIO ETAPA 52 — INSPECAO E LIMITACOES
+
+FONTES INSPECIONADAS
+- Video "SausageRun3D - version_project ... 2026-11-20 19-58-50.mp4"
+  (aprox. 29 s): visao de fragmentos do modelo Scooby olhando para baixo,
+  mais notavel por volta dos 12 s e 27 s; cenario continua visivel.
+- Scripts da Etapa 51 (.zip) entregues na conversa:
+  SausageRun51SuperficiesExternas.cs e SR51ProtecaoSuperficiesCamera.cs.
+- Cena Unity `version_project.unity` binaria (NAO equivale a pasta do projeto).
+- Arquivos `Scooby_SausageRun_Base.blend` (.blend comprimido por zstd).
+
+EVIDENCIAS DA IMPLEMENTACAO ANTERIOR
+- O instalador 51 pode deslocar a camera para uma ancora incorreta.
+- O runtime 51 reduz o Near Clip a 0.012, sem proteger todo o retangulo
+  do plano de corte.
+- A malha do corpo era atualizada a cada 0.15s, podendo nao coincidir
+  com o frame de animacao da camera.
+- Alguns objetos com MeshRenderer poderiam nao ter proxies de colisao.
+- Quando a camera entrava em geometria, os recortes e as proximidades
+  nao garantiam oclusao continua das superficies.
+
+ARQUITETURA ETAPA 52
+- Uma cena Unity separada de Physics3D, invisivel ao jogo normal.
+- Proxies com colisao dos dois lados dos triangulos para static MeshRenderer.
+- Proxies atualizados por BakeMesh para SkinnedMeshRenderer, incluindo Scooby.
+- SphereCast varrendo DA ULTIMA POSICAO VALIDA para a nova, antes do rendering.
+- Esfera de protecao envolve o frustum na projecao Near Clip.
+- Calibracao ocular obrigatoria a partir de triângulos do Head da malha real.
+- Fallback visual de seguranca quando posicao da camera nao e valida.
+- Menu de instalacao em assembly.Editor propria; runtime em assembly.Runtime.
+- Nao altera meshes, shaders, rigs, colliders de jogo, Rigidbody ou WASD.
+
+LIMITACOES CONHECIDAS (NAO DECLARAR GARANTIA ABSOLUTA)
+A) Modelos com faces abertas, invertidas, falta de espessura, malha
+   degenerada ou shader Cull Off podem exibir visual incorreto mesmo que
+   a lente nao cruze triangulos. Reparo exige mesh/material real.
+B) Proxies so cobrem objetos que foram encontrados. A auditoria e o
+   indicador mostram quando houve malhas sem leitura/proxy.
+C) O calculo de olho e valido para a pose de Editor; deve ser inspecionado
+   nas animacoes, saltos, agachamento e movimento de cabeça.
+D) BakeMesh e MeshCollider em cada frame podem custar CPU. Em cenas grandes,
+   use Profiling de Physics e CPU no Unity e reduza raioInspecao.
+E) BAUS: o controle de camera especial exige integracao explicita com
+   o script existente, se a deteccao automatica falhar.
+F) O projeto completo (Assets, Packages, ProjectSettings) nao foi enviado;
+   nao podemos compilar esta etapa no mesmo ambiente Unity do jogador.
+G) Mover uma lente sem atravessar superficies nao substitui a necessidade
+   de um viewmodel proprio, topologicamente fechado, se o Scooby completo
+   exibir orelhas/patas distorcidas em primeira pessoa.
+
+TESTES DE ACEITACAO EM UNITY (NAO REALIZADOS AQUI)
+[ ] Camera fica dentro do corredor e da sala; nao volta a mostrar apenas skybox.
+[ ] Focinho visivel de maneira externa, sem ser cortado pelo Near Clip.
+[ ] Ao olhar para baixo, peitoral e patas se conectam visualmente sem interior.
+[ ] Olhando para cima/lados, sem orelhas triangulares gigantes.
+[ ] Aproximar-se de parede pelo lado frontal, lateral e traseiro.
+[ ] Aproximar de sofa, mesa, TV, armario, estantes e prateleiras.
+[ ] Percorrer lados de objetos penduraveis e objetos mordiveis.
+[ ] Testar colliders de geometria aberta com proxy e verificar Console.
+[ ] Maria e outros SkinnedMeshRenderers em movimento.
+[ ] Entrar/esconder/sair de baus, inclusive reposicionados e escalados.
+[ ] Respawn depois de ser pego pela Maria.
+[ ] Controlar WASD, mouse, salto, agachamento, escalada e mordida.
+[ ] Performance de BakeMesh + MeshCollider em computador-alvo.
+[ ] Confirmar que 'sem proxy' permanece 0 perto dos objetos.
+[ ] Confirmar Console sem erros e Save/Reload da cena.
+
+VERIFICADO FORA DA UNITY
+[OK] ZIP foi criado, arquivos revisados e referencias de menu registradas.
+[OK] Nao sao alterados os arquivos de scripts de movimento/fisica existentes.
+[OK] Backup automatico projetado no instalador.
+[PENDENTE] Compilacao no Unity 6000.6.6f1 e TODOS os testes in-game.

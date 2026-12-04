@@ -1,0 +1,81 @@
+SAUSAGE RUN 3D — CORRECAO HUD V29.4 | UNITY 6.6 (6000.6.6f1)
+===============================================================
+OBJETIVO EXCLUSIVO: corrigir brilho verde indevido do G/Agarrar e recuperar
+aviso "ESPAÇO + Q — Pendurar". NAO altera teclas, fisica, IA ou animacoes.
+
+CAUSA ENCONTRADA
+- A V29.3 coloria G usando proximidade de ate 1.25 m ao movel, sem exigir
+  contato do corpo de Scooby com a superficie do movel.
+- A V29.2 deixava o aviso de pendurar invisivel quando ScoobyPendurar nao
+  fornecia um bool/callback que pudesse ser lido. Nessa situacao, o
+  fallback de proximidade ficava DESLIGADO.
+
+ARQUIVOS SUBSTITUIDOS (sem novos arquivos .meta)
+- Assets/_SausageRun3D/GameFixV29/HangHUDV291/Runtime/SRHangHintV291.cs
+- Assets/_SausageRun3D/GameFixV29/HangHUDV293/Runtime/SRGrabPromptReadyFxV293.cs
+- Assets/_SausageRun3D/InGameV27/Scripts/SRHUDPromptSourceV27.cs
+- Assets/_SausageRun3D/InGameV27/OnGUIBridgeV273/Runtime/SRCanvasGuiBridgeV273.cs
+
+ARQUIVOS NOVOS
+- Assets/_SausageRun3D/GameFixV29/HangHUDV294/Runtime/SRGrabPhysicalContactV294.cs
+- Assets/_SausageRun3D/GameFixV29/HangHUDV294/Editor/SRInteractionHUDInstallerV294.cs
+
+INSTALACAO
+1. PARE o Play. Feche a Unity. Faca backup do projeto INTEIRO.
+2. Extraia o ZIP na raiz da pasta do projeto (pasta que contem Assets,
+   Packages e ProjectSettings). Confirme substituicao dos 4 arquivos .cs
+   existentes; preserve TODOS os .meta anteriores.
+3. Abra a Unity 6.6 e sua CENA JOGAVEL REAL (NAO a cena do menu).
+4. Menu Tools > Sausage Run 3D > Gameplay >
+   29.4 - Corrigir verde G + exibir Espaco Q.
+5. Clique 1 - DIAGNOSTICAR. Confira SCOOBY, HUD V27,
+   ScoobyPendurar, marcadores BordaPenduravel, e corpo com colisor.
+6. Clique 2 - BACKUP + APLICAR HUD V29.4.
+   O instalador salva copia da cena em HangHUDV294/SceneBackups.
+7. Em Play: abra ferramenta e clique 3 - VALIDAR no momento em que Scooby
+   esta LONGE, ENCOSTANDO LATERALMENTE e EM CIMA do movel.
+8. Para verificar APENAS que o cartão ESPAÇO+Q pode ser desenhado,
+   use 4 - PREVISUALIZAR por 2 segundos EM PLAY (teste visual, nao altera input).
+9. Em jogo normal, confirme que o aviso ocorre junto a uma borda valida.
+
+REGRAS DO G
+- O brilho verde exige contato entre Collider do corpo e Collider do movel
+  arrastavel, margem aproximada de 4.5 cm (ajustavel 0.5 a 7.5 cm).
+- Se Scooby estiver em cima do movel OU de outro objeto acima do topo do
+  movel arrastavel, bloqueia o brilho/aviso via V27.7.
+- G do aviso dedicado V27 fica oculto se o contato nao existir.
+- No OnGUI convertido, a exibicao de "Agarrar" tambem exige contato.
+- A logica original que EXECUTA o agarrar nao foi alterada; isto corrige
+  apenas indicadores visuais. O bloqueio fisico do arrasto continua V27.7.
+
+REGRAS DO PENDURAR
+- Prioridade: (1) evento explícito ReportHangAvailability(true/false),
+  (2) bool de disponibilidade REAL no ScoobyPendurar,
+  (3) SE NENHUM bool for encontrado, borda BordaPenduravel a curta
+  distancia 3D, padrao 0.75m (estimativa conservadora).
+- Um bool REAL explicitamente false NÃO é substituido por proximidade.
+- A combinacao exibida e ESPACO + Q, mas a atualizacao NAO MUDA input.
+- Enquanto pendurado, o painel horizontal com A/D, W, S, ESPACO continua.
+- Para identificacao 100% igual ao alcance real, conecte
+  SRHangHintV291.ReportHangAvailability(bool) aos callbacks originais de
+  ScoobyPendurar; fonte desconhecida nao pode ser inferida da cena binaria.
+
+PROVA EM PLAY
+- G longe: glow.readyNow = false; nenhum cartao verde.
+- G encostado lateral: glow.readyNow = true APENAS se houver aviso G valido.
+- Em cima do movel: false.
+- HUD pendurar: hang.promptVisible = true apenas com flag real ou
+  proximidade conservadora de marcador; hang.eligibilitySource explica.
+- Se o TESTE VISUAL mostra ESPACO+Q mas o jogo nao, falta
+  permissao real ou posicionamento do marcador (nao defeito de Canvas).
+
+REVERSAO
+- Feche a Unity, restaure os quatro scripts dos backups do projeto.
+- Exclua os dois scripts NOVOS V29.4 somente depois de restaurar os
+  quatro anteriores, para evitar referencias de compilacao.
+- Recupere a cena *.unity em HangHUDV294/SceneBackups se ja foi instalada.
+
+LIMITES DE VALIDACAO
+- Integridade ZIP e checagem lexica/estrutural dos .cs: OK.
+- Compilacao completa em Unity 6.6 e testes dinamicos: NAO REALIZADOS neste
+  ambiente; sao necessarios no seu projeto.

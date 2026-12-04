@@ -1,0 +1,8 @@
+V23.8.0 - CORRECAO DOS QUATRO SONS DE GAMEPLAY
+- Resolve nome do objetivo SR38D_CasinhaObjetivo diferente da busca V23.7.
+- Reproduz audio por fonte separada com logs de eventos confirmados.
+- Observa desativacao de Renderer/Collider e contadores/flags observaveis.
+- Adiciona API publica para chamadas do gameplay no sucesso real.
+- Evita duplicacao: desabilita os watchers V237 apenas de eventos de coleta/captura/vitoria.
+- Reversao restaura status antigo dos watchers.
+- Preserva todo o audio V23.6, modelos, musica, animacoes, IA e fisica.

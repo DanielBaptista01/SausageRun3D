@@ -31,6 +31,7 @@ public class ScoobyEscalada : MonoBehaviour
 
     private CharacterController controlador;
     private ScoobyController movimento;
+    private ScoobyPendurar pendurar;
     private bool escalando;
 
     public Collider[] ObjetosEscalaveisExtras
@@ -43,11 +44,13 @@ public class ScoobyEscalada : MonoBehaviour
     {
         controlador = GetComponent<CharacterController>();
         movimento = GetComponent<ScoobyController>();
+        pendurar = GetComponent<ScoobyPendurar>();
     }
 
     private void Update()
     {
-        if (escalando || Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame)
+        if (escalando || (pendurar != null && pendurar.EstaPendurado) ||
+            Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame)
             return;
 
         if (movimento == null)

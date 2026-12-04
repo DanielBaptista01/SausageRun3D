@@ -1,0 +1,384 @@
+using System;
+using UnityEngine;
+using UnityEngine.Rendering;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
+
+namespace SausageRun61
+{
+    /// <summary>
+    /// Correção 62R: restaurar o olhar da 61 e remover bloqueio de foco da 61B.
+    /// Substitui SR61VisaoBauAberto sem criar um terceiro controlador.
+    /// Não cria um segundo controlador. Tampa, escuro fechado, saída, IA e movimento seguem
+    /// sob responsabilidade do BauTesouroEsconderijo original.
+    /// </summary>
+    [RequireComponent(typeof(Camera))]
+    [DisallowMultipleComponent]
+    [DefaultExecutionOrder(32000)]
+    public sealed class SR61VisaoBauAberto : MonoBehaviour
+    {
+        public Transform scooby;
+        public Camera cameraDosOlhos;
+
+        [Header("Olhar - somente com a tampa aberta")]
+        [Range(0.02f, 0.40f)] public float sensibilidadeNovoInput = 0.115f;
+        [Range(0.10f, 5f)] public float sensibilidadeInputLegado = 1.25f;
+        [Range(45f, 170f)] public float limiteHorizontal = 110f;
+        [Range(20f, 85f)] public float limiteVertical = 65f;
+        public bool orientarScoobyParaEntrada = true;
+        public bool capturarCursorEnquantoAberto = true;
+        public bool logDiagnostico = true;
+
+        public SR61BauOrientacao BauAtual { get { return bauAtual; } }
+        public bool ModoVisaoAberta { get { return aberto; } }
+        public bool EstaEscondidoEmBau { get { return bauAtual != null && bauAtual.ScoobyEstaDentro(scooby); } }
+        public string DiagnosticoMouse { get { return diagnosticoMouse; } }
+        public Vector2 UltimoDeltaMouse { get { return ultimoDeltaMouse; } }
+        public int QuadrosComMouse { get { return quadrosComMouse; } }
+        public Vector2 AngulosOlhar { get { return new Vector2(yaw, pitch); } }
+        public bool CameraTemFoco { get { return JanelaDeJogoComFoco(); } }
+        public string FonteMouse { get { return fonteMouse; } }
+        public string StatusAcao { get { return statusAcao; } }
+
+        private SR61BauOrientacao[] baus = new SR61BauOrientacao[0];
+        private SR61BauOrientacao bauAtual;
+        private bool aberto;
+        private float yaw, pitch;
+        private Vector3 posicaoAlvo;
+        private Quaternion rotacaoBase;
+        private bool baseValida;
+        private bool capturouCursor;
+        private CursorLockMode cursorOriginal;
+        private bool cursorOriginalVisivel;
+        private float proximaDescoberta;
+        private string ultimaFalha;
+        private Vector2 deltaAcumulado;
+        private Vector2 ultimoDeltaMouse;
+        private int quadrosComMouse;
+        private string fonteMouse = "nenhuma";
+        private string diagnosticoMouse = "Aguardando entrada no bau";
+        private string statusAcao = "Input System nao disponivel";
+        private bool cursorDesbloqueadoPosicaoValida;
+        private Vector2 ultimaPosicaoCursor;
+#if ENABLE_INPUT_SYSTEM
+        private InputAction acaoOlhar;
+        private Vector2 deltaAcaoPendente;
+#endif
+
+        private void Awake()
+        {
+            if (!cameraDosOlhos) cameraDosOlhos = GetComponent<Camera>();
+            Descobrir();
+        }
+
+        private void OnEnable()
+        {
+            RenderPipelineManager.beginCameraRendering += AntesDeRenderizarSRP;
+            Camera.onPreCull += AntesDeRenderizarBuiltin;
+#if ENABLE_INPUT_SYSTEM
+            acaoOlhar = new InputAction("SR61B_MouseBau", InputActionType.PassThrough, "<Mouse>/delta");
+            acaoOlhar.performed += ReceberAcaoOlhar;
+            statusAcao = "Criada, aguardando tampa aberta";
+#endif
+        }
+
+        private void OnDisable()
+        {
+            RenderPipelineManager.beginCameraRendering -= AntesDeRenderizarSRP;
+            Camera.onPreCull -= AntesDeRenderizarBuiltin;
+            FinalizarOlharAberto();
+#if ENABLE_INPUT_SYSTEM
+            if (acaoOlhar != null)
+            {
+                acaoOlhar.performed -= ReceberAcaoOlhar;
+                acaoOlhar.Disable();
+                acaoOlhar.Dispose();
+                acaoOlhar = null;
+            }
+#endif
+            bauAtual = null;
+            baseValida = false;
+        }
+
+        private void Descobrir()
+        {
+            baus = FindObjectsByType<SR61BauOrientacao>(FindObjectsSortMode.None);
+            proximaDescoberta = Time.unscaledTime + 3f;
+        }
+
+        private void AtualizarBauAtivo()
+        {
+            if (Time.unscaledTime >= proximaDescoberta) Descobrir();
+            SR61BauOrientacao candidato = null;
+            float menor = float.MaxValue;
+            foreach (SR61BauOrientacao b in baus)
+            {
+                if (!b || !b.enabled || !b.gameObject.activeInHierarchy || !b.ScoobyEstaDentro(scooby)) continue;
+                float d = b.pontoInterior ? (scooby.position - b.pontoInterior.position).sqrMagnitude : float.PositiveInfinity;
+                if (d < menor) { menor = d; candidato = b; }
+            }
+            if (candidato == bauAtual) return;
+            FinalizarOlharAberto();
+            bauAtual = candidato;
+            yaw = pitch = 0f;
+            baseValida = false;
+            if (logDiagnostico) Debug.Log("[SR61B] Bau atual: " + (bauAtual ? bauAtual.name : "nenhum"), this);
+        }
+
+        private bool JanelaDeJogoComFoco()
+        {
+            // 62R: NUNCA consultar EditorWindow.focusedWindow. No modo Play Focused,
+            // ele pode apontar para Inspector, janela de jogo destacada ou ser null
+            // mesmo quando o mouse esta se movendo na aba Game.
+            // O Input System nao precisa dessa verificacao para coletar delta.
+            return Application.isFocused || Cursor.lockState == CursorLockMode.Locked;
+        }
+
+#if ENABLE_INPUT_SYSTEM
+        private void ReceberAcaoOlhar(InputAction.CallbackContext contexto)
+        {
+            if (!aberto) return;
+            Vector2 delta = contexto.ReadValue<Vector2>();
+            if (delta.sqrMagnitude > 0.000001f)
+                deltaAcaoPendente += delta; // Acumula mesmo se Input System atualizar no FixedUpdate.
+        }
+#endif
+
+        private void IniciarOlharAberto()
+        {
+            aberto = true;
+            yaw = pitch = 0f;
+            deltaAcumulado = Vector2.zero;
+            cursorDesbloqueadoPosicaoValida = false;
+            quadrosComMouse = 0;
+            fonteMouse = "aguardando movimento";
+#if ENABLE_INPUT_SYSTEM
+            deltaAcaoPendente = Vector2.zero;
+            if (acaoOlhar != null && !acaoOlhar.enabled) acaoOlhar.Enable();
+            statusAcao = acaoOlhar != null ? "Acao independente ATIVA" : "Acao nao criada";
+#endif
+            CapturarCursor();
+            if (logDiagnostico) Debug.Log("[SR61B] Tampa aberta: InputAction do bau habilitada.", this);
+        }
+
+        private void FinalizarOlharAberto()
+        {
+            aberto = false;
+            deltaAcumulado = Vector2.zero;
+            ultimoDeltaMouse = Vector2.zero;
+            cursorDesbloqueadoPosicaoValida = false;
+#if ENABLE_INPUT_SYSTEM
+            deltaAcaoPendente = Vector2.zero;
+            if (acaoOlhar != null && acaoOlhar.enabled) acaoOlhar.Disable();
+            statusAcao = "Acao desativada (fora do bau aberto)";
+#endif
+            LiberarCursor();
+        }
+
+        private string fonteTampa = "nao detectada";
+
+        private void SincronizarEstadoAberto()
+        {
+            if (!bauAtual) return;
+            bool abrir = bauAtual.TampaAbertaConfiavel(out fonteTampa);
+            if (abrir && !aberto) IniciarOlharAberto();
+            else if (!abrir && aberto) FinalizarOlharAberto();
+        }
+
+        // Mantemos a leitura no Update, mas a ação de entrada é independente do PlayerInput
+        // e permanece habilitada mesmo que a mecânica original desative seu mapa de ações.
+        private void Update()
+        {
+            if (!Application.isPlaying) return;
+            AtualizarBauAtivo();
+            SincronizarEstadoAberto();
+            if (!aberto || !bauAtual) return;
+            // 62R: ler mouse independentemente do foco relatado pelo Editor.
+            // O SO/Unity devolve delta=0 quando nao existe movimento para a Game View.
+            // A verificacao antiga descartava eventos validos durante Play Focused.
+            if (JanelaDeJogoComFoco()) GarantirCursor();
+            Vector2 movimento = Vector2.zero;
+            string origem = "sem delta";
+#if ENABLE_INPUT_SYSTEM
+            if (deltaAcaoPendente.sqrMagnitude > 0.000001f)
+            {
+                movimento = deltaAcaoPendente * sensibilidadeNovoInput;
+                origem = "InputAction independente <Mouse>/delta";
+            }
+            else if (Mouse.current != null)
+            {
+                Vector2 d = Mouse.current.delta.ReadValue();
+                if (d.sqrMagnitude > 0.000001f)
+                {
+                    movimento = d * sensibilidadeNovoInput;
+                    origem = "Mouse.current.delta";
+                }
+            }
+            deltaAcaoPendente = Vector2.zero;
+#endif
+#if ENABLE_LEGACY_INPUT_MANAGER
+            if (movimento.sqrMagnitude < 0.000001f)
+            {
+                try
+                {
+                    // Unity 6: delta de posicao funciona com CursorLockMode.Locked.
+                    Vector3 raw = Input.mousePositionDelta;
+                    if (raw.sqrMagnitude > 0.000001f)
+                    {
+                        movimento = new Vector2(raw.x, raw.y) * sensibilidadeNovoInput;
+                        origem = "Input.mousePositionDelta (Unity 6)";
+                    }
+                    else
+                    {
+                        Vector2 eixos = new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y"));
+                        if (eixos.sqrMagnitude > 0.000001f)
+                        {
+                            movimento = eixos * sensibilidadeInputLegado;
+                            origem = "Input.GetAxisRaw";
+                        }
+                    }
+                }
+                catch (Exception) { /* Entrada Legacy desabilitada: ação independente continua. */ }
+            }
+#endif
+            // Último recurso: posição absoluta APENAS quando cursor não está travado.
+            // Quando Locked, a posição fica no centro da tela e NÃO mede movimento.
+            if (movimento.sqrMagnitude < 0.000001f && Cursor.lockState != CursorLockMode.Locked)
+            {
+                Vector2 pos = Vector2.zero;
+                bool valida = false;
+#if ENABLE_INPUT_SYSTEM
+                if (Mouse.current != null) { pos = Mouse.current.position.ReadValue(); valida = true; }
+#endif
+#if ENABLE_LEGACY_INPUT_MANAGER
+                if (!valida) { Vector3 p = Input.mousePosition; pos = new Vector2(p.x, p.y); valida = true; }
+#endif
+                if (valida && cursorDesbloqueadoPosicaoValida)
+                {
+                    Vector2 d = pos - ultimaPosicaoCursor;
+                    if (d.sqrMagnitude > 0.000001f)
+                    {
+                        movimento = d * sensibilidadeNovoInput;
+                        origem = "posicao cursor (fallback)";
+                    }
+                }
+                ultimaPosicaoCursor = pos;
+                cursorDesbloqueadoPosicaoValida = valida;
+            }
+            else if (Cursor.lockState == CursorLockMode.Locked) cursorDesbloqueadoPosicaoValida = false;
+
+            if (movimento.sqrMagnitude > 0.000001f)
+            {
+                // Limite por frame impede salto de camera ao recuperar foco.
+                movimento = Vector2.ClampMagnitude(movimento, 35f);
+                deltaAcumulado += movimento;
+                ultimoDeltaMouse = movimento;
+                fonteMouse = origem;
+                quadrosComMouse++;
+                diagnosticoMouse = "OK: delta recebido por " + origem;
+            }
+            else
+            {
+                ultimoDeltaMouse = Vector2.zero;
+                diagnosticoMouse = "Sem delta. Clique em GAME e mova o mouse. Cursor=" + Cursor.lockState;
+            }
+        }
+
+        private void OnApplicationFocus(bool foco)
+        {
+            if (!foco) { deltaAcumulado = Vector2.zero; cursorDesbloqueadoPosicaoValida = false; }
+            else if (aberto) GarantirCursor();
+        }
+
+        private void LateUpdate()
+        {
+            if (!Application.isPlaying || !cameraDosOlhos || !scooby) return;
+            AtualizarBauAtivo();
+            if (!bauAtual) return;
+            if (!bauAtual.CalcularPose(out posicaoAlvo, out rotacaoBase, out string motivo))
+            {
+                baseValida = false;
+                FinalizarOlharAberto();
+                if (ultimaFalha != motivo)
+                {
+                    ultimaFalha = motivo;
+                    Debug.LogWarning("[SR61B] " + bauAtual.name + ": " + motivo, bauAtual);
+                }
+                return;
+            }
+            baseValida = true;
+            if (orientarScoobyParaEntrada) scooby.rotation = rotacaoBase;
+            SincronizarEstadoAberto();
+            if (!aberto) return; // Fechado: escuridao original.
+            if (JanelaDeJogoComFoco()) GarantirCursor();
+            Vector2 delta = deltaAcumulado;
+            deltaAcumulado = Vector2.zero;
+            yaw = Mathf.Clamp(yaw + delta.x, -limiteHorizontal, limiteHorizontal);
+            pitch = Mathf.Clamp(pitch - delta.y, -limiteVertical, limiteVertical);
+            AplicarPose();
+        }
+
+        private void AplicarPose()
+        {
+            if (!aberto || !baseValida || !cameraDosOlhos) return;
+            cameraDosOlhos.transform.SetPositionAndRotation(posicaoAlvo,
+                rotacaoBase * Quaternion.Euler(pitch, yaw, 0f));
+        }
+        private void AntesDeRenderizarSRP(ScriptableRenderContext ctx, Camera cam)
+        {
+            if (cam == cameraDosOlhos) AplicarPose();
+        }
+        private void AntesDeRenderizarBuiltin(Camera cam)
+        {
+            if (cam == cameraDosOlhos) AplicarPose();
+        }
+
+        private void CapturarCursor()
+        {
+            if (!capturarCursorEnquantoAberto || capturouCursor) return;
+            cursorOriginal = Cursor.lockState;
+            cursorOriginalVisivel = Cursor.visible;
+            capturouCursor = true;
+            GarantirCursor();
+        }
+        private void GarantirCursor()
+        {
+            if (!capturarCursorEnquantoAberto || !aberto || !JanelaDeJogoComFoco()) return;
+            if (!capturouCursor)
+            {
+                cursorOriginal = Cursor.lockState;
+                cursorOriginalVisivel = Cursor.visible;
+                capturouCursor = true;
+            }
+            if (Cursor.lockState != CursorLockMode.Locked) Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+        private void LiberarCursor()
+        {
+            if (!capturouCursor) return;
+            Cursor.lockState = cursorOriginal;
+            Cursor.visible = cursorOriginalVisivel;
+            capturouCursor = false;
+        }
+#if UNITY_EDITOR
+        private void OnGUI()
+        {
+            if (!Application.isPlaying || !logDiagnostico) return;
+            const float altura = 65f;
+            float largura = Mathf.Max(280f, Mathf.Min(760f, Screen.width - 18f));
+            Rect fundo = new Rect(9f, Screen.height - altura - 10f, largura, altura);
+            GUI.Box(fundo, "");
+            GUI.Label(new Rect(fundo.x + 6f, fundo.y + 3f, fundo.width - 12f, 20f),
+                "[63 MOUSE] " + diagnosticoMouse + " | fonte=" + fonteMouse);
+            GUI.Label(new Rect(fundo.x + 6f, fundo.y + 23f, fundo.width - 12f, 20f),
+                "yaw=" + yaw.ToString("F1") + " pitch=" + pitch.ToString("F1") +
+                " amostras=" + quadrosComMouse + " foco=" + JanelaDeJogoComFoco() +
+                " aberto61=" + aberto);
+            GUI.Label(new Rect(fundo.x + 6f, fundo.y + 43f, fundo.width - 12f, 19f),
+                "bau=" + (bauAtual ? bauAtual.name : "NAO DETECTADO") +
+                " | tampa=" + fonteTampa + " | " + statusAcao);
+        }
+#endif
+    }
+}

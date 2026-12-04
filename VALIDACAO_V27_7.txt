@@ -1,0 +1,7 @@
+VALIDACAO ESTATICA V27.7
+- Marcadores antigos e APIs preservados para referencia de componentes Unity.
+- Codigo V27.7 inclui bloqueio de altura e distancia 3D para prompts.
+- Codigo V27.6 foi atualizado sem remover membros serializados existentes.
+- Instalacao faz backup da cena antes de alterar componentes, e backup do C# antes de patch opcional.
+- Verificacao de integridade ZIP e consistencia do pacote executada no ambiente de geracao.
+- A execucao da Unity 6.6 e a compilacao no projeto final nao foram realizadas aqui.

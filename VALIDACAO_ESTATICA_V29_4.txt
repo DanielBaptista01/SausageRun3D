@@ -1,0 +1,9 @@
+V29.4 - Analise lexica de 6 scripts C#; nao substitui compilacao Unity.
+OK - Assets/_SausageRun3D/InGameV27/Scripts/SRHUDPromptSourceV27.cs (100 linhas)
+OK - Assets/_SausageRun3D/InGameV27/OnGUIBridgeV273/Runtime/SRCanvasGuiBridgeV273.cs (381 linhas)
+OK - Assets/_SausageRun3D/GameFixV29/HangHUDV293/Runtime/SRGrabPromptReadyFxV293.cs (216 linhas)
+OK - Assets/_SausageRun3D/GameFixV29/HangHUDV294/Runtime/SRGrabPhysicalContactV294.cs (123 linhas)
+OK - Assets/_SausageRun3D/GameFixV29/HangHUDV294/Editor/SRInteractionHUDInstallerV294.cs (270 linhas)
+OK - Assets/_SausageRun3D/GameFixV29/HangHUDV291/Runtime/SRHangHintV291.cs (641 linhas)
+
+Nao houve compilacao/play test Unity.

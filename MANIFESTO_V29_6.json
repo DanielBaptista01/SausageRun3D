@@ -1,0 +1,18 @@
+{
+  "name": "Sausage Run 3D HUD V29.6",
+  "engine": "Unity 6.6",
+  "files": [
+    {
+      "path": "Assets/_SausageRun3D/GameFixV29/HangHUDV293/Runtime/SRGrabPromptReadyFxV293.cs",
+      "sha256": "084d9fcd25d0289ba2d4264c3f4a954d9ad3672eb0a9f0454544e3ce92e3fbce"
+    },
+    {
+      "path": "Assets/_SausageRun3D/GameFixV29/HangHUDV296/Editor/SRGrabGlowInstallerV296.cs",
+      "sha256": "e92346761c8cd2aeac2cda469b93ae7eff688653ffd2a20549a41194757ea196"
+    },
+    {
+      "path": "LEIA_PRIMEIRO_V29_6.txt",
+      "sha256": "0f18307ed2e22331608abbd7d4b67ed09bf167eec520f922a79ecc7ba84f77a0"
+    }
+  ]
+}

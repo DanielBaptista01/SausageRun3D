@@ -1,0 +1,60 @@
+SAUSAGE RUN 3D - V27.6 | NAO ARRASTAR OBJETOS ESTANDO EM CIMA
+Unity 6.6 (6000.6.6f1) / Windows / Input System novo
+
+PROBLEMA
+A V27.5 escondia o prompt e tinha um guard de inicio, mas a acao ainda era
+possivel caso o handler antigo de arrasto nao tivesse recebido o hook C#.
+Outra falha possivel era o marcador estar no objeto errado / sem collider
+superior, fazendo o guard entender que Scooby nao esta sobre o movel.
+
+SOLUCAO V27.6 (DUAS CAMADAS)
+A) Um teste de apoio real (pes x topo + colisor fisico) atualiza o guard
+   V27.5 e oculta o aviso G - AGARRAR / ARRASTAR quando nao aplicavel.
+B) Uma barreira POR MOVEL bloqueia o deslocamento enquanto o jogador esta
+   apoiado no topo, mesmo quando scripts antigos tentam alterar Transform ou
+   Rigidbody. Ela preserva e restaura as constraints fisicas originais.
+   Ao descer, o movel fica liberado automaticamente para arrasto lateral.
+
+Instalacao
+1. Saia do Play Mode e FACA BACKUP do projeto.
+2. Feche a Unity.
+3. Extraia este ZIP na RAIZ do projeto, mantendo os .meta existentes.
+   Substitua os .cs de V27.5 quando solicitado.
+4. Abra Unity e a CENA JOGAVEL, NAO a cena do menu.
+5. Menu: Tools > Sausage Run 3D > Gameplay >
+   27.6 - Impedir arrastar moveis sob Scooby.
+6. Selecione a raiz Scooby (se nao for detectada automaticamente).
+7. Clique 1 - DIAGNOSTICAR. Verifique se os moveis das imagens estao na lista.
+8. Clique 2 - BACKUP + INSTALAR TRAVA FISICA V27.6.
+9. Se o objeto das imagens nao aparecer no relatorio, selecione o MOVEL EXATO
+   na Hierarchy, arraste para 'Movel especifico (opcional)' e execute 2 de novo.
+   Nao selecione a sala inteira, a raiz da cena ou um grupo de objetos.
+10. Teste Play e clique 3 - VALIDAR APOIO E TRAVA EM PLAY ENQUANTO SCOOBY
+    ESTA FISICAMENTE SOBRE O MOVEL: o relatorio deve mostrar topo=SIM e
+    trava=ATIVA para aquele movel.
+
+TESTES OBRIGATORIOS
+- Scooby no chao ao lado: G arrasta normalmente.
+- Scooby EM CIMA e apoiado na tampa: G NAO MOVE o movel.
+- Scooby sobre o movel: o prompt Agarrar/Arrastar desaparece.
+- Scooby desce: a trava sai e G volta a funcionar pela lateral.
+- Repetir com cada um dos moveis arrastaveis existentes.
+- Outros comandos e mecanicas de G (baus, biscoitos, potes): inalterados.
+
+DIAGNOSTICO
+- Se topo=NAO quando o personagem realmente esta em cima, conferir se
+  o marcador foi colocado no objeto exato e se ha Collider no topo.
+- Se topo=SIM mas trava=INATIVA, conferir se o componente V27.6 esta ativo.
+- O programa NAO altera o script original de arrasto, pois ele nao foi
+  fornecido com a cena. Em vez disso, impede o MOVIMENTO FISICO do movel.
+  Se desejar cancelar tambem o estado interno 'segurando', sera necessario
+  incluir um guard no handler real do arrasto.
+
+REVERSAO
+Menu da V27.6: 4 - REVERTER SOMENTE V27.6.
+A ferramenta mantem as tags e os componentes V27.5 antigos. Ela cria backup
+da cena em Assets/_SausageRun3D/InGameV27/GrabSideV276/SceneBackups.
+
+VALIDACAO
+O ZIP foi checado estruturalmente, mas nao pode ser executado no Editor
+Unity local do usuario. Confira Console e os testes acima em Play.

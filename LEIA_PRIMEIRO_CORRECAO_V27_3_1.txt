@@ -1,0 +1,42 @@
+SAUSAGE RUN 3D - HOTFIX V27.3.1 - UNITY 6.6
+
+ERROS CORRIGIDOS
+- CS1003 Syntax error ',' expected
+- CS8997 Unterminated raw string literal
+- CS1026 / CS1002 / CS0106 / CS1513 em cascata
+
+CAUSA
+Em SROnGUIVisualInstallerV273.cs, o codigo que gera um relay C# utiliza
+um literal de string verbatim iniciado por @" na linha 255.
+Quatro overloads com textura (Box/Label) tinham tres aspas consecutivas
+em vez das quatro necessarias para representar "" dentro do template.
+Isso fechava o literal prematuramente na linha 270 e invalidava o restante
+do script. Corrigidas linhas 270, 271, 276 e 277.
+
+ARQUIVOS NO PACOTE
+Assets/_SausageRun3D/InGameV27/OnGUIBridgeV273/Editor/SROnGUIVisualInstallerV273.cs
+Assets/_SausageRun3D/InGameV27/OnGUIBridgeV273/Runtime/SRCanvasGuiBridgeV273.cs
+
+INSTALACAO
+1. Pare Play Mode e feche Unity.
+2. Faca copia de seguranca do projeto (especialmente scripts antigos e cenas).
+3. Extraia ZIP na raiz do projeto Unity (onde existe a pasta Assets).
+4. Substitua SROnGUIVisualInstallerV273.cs. Se o runtime V27.3 ja estiver
+   instalado, SRCanvasGuiBridgeV273.cs pode ser mantido: nao foi alterado.
+5. PRESERVE .meta existentes para nao quebrar os GUIDs.
+6. Abra Unity e aguarde compilacao. Limpe Console para ver erros novos.
+7. Somente sem erros, abra a cena JOGAVEL e use Tools > Sausage Run 3D >
+   Gameplay > 27.3 - Converter paineis OnGUI para Canvas.
+8. Clique 1 DIAGNOSTICAR, confirme e instale se desejar. Teste no Play.
+
+SEGURANCA
+- Nao modifica a cena .unity enviada.
+- Nao altera os demais scripts da HUD, camera, movimentacao, audio ou IA.
+- O instalador faz backups da cena e dos scripts antes de converter.
+- O hotfix elimina a falha de sintaxe especifica que aparece na captura,
+  mas compilacao final nao pode ser executada fora do Unity neste ambiente.
+
+VALIDACAO ESTATICA
+- String C# template termina corretamente na linha 279 (antes terminava na 270).
+- Foram reconstruidas 6 assinaturas Box e 6 assinaturas Label completas.
+- ZIP foi verificado apos a criacao.

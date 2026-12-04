@@ -1,0 +1,9 @@
+{
+  "patch": "V38.3",
+  "target": "Assets/_SausageRun3D/InGameV38/BallCheckpoint/Editor/SR38CheckpointFixInstallerV382.cs",
+  "changes": [
+    "WallPlacement de Diagnose: adiciona out info",
+    "WallPlacement de Install: adiciona out info"
+  ],
+  "sha256": "89d56b4334d8394dd3acb2ddf78d1968473687df282ccf3c5a77ca01e4413f9a"
+}

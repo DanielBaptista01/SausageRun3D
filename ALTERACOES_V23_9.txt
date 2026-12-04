@@ -1,0 +1,7 @@
+V23.9 | repeticao dos 4 sons de gameplay
+- Substitui SRGameplaySfxV238.cs (remove latches defeated, victorious,
+  ballInPossession; tempo real + debounce curto; audio durante pause).
+- Substitui SRCollectibleWatchV238.cs (rearma em OnEnable e ao restaurar item).
+- Adiciona somente Editor/SRGameplayAudioRepeatTestV239.cs (teste 2x cada evento).
+- Preserva SRGameOutcomeWatchV238.cs, SRProgressAudioWatchV238.cs e instalador
+  V23.8.1 existentes. Preserva os WAV V23.7/V23.8 e toda a cena.

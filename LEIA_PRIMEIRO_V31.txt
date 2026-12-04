@@ -1,0 +1,88 @@
+SAUSAGE RUN 3D — POTES DE ÁGUA E RAÇÃO V31
+==========================================
+Unity 6.6 (6000.6.6f1) | pacote aditivo, com instalador da cena
+
+ANÁLISE DO ARQUIVO estado_atual.unity
+- Cena binária Unity 6000.6.6f1, não foi alterada fora do Unity.
+- Nomes encontrados no próprio arquivo: 38_CasinhaScooby_Corredor,
+  Scooby, ScoobyVida, Pote_Agua e Pote_Racao.
+- Esta implementação REAPROVEITA os potes que já existem, evitando
+  duplicações. Cria potes do zero somente se estiverem faltando.
+- Não recebemos o código-fonte de ScoobyVida; a cura usa API de reflexão
+  com métodos/campos compatíveis e diagnóstico, sem inventar outro medidor.
+
+O QUE FOI CRIADO
+1. Água visualmente cheia: conteúdo azul e reflexos sobre o pote existente.
+2. Ração visualmente cheia: base e 32 grãos low-poly marrons.
+3. Interação G somente perto de UM pote por vez, com teste horizontal,
+   limite de altura e teste contra interação através de paredes.
+4. Aviso contextual da HUD V27: [G] Beber água ou [G] Comer ração,
+   somente na distância configurada; sem OnGUI e sem novos cartões fixos.
+5. Recuperação de TODOS os corações de Scooby por ScoobyVida, por prioridade:
+     a) método original de cura total, se exposto;
+     b) método original de cura por quantidade, com máximo e diferença;
+     c) campo original de corações atuais, SE o máximo estiver identificado;
+   Ao usar campos, solicita atualização de HUD quando um método seguro existe.
+6. Sons DIFERENTES em WAV PCM 16-bit 44,1 kHz:
+     SR31_Scooby_BebendoAgua.wav (2,18 s)
+     SR31_Scooby_ComendoRacao.wav (2,13 s)
+   São efeitos de foley sintetizados ORIGINAIS, não são gravações reais.
+   Tocam via AudioSource 3D da tigela a cada G bem recebido, com cooldown
+   de 0,85 s, sem destruir/consumir a ração ou a água.
+7. Instalador de Editor com diagnóstico, backup de cena, posicionamento
+   ao lado externo da casinha e validação em Play.
+
+INSTALAÇÃO
+1. PARE o Play, feche a Unity, faça BACKUP DO PROJETO.
+2. Extraia o ZIP NA RAIZ de D:\unity_games\SausageRun3D
+   (pasta que contém Assets, Packages e ProjectSettings).
+3. Abra Unity 6.6, aguarde reimportação/compilação.
+4. Abra a cena jogável atual — NÃO a cena SR_MenuPrincipal_V24.
+5. Tools > Sausage Run 3D > Gameplay > 31 - Potes de racao e agua + cura + audio
+6. Clique em "1 - DIAGNOSTICAR OBJETOS, VIDA E AUDIO".
+   Confira que a casinha, Scooby, ScoobyVida, HUD e os dois WAV aparecem.
+   Confira "Cura compatível: SIM"; se estiver NÃO, veja os métodos
+   candidatos expostos por ScoobyVida. Nesse caso, forneça o arquivo
+   ScoobyVida.cs para integração exata ou informe no campo opcional o nome
+   de um método de cura comprovado do componente original.
+7. Deixe "Alinhar os potes existentes junto da casinha" ligado para
+   posicioná-los lado a lado na parte externa, perto da fachada;
+   desmarque se preferir conservar as coordenadas existentes.
+8. Clique em "2 - BACKUP + INSTALAR POTES V31 NA CENA".
+   A cena original é copiada para:
+   Assets/_SausageRun3D/InGameV31/Bowls/SceneBackups/
+9. Após instalar, clique em "4 - LOCALIZAR OS POTES NA SCENE" para
+   conferir a colocação. Ajuste os transforms se necessário; a colocação
+   automática deriva das paredes FrenteEsquerda/FrenteDireita/Traseira.
+10. Entre em Play, perca corações de Scooby por uma mecânica normal, aproxime
+    do pote de água, pressione G, ouça o som e CONFIRME a cura visual.
+    Repita com ração, duas vezes seguidas para checar reuso.
+11. Clique "3 - VALIDAR NO PLAY" no instalador: examine G, usos e último
+    relatório de cura obtido do componente original.
+
+VALIDAÇÃO RECOMENDADA
+A. Fora de 0,95m: nenhum aviso G do pote, sem cura/áudio.
+B. Dentro de 0,95m no mesmo piso: aviso G adequado.
+C. Pressionar G uma vez: cura até a vida máxima, áudio correspondente.
+D. Pressionar G outra vez após 0,85 s: áudio toca novamente; potes cheios.
+E. Scooby em outro piso: sem interação por diferença de altura.
+F. Parede entre Scooby e pote: sem interação.
+G. Nenhuma mudança em HUD de agarrar/pendurar, câmera, MariaAI, modelos ou animações.
+H. Verifique o áudio do jogo e as configurações de volume geral.
+
+OBSERVAÇÕES
+- Não é seguro prometer cura funcional sem compilar e ver ScoobyVida.cs.
+  O instalador possui um diagnóstico que mostra se encontrou um método/
+  campo compatível, e o runtime relata sucesso ou falha real.
+- O campo "Método de cura (opcional)" permite especificar um nome EXATO
+  se ScoobyVida usa uma API com nome diferente (0 ou 1 argumento numérico).
+- Criar novamente V31 não duplica conteúdo com nomes SR31_ nem interações.
+- Os materiais/meshes gerados ficam em Bowls/Generated dentro de Assets.
+- Se houver muitas versões do mesmo script/namespace no projeto,
+  remova cópias indevidas ANTES de compilar, preservando os .meta.
+- Esta instalação foi validada ESTRUTURALMENTE fora da Unity; ainda é
+  necessário testar compilação e Game View na Unity 6000.6.6f1.
+
+REVERSÃO
+Restaurar a cena backup *_ANTES_POTES_V31_*.unity criada antes de aplicar.
+Os arquivos do ZIP são aditivos, não alteram scripts existentes.

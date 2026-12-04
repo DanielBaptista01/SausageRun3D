@@ -1,0 +1,6 @@
+V39.1 - ADICIONA BARRA DE ROLAGEM EXPLÍCITA À TELA TECLAS
+- Scrollbar uGUI (trilho escuro, indicador dourado) conectada ao ScrollRect V39.
+- Ajuste de viewport/conteúdo para manter cartões e textos visíveis.
+- Indicação de rolagem acima do botão VOLTAR.
+- Posição inicial sempre no topo; rolagem via mouse e arraste.
+- Mesmo controlador SRResponsiveOptionsV36 (preserva .meta e referências da cena).

@@ -1,0 +1,17 @@
+{
+  "name": "SausageRun3D_HUD_V29_2_Ranges_Reais_Controles_Horizontais",
+  "unity": "6000.6.6f1",
+  "scope": "visual only - no gameplay input changes",
+  "replaces": [
+    "Assets/_SausageRun3D/GameFixV29/HangHUDV291/Runtime/SRHangHintV291.cs",
+    "Assets/_SausageRun3D/InGameV27/Scripts/SRHUDPromptSourceV27.cs",
+    "Assets/_SausageRun3D/InGameV27/OnGUIBridgeV273/Runtime/SRCanvasGuiBridgeV273.cs"
+  ],
+  "adds": [
+    "Assets/_SausageRun3D/InGameV27/GrabElevationV277/Runtime/SRPromptRangeV292.cs",
+    "Assets/_SausageRun3D/GameFixV29/HangHUDV292/Editor/SRPromptRangeInstallerV292.cs"
+  ],
+  "hangFallbackByGeometryDefault": false,
+  "requiresForAuthoritativeRange": "Boolean or callback exposed by ScoobyPendurar and original grab controller",
+  "preserves": ["ScoobyPendurar behaviour", "G/Q/Space bindings", "Scooby physics", "Maria AI", "audio", "animation", "scene original"]
+}

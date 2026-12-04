@@ -1,0 +1,80 @@
+SAUSAGE RUN 3D - HUD V27 / MIGRACAO OnGUI V27.1
+Compatibilidade visada: Unity 6.6 (6000.6.6f1), UGUI + Input System moderno
+
+OBJETIVO
+1. Substituir o texto "SCOOBY VIDA 10/10" por dez coracoes vetoriais com estados de vida cheia/vazia.
+2. Unificar contador de biscoitos e objetivo em um unico painel superior.
+3. Criar um aviso contextual refinado para G - Comer/Beber, Agarrar, Bau etc.
+4. Criar mensagens de coleta, energia, vitoria e derrota em Canvas, nao OnGUI.
+5. Desativar somente o HUD visual V26/V26.1 anterior e ocultar textos UGUI antigos,
+   PRESERVANDO scripts, valores de saude, objetivos, entradas, colisores, audio e IA.
+6. Auditar scripts OnGUI de runtime, gerando backup e suprimindo apenas aqueles
+   que desenham interface sem tratar botoes/input.
+
+IMPORTANTISSIMO - O QUE NAO SE FAZ AUTOMATICAMENTE
+- Os scripts originais C# completos de gameplay nao foram fornecidos; portanto,
+  nao existe forma segura de migrar todos os OnGUI que contem botoes ou controle de entrada
+  sem inspecionar seus respectivos callbacks. A ferramenta V27.1 indica cada caso.
+- Adaptadores visuais nao simulam interacoes! G continua sendo tratado pelo script existente.
+- Novos prompts alem de potes e interacoes conhecidas exigem ligar SRHUDV27EventRelay
+  aos eventos de interação existentes ou adicionar SRHUDPromptSourceV27 ao objeto correto.
+- Nao desativamos scripts inteiros de gameplay so para remover quadros.
+- O .unity original, em formato binario, NAO e substituido pelo ZIP.
+
+INSTALACAO
+1) Saia do Play Mode e faca backup do projeto.
+2) Extraia o arquivo ZIP NA RAIZ do projeto, por exemplo D:\unity_games\SausageRun3D
+   (deve resultar em Assets/_SausageRun3D/InGameV27/...)
+3) Reabra a Unity e aguarde compilar. As DLLs UGUI padrao sao necessarias.
+4) Abra a CENA JOGAVEL; NAO execute na cena SR_MenuPrincipal_V24.
+5) Tools > Sausage Run 3D > Gameplay > 27 - HUD de coracoes + interacoes sem OnGUI
+6) Clique 1 - DIAGNOSTICAR A CENA.
+7) Clique 2 - BACKUP + INSTALAR HUD V27.
+8) Clique 3 - VALIDAR HUD E PROMPTS.
+9) Abra Tools > Sausage Run 3D > Gameplay > 27.1 - Auditar e migrar paineis OnGUI
+10) Clique 1 - DIAGNOSTICAR SCRIPTS OnGUI.
+11) Leia relatorio; marque confirmacao e clique 2 - BACKUP + OCULTAR PAINEIS VISUAIS OnGUI.
+12) Aguarde compilacao, entre em Play e valide controles e UI.
+
+TESTES PRINCIPAIS
+- Vida: reduzir coracoes e usar potes. Os coracoes devem refletir a vida real.
+- Biscoitos: pegar 1 de 5. Deve aparecer 1 / 5 e progredir a barra.
+- Potes: perto deve aparecer G Comer / Beber em um unico cartao inferior.
+- Movel/baus: se script reconhecido e objeto instalado, aparece prompt adaptado.
+- Testar G, arrastar, entrar/sair do bau, coletar, pegar bolinha, pular, agachar,
+  menu ESC e audio. Esses controles permanecem a cargo dos scripts existentes.
+- Console: nao deve conter erros C# ou Input System introduzidos pela V27.
+- Nenhuma nova tela de debug antiga deve se sobrepor aos coracoes ou objetivos.
+
+EVENTOS DE INTERACAO EXATOS
+Ha um SRHUDV27EventRelay no objeto SR_InGameHUD_V27. Ligue eventos UnityEvent
+existentes ou chame diretamente:
+  SRHUDV27.Instance.ShowPrompt(owner, "G", "Agarrar"); // CHAMAR A CADA FRAME DISPONIVEL
+  SRHUDV27.Instance.HidePrompt(owner); // ao sair de alcance
+  SRHUDV27.Instance.ShowNotification("Biscoito encontrado!"); // apos coleta real
+  SRHUDV27.Instance.SetHealth(vidaAtual, vidaMaxima); // se nao houver HUD antigo legivel
+  SRHUDV27.Instance.SetBiscuits(coletados, total); // se nao houver HUD antigo legivel
+  SRHUDV27.Instance.SetBallState(liberada, carregando); // para objetivo final
+Ou use o componente SRHUDV27EventRelay (ShowGrab / HideInteraction / CookieCollected etc).
+Prompts via Relay persistem ate HideInteraction; adaptadores de proximidade renovam a cada frame.
+
+AUDITORIA OnGUI
+Os scripts com GUI.Label/Box e SEM comandos de input sao guardados com:
+  if (Application.isPlaying && SRHUDV27.IsActive) return;
+EditorWindow nunca e alterado. OnGUI com GUI.Button, Event.current, Input.Get...
+nao e desativado, porque contem potencial logica de jogo. Migrar esses callbacks manualmente.
+Cada arquivo C# alterado ganha copia .txt em:
+  Assets/_SausageRun3D/InGameV27/ScriptBackups/
+
+REVERSAO
+- No instalador V27, clique em "4 - REVERTER OBJETOS HUD V27".
+- Os arquivos guardados pela ferramenta V27.1 sao codigo-fonte; para reverter,
+  copie a versao do backup .txt sobre o .cs respectivo, sem mexer no .meta.
+- As cenas anteriores ficam em Assets/_SausageRun3D/InGameV27/SceneBackups.
+
+LIMITACOES / GARANTIAS
+- O ZIP tem integridade verificada e scripts revisados estaticamente.
+- Nao foi possivel compilar/executar o Editor Unity 6.6 neste ambiente.
+- HUD e prompts nao alteram o estado de vida/colecionaveis: apenas observam e exibem.
+- Para integracao garantida de TODOS os scripts OnGUI, disponibilize os arquivos C#
+  listados no relatorio da ferramenta 27.1.

@@ -1,0 +1,25 @@
+MATRIZ DE ACEITAÇÃO (PENDENTE DE EXECUÇÃO NO UNITY)
+
+[ ] 0. Console sem erros vermelhos CSxxxx.
+[ ] 1. Antes do baú: câmera dos olhos FP, movimento normal, cenário visível.
+[ ] 2. Entrar em baú normal: personagem voltado para entrada, sem câmera solta.
+[ ] 3. Abrir tampa: observar a sala pela ENTRADA; lente mais recuada (~0,06u).
+[ ] 4. Mover mouse horizontal: limitada a aprox. +/-30 graus.
+[ ] 5. Mover mouse vertical: enquadramento permanece praticamente fixo (0 graus).
+[ ] 6. Fechar tampa: visão escura original sem alterar IA da Maria.
+[ ] 7. Sair pela tecla Espaço: câmera volta a primeira pessoa IMEDIATAMENTE.
+[ ] 8. Caminhar após sair: WASD normal, sem câmera atrás do Scooby.
+[ ] 9. Repetir entrar/sair NO MESMO baú por 3 vezes: sem aparecer céu/horizonte.
+[ ] 10. Repetir num baú pequeno, num girado 90 graus, num girado 180 graus.
+[ ] 11. Verificar que a barreira SR59 continua funcional ao tocar em PAREDES.
+[ ] 12. Verificar que SR59 NÃO move Scooby no instante de sair do baú.
+[ ] 13. Verificar cam. olho ativa, outras câmeras CameraScooby/Main Camera desativas.
+[ ] 14. Se qualquer item falhar, salvar Console, cena e scripts de baú originais.
+
+DIAGNÓSTICOS
+- [SR64] Saida do bau: camera local FP restaurada #N
+- [64] saindo: restaurando camera FP e pausando SR59 (transição)
+- [SR64/SR59] lente pós-baú ainda em contato: não move raiz, pede revisão
+
+Atenção: a etapa previne o deslocamento de câmera observado, mas não é possível
+prometer aprovação até execução e inspeção no projeto completo.

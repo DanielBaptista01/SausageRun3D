@@ -1,0 +1,54 @@
+SAUSAGE RUN 3D - CHECKPOINT E QUADRO V38.2
+Unity 6.6 (6000.6.6f1)
+
+OBJETIVO
+1. O checkpoint (seta, anel, brilhos e placa) NAO aparece na cena ao iniciar.
+   Aparece SOMENTE apos o HUD da bolinha receber a confirmacao de coleta.
+2. A inscricao do marco e SEMPRE "CHEGADA" em qualquer orientacao da camera.
+   Agora e um Canvas World Space voltado para a camera. O TextMesh espelhado anterior
+   e mantido na hierarquia, mas seu Renderer e permanentemente desativado.
+3. Quadro com as instrucoes de missao na parede DIREITA INTERNA da casinha:
+   Encontre 5 biscoitos, pegue a bolinha, retorne para a casinha e evite Maria.
+
+INSTALAR
+- Pare o Play Mode e feche o Unity Editor.
+- Faca uma copia de seguranca do projeto.
+- Extraia este ZIP dentro da pasta raiz do seu projeto Unity (onde estao Assets/).
+- Os scripts SR38BallHUD.cs e SR38VictoryBeacon.cs substituem os arquivos V38/V38.1.
+- NUNCA apague os arquivos .meta existentes dos dois scripts substituidos.
+- Abra a cena jogavel JA SALVA, nao a cena do menu principal.
+- Menu Unity:
+  Tools > Sausage Run 3D > Gameplay >
+  38.2 - Checkpoint so apos bolinha + quadro da missao
+- Execute 1 DIAGNOSTICAR e confira checkpoint, HUD, ParedeDireita, PisoInterno.
+- Execute 2 BACKUP + INSTALAR V38.2.
+- Execute 4 LOCALIZAR QUADRO NA SCENE para conferir o layout.
+- Teste em Play, usando 3 VALIDAR EM PLAY.
+
+CRITERIOS DE ACEITACAO
+(A) Antes de coletar a bolinha: SEM seta, placa, anel, brilhos de checkpoint.
+(B) Assim que bolinha e obtida: checkpoint aparece e sobe/desce normalmente.
+(C) A placa diz CHEGADA (nunca texto invertido, VITORIA ou VOLTE AQUI).
+(D) A inscricao continua legivel ao olhar de frente, de lado e de tras.
+(E) Parede direita INTERNA: quadro legivel e dentro dos limites da parede.
+(F) Reiniciar a fase: checkpoint novamente invisivel ate nova coleta.
+(G) A mecanica de vitoria e a tecla original da bolinha nao foram substituidas.
+
+IMPORTANTE: ligacao com a coleta original
+O script SR38BallHUD tenta detectar estado original via bools de coleta,
+reparenting para Scooby ou desaparecimento da bola no instante da coleta
+(quando havia alcance confirmado).
+Se o seu script original NAO expuser estado detectavel, vincule o evento de
+coleta original a SR38BallHUD.OnBallCollected() (ou MarkBallCollected()).
+Esta correcao NUNCA ativa o marco so porque a bolinha existe na cena ou
+porque Scooby esta proximo da casinha. Nunca dispara vitoria paralela.
+
+REVERSAO
+O instalador cria backup da cena sob:
+Assets/_SausageRun3D/InGameV38/BallCheckpoint/SceneBackups/
+O botao 5 remove APENAS o quadro. Para voltar a V38 integralmente, restaure o
+backup de cena e os arquivos C# de V38/V38.1 preservando .meta.
+
+VALIDACAO
+Codigo revisado com verificacao estatica de delimitadores e integridade ZIP.
+Nao foi possivel executar Unity Editor / Play Mode neste ambiente.

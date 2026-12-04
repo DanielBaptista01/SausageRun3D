@@ -1,0 +1,20 @@
+{
+  "name": "SausageRun3D_V25_4_MenuCursor_DebugUI",
+  "unity_target": "6000.6.6f1",
+  "version": "25.4",
+  "replaces": [
+    "Assets/_SausageRun3D/InGameV25/Scripts/SRInGameOptionsMenuV25.cs",
+    "Assets/_SausageRun3D/InGameV25/Scripts/SRInputCompatV253.cs"
+  ],
+  "adds": [
+    "Assets/_SausageRun3D/InGameV25/Scripts/SRDebugUIVisibilityV254.cs",
+    "Assets/_SausageRun3D/InGameV25/Editor/SRGameplayInterfaceFixV254.cs"
+  ],
+  "features": [
+    "persistent_visible_mouse_cursor_while_menu_open",
+    "clickable_menu_using_new_input_system",
+    "correct_slider_labels_and_layout",
+    "source_level_opt_in_hide_debug_ongui_with_backup",
+    "preserve_biscuits_hud_and_gameplay"
+  ]
+}

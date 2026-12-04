@@ -1,0 +1,7 @@
+V35
+- Corrige menu de opcoes duplicado (menu antigo aparecia atras).
+- Esconde visualmente o menu base enquanto o overlay estiver aberto.
+- Sliders mais finos e leves.
+- Remove texto "Fontes detectadas: ..." do painel.
+- Subtitulo e rodape mais naturais/divertidos.
+- Instalador remove o V34 para evitar sobreposicao.

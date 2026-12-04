@@ -1,0 +1,25 @@
+SAUSAGE RUN 3D — ATUALIZAÇÃO V39.1 | BARRA DE ROLAGEM VERTICAL
+
+Objetivo: permitir a visualização de TODAS as mecânicas na tela TECLAS.
+
+Implementações:
+- Barra de rolagem vertical visível à direita (trilho escuro e indicador dourado).
+- Suporte a roda do mouse e arraste do indicador.
+- Conteúdo de MOVIMENTO, INTERAÇÕES, PENDURADO, DENTRO DO BAÚ e OBJETIVO permanece na mesma tela.
+- Título e botão VOLTAR ficam fixos enquanto os cartões rolam.
+- Scroll reiniciado no topo toda vez que a página TECLAS é aberta.
+- Cálculo responsivo reserva espaço para a barra sem cortar as descrições.
+- Nenhuma outra mecânica ou script de gameplay é modificado.
+
+INSTALAÇÃO
+1. PARE o Play Mode; feche a Unity e faça backup do script.
+2. Extraia o ZIP na RAIZ do projeto Unity (a pasta com Assets).
+3. SUBSTITUA APENAS:
+   Assets/_SausageRun3D/InGameV36/Options/Runtime/SRResponsiveOptionsV36.cs
+4. Preserve o arquivo SRResponsiveOptionsV36.cs.meta preexistente.
+5. Reabra a Unity e aguarde a compilação.
+6. Em Play, pressione ESC > TECLAS, role o mouse e arraste a barra à direita.
+7. Teste VOLTAR e abra TECLAS novamente para confirmar que retorna ao topo.
+
+NÃO precisa executar um novo instalador: a V39 já possui o componente na cena.
+AVISO: o código foi validado estaticamente, mas não executado no Unity Editor deste ambiente.

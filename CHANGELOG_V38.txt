@@ -1,0 +1,12 @@
+V38 - Bolinha e Ponto de Vitoria
+- Prompt da bolinha uGUI independente de OnGUI
+- Cor verde animada somente em condicao de elegibilidade por alcance e visibilidade
+- Integra com distanciaDeColeta no BolinhaColetavel original
+- Campo opcional de bool original para alcance exato (se o script expoe esse estado)
+- Checkpoint 3D animado, pequeno, sem colisores, com flecha bobbing e anel de luz
+- Colocado no PisoInterno com Spawn_Scooby como preferencia
+- Materiais/mesh salvos em Assets gerados pelo instalador
+- Instalacao de cena com diagnostico, backup, validacao e reversao
+- Preservados inputs, audio, IA, camera e win condition originais
+- Sinalizacao da bolinha obtida quando o objeto original desaparecer logo apos a faixa de coleta (somente visual)
+- A seta tambem e criada na Scene no modo de edicao, nao apenas em Play

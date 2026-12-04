@@ -1,0 +1,6 @@
+PASS SRHUDPromptSourceV27.cs 4002 bytes ok
+PASS SRCanvasGuiBridgeV273.cs 18065 bytes ok
+PASS SRPromptRangeV292.cs 6539 bytes ok
+PASS SRPromptRangeInstallerV292.cs 16444 bytes ok
+PASS SRHangHintV291.cs 28140 bytes ok
+ALL STATIC CHECKS PASSED

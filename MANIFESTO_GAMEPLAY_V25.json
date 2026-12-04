@@ -1,0 +1,12 @@
+{
+  "name": "SausageRun3D_Gameplay_V25_Casinha_UI_Opcoes",
+  "unity": "6.6 (6000.6.6f1)",
+  "version": "V25",
+  "features": [
+    "remove_texto_scooby",
+    "casinha_mais_detalhada",
+    "paginas_internas_objetivo_e_controles",
+    "limpeza_overlays_debug",
+    "menu_de_opcoes_ingame"
+  ]
+}

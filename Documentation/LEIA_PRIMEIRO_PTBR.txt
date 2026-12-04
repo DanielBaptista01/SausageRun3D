@@ -1,0 +1,61 @@
+SAUSAGE RUN 3D | SCOOBY | ETAPA 45 (v1.5)
+CORRIGIR CAMERA POR TRIANGULOS DO MODELO 3D REAL
+
+POR QUE A VERSAO 44 NAO RESOLVEU?
+Quando a camera entra na malha original completa do Scooby, ela ve o interior
+(o tronco, a cabeca e as patas por tras das superficies). Por outro lado,
+simplesmente ocultar o modelo elimina o focinho da tela. A etapa 43 tentou
+substituir essas partes por objetos artificiais, o que nao e fiel ao Scooby.
+
+COMO A ETAPA 45 FUNCIONA
+- NAO cria nariz nem patas geometricamente novas (nao usa cubos/esferas).
+- Cria uma versao de renderizacao somente dos triangulos do Scooby_Mesh
+  original nas regioes do focinho, nariz e patas dianteiras. O recorte tem
+  os mesmos vertex positions, UVs, materiais, pesos e ossos originais.
+- A malha INTEIRA continua existindo, com seu Animator, textura, colliders,
+  GameRig e scripts de movimento. Ela e ocultada apenas da camera dos olhos.
+- A camera dos olhos ve apenas o recorte autêntico e o mapa; nao ve o interior
+  do tronco e cranio.
+- Quando ha um osso HEAD real na lista de bones do Scooby_Mesh, um script
+  acompanha a inclinacao para cima e para baixo e faz a camera acompanhar
+  a POSICAO da cabeca. Nao altera yaw, WASD ou mouse-look existente.
+
+COMO INSTALAR
+1. Pare o Play Mode.
+2. Extraia o ZIP. Copie 'Assets/_SausageRun3D' para a pasta Assets do projeto
+   e mescle as pastas. Nao exclua outros scripts/FBX.
+3. Aguarde a recompilacao do Unity 6.
+4. Abra a cena versao_atual e salve-a (Ctrl+S).
+5. Menu Tools > Sausage Run 3D > Scooby >
+   45 - Corrigir camera usando somente malha REAL
+6. Confira as referencias Scooby, Scooby_Visual3D, Scooby_Visao_Olhos,
+   Scooby_Mesh REAL e osso HEAD (se houver).
+7. Deixe 'Preservar posicao atual da camera' DESMARCADO no primeiro teste.
+8. Clique '45 - APLICAR VISUAL REAL (BACKUP)'.
+9. Ctrl+S e teste em Play: olhando para frente, para cima e para baixo.
+
+AJUSTES FINOS
+- Camera atras do nariz: recua o ponto de vista em relacao ao NARIZ REAL.
+  Use 0.18 a 0.27 do comprimento total como faixa inicial.
+- Comprimento do focinho: controla quantos triangulos proximos do nariz
+  entram na visao, SEM inventar geometria. Se faltar focinho, aumente.
+- Altura visivel das patas: controla quanto das patas dianteiras e incluido.
+- Mover osso HEAD: so funciona com um osso de cabeca real no rig de skinning.
+- Se a camera apontar para o lado errado ou so houver parte da cabeca,
+  confira no Blender a orientacao frontal e os pesos do esqueleto.
+- Se o FBX nao permitir ler vertices, a ferramenta pode ativar Read/Write.
+  Isso reimporta APENAS o asset do FBX; a cena e salva em backup primeiro.
+
+RESTAURACAO
+Use '45 - RESTAURAR CAMERA E MODELO DE ANTES' no mesmo menu.
+A etapa 45 salva backup da cena em Assets/_SausageRun3D/Backups.
+
+LIMITACOES HONESTAS
+- O filtro espacial funciona melhor com a malha de Scooby deitada em quatro
+  patas, cinco materiais e nariz identificado por material 'Nariz'.
+- Se a malha real tiver olhos ou nariz sem geometria/UV correta, esta etapa
+  nao reconstrói a forma; sera necessario corrigir o FBX original no Blender.
+- Se o rig nao tiver osso HEAD efetivamente pesando a cabeca, a cabeca nao
+  podera acompanhar a camera sem corrigir o rig no Blender.
+- A integridade dos scripts ZIP pode ser verificada aqui, mas nao e possivel
+  compilar nem executar dentro da sua instalacao Unity sem o projeto completo.

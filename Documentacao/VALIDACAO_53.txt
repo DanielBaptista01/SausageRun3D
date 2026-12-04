@@ -1,0 +1,44 @@
+SAUSAGE RUN 3D | ETAPA 53 — MATRIZ DE ACEITACAO
+
+ANTES DO TESTE
+[ ] Unity compilou 0 erros (warnings nao impedem a abertura dos menus).
+[ ] Sausage Run > 53 e Tools > Scooby > 53 aparecem.
+[ ] A previa encontra Scooby, Scooby_Visao_Olhos, Scooby_Mesh e o osso Head.
+[ ] A esfera VERDE aparece sobre a testa externa, atras da ponta amarela.
+[ ] O valor local da camera esta na escala da cabeca, NAO dezenas de unidades.
+[ ] A cena recebeu backup em Assets/SausageRun53/Backups.
+
+PERSPECTIVA DO SCOOBY
+[ ] Frente: nariz real visivel na regiao central inferior, sem orelhas gigantes.
+[ ] Abaixo 20-40 graus: topografia externa do focinho e piso visiveis.
+[ ] Abaixo ate o limite permitido: peito e patas dianteiras reais quando em campo.
+[ ] Acima ate o limite: nao ha interior da cabeca nem triangulos soltos.
+[ ] Esquerda/direita: ponto ocular segue rig, sem inverter comando WASD.
+[ ] Caminhada/corrida: nao se ve interior de cabeca, peito ou torso.
+[ ] Salto/agachamento: camera nao corta propria pele e controles nao tremem.
+
+OBJETOS DO MAPA
+[ ] Aproximar frontal de parede e porta: nao se ve a face oposta.
+[ ] Aproximar de sofa, estante, mesa e TV: sem atravessar a lente nos modelos.
+[ ] Aproximar-se de objetos mordiveis arrastados: objetos movem independentes.
+[ ] Passar por baixo de moveis agachado: fisica e camera preservadas.
+[ ] Baus: abrir, entrar, fechar, sair e voltar a camera normal funcionam.
+[ ] Maria patrulha/persegue normalmente; biscoitos e bolinha funcionam.
+
+DESEMPENHO E FALHAS
+[ ] FPS estavel no corredor e na sala cheia de moveis.
+[ ] Guard SR53 mostra Protegidos > 0 e cobertura OK.
+[ ] Nenhuma Game View escura permanente sem diagnostico explicito.
+[ ] Nenhum erro runtime [SR53] no Console.
+
+RESULTADOS NESTA ENTREGA:
+[OK] Scripts escritos e organizados nas pastas Editor/Runtime.
+[OK] Registro dos 3 caminhos do menu no codigo.
+[OK] Arquivos asmdef independentes; nenhum uso de GetInstanceID obsoleto.
+[OK] Integridade do ZIP verificada.
+[PENDENTE] Compilacao Unity 6.6.6f1 no projeto do usuario.
+[PENDENTE] TODOS os testes Play Mode acima.
+
+SE O TESTE FALHAR: pare o jogo, verifique SR53CameraExteriorGuard.Estado,
+ModelosProtegidos, ModelosComAproximacao e o Console. Restaure o backup antes
+de testar outra arquitetura. Nao declare aceite sem executar o teste.

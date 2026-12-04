@@ -1,0 +1,89 @@
+SAUSAGE RUN 3D | HUD V29.3 - CONTROLES + AVISOS QUANDO PRONTO
+Compatibilidade alvo: Unity 6.6 (6000.6.6f1)
+
+ESCOPO EXCLUSIVAMENTE VISUAL
+A V29.3 nao modifica fisica, ScoobyPendurar, agachar, agarrar, Input System,
+animações, IA da Maria, biscoitos, som, Rigidbody nem colisoes.
+
+MUDANCAS
+1. Painel quando Scooby esta pendurado passa a ter QUATRO comandos alinhados:
+   [A / D] Mover pela borda | [W] Subir | [S] Descer / soltar |
+   [ESPAÇO] Pular para outra borda.
+2. Antes de pendurar, quando o controlador indica que a acao esta liberada,
+   exibe [ESPAÇO + Q] Pendurar em uma placa dourada com destaque verde-menta
+   e pulso suave de cor/escala. Ao sair do alcance a placa desaparece.
+3. Quando [G] Agarrar / Arrastar e um alvo valido estao ativos na HUD V27,
+   o cartao G recebe destaque verde-menta pulsante. Quando deixa de ser
+   elegivel ou muda para outra interacao, volta as cores originais.
+   Quando o aviso G vem de um legado OnGUI e nao de uma fonte V27, ha um
+   fallback visual que exige alvo agarravel no alcance 3D e altura valida.
+   Esse fallback nao pode provar permissao do handler original de agarrar.
+4. HUD V27 de coracoes, biscoitos e painel da Maria permanecem intocados.
+
+DEPENDENCIAS
+Requer a HUD V27 com SRHUDV27 e suas fontes SRHUDPromptSourceV27,
+o utilitario SRPromptRangeV292 (V29.2) e o script SRHangHintV291 ja usado
+pela V29.1/V29.2. Se faltarem, instale primeiro a V29.2.
+
+ARQUIVO QUE DEVE SUBSTITUIR (PRESERVE .meta EXISTENTE)
+Assets/_SausageRun3D/GameFixV29/HangHUDV291/Runtime/SRHangHintV291.cs
+
+ARQUIVOS NOVOS
+Assets/_SausageRun3D/GameFixV29/HangHUDV293/Runtime/SRGrabPromptReadyFxV293.cs
+Assets/_SausageRun3D/GameFixV29/HangHUDV293/Editor/SRHangReadyInstallerV293.cs
+
+INSTALACAO
+1. PARE Play e feche a Unity. Faca backup dos scripts acima e do projeto.
+2. Extraia este ZIP na PASTA RAIZ do projeto, onde estao Assets e ProjectSettings.
+3. Substitua somente SRHangHintV291.cs quando solicitado. Nao apague .meta.
+4. Reabra o projeto. Aguarde terminar a compilacao.
+5. Abra a CENA JOGAVEL (nao a cena do menu principal).
+6. Tools > Sausage Run 3D > Gameplay >
+   29.3 - Espaco entre bordas + destaque de interacao
+7. 1 - DIAGNOSTICAR HUD E RANGES
+8. 2 - BACKUP + INSTALAR HUD V29.3
+9. 3 - VALIDAR APRESENTACAO
+10. Pressione Play e teste em cima e embaixo de bordas, proximo/longe de moveis.
+
+TESTES EM PLAY
+A - Ao entrar no estado realmente pendurado: painel com quatro atalhos
+    lado a lado, sem linhas empilhadas; ESPAÇO = Pular para outra borda.
+B - Ao sair do estado pendurado: painel desaparece.
+C - Quando pendurar estiver DISPONIVEL no script ScoobyPendurar:
+    [ESPAÇO + Q] Pendurar aparece e pulsa em verde.
+D - Fora da condicao de pendurar: placa não aparece.
+E - Móvel agarravel ao alcance, lateralmente e com Y valido:
+    [G] Agarrar / Arrastar ganha borda/tecla verde.
+F - Acima do topo do movel, longe dele, ou quando a mecânica G nao permite:
+    o aviso e seu realce nao devem aparecer.
+G - Ao trocar para um prompt de outra interacao: a cor original e restaurada.
+
+PRECISAO DO RANGE
+A V29.3 usa a MESMA condicao da V29.2. Se ScoobyPendurar expuser
+bool de disponibilidade (podePendurar, canHang etc.) ou um callback real,
+essa condicao controla a HUD. Caso o script NAO exponha o estado, nao e
+possivel garantir coincidencia perfeita so com geometria; o aviso permanece
+oculto por padrao (fallback geometrico da V29.2 continua opcional).
+
+Para garantir o range EXATO sem aproximacoes, o gameplay original pode chamar:
+GameObject.Find("SR_HangHelp_V29_1")?.SendMessage(
+    "ReportHangAvailability", true, SendMessageOptions.DontRequireReceiver);
+// Quando sair da condicao exata, chamar o mesmo metodo com false.
+
+O efeito de agarrar verifica SRPromptRangeV292.CanOffer, incluindo distancia 3D,
+topo Y e eventual bool real do handler quando disponivel. Se o prompt vier de
+um painel OnGUI antigo sem fonte V27, SRGrabPromptReadyFxV293 oferece
+allowLegacyPromptFallback (ativado por padrao), que so realca quando ha
+um movel elegivel segundo CanOfferAny. Esse fallback pode ser desligado no
+Inspector, caso o seu antigo aviso nao represente exatamente o momento de
+interacao. Sem o codigo original da acao G, o realce geometrico NAO valida
+a execucao do comando G.
+
+REVERSAO
+Restaure o SRHangHintV291.cs anterior; use a copia da cena em:
+Assets/_SausageRun3D/GameFixV29/HangHUDV293/SceneBackups
+Caso seja necessario, remova somente o componente SRGrabPromptReadyFxV293.
+
+LIMITES DA VALIDACAO
+Verificacao de integridade/estrutura efetuada fora do Unity Editor; nao foi
+possivel compilar ou executar a cena no Unity 6.6 nesta maquina.

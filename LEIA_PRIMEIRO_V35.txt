@@ -1,0 +1,18 @@
+SAUSAGE RUN 3D | MENU DE OPCOES V35
+
+Objetivo:
+- Remover duplicacao do menu original aparecendo atras do novo layout.
+- Afinar as barras horizontais dos sliders.
+- Remover o texto/paragrapho "Fontes detectadas...".
+- Deixar o painel mais natural, divertido e alinhado ao estilo do menu inicial.
+
+Instalacao:
+1) Abra a cena jogavel e pare o Play.
+2) Tools > Sausage Run 3D > Gameplay > 35 - Opcoes limpas, divertidas e sem duplicacao
+3) 1 - DIAGNOSTICAR MENU E CONTROLES
+4) 2 - BACKUP + INSTALAR LAYOUT V35
+5) Entre em Play, abra o menu com ESC e use 3 - VALIDAR MENU EM PLAY.
+
+Observacao:
+- O V35 remove automaticamente o adaptador V34 da cena durante a instalacao.
+- A logica original de sliders, botoes e fullscreen continua sendo usada.

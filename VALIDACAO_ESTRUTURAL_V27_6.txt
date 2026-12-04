@@ -1,0 +1,9 @@
+VERIFICACOES V27.6
+- Cada componente MonoBehaviour novo tem arquivo .cs com o mesmo nome de classe.
+- Classes editor ficam sob Editor e condicionais UNITY_EDITOR.
+- Runtime nao usa UnityEngine.Input antigo nem componentes OnGUI para gameplay.
+- Dois estagios de ordem de execucao (-30000 e +30000).
+- Marcador V27.5 e HUD original preservados.
+- Sem edicao direta da cena .unity fora do Editor.
+- O instalador salva backup antes de adicionar componentes.
+- Testes reais dependem do Unity 6.6 e dos colliders dos seus moveis.

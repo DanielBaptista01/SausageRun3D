@@ -1,0 +1,18 @@
+ARQUIVOS:
+Assets/SausageRun61/Runtime/SR61VisaoBauAberto.cs  (SUBSTITUIR existente)
+Assets/SausageRun61/Editor/SR61ARepararMouseBaus.cs (NOVO menu)
+LEIA_PRIMEIRO.txt
+
+REPAROS RESTRITOS:
+- Update: captura delta mouse, com fallback para input legado quando suportado.
+- LateUpdate: aplica yaw/pitch coletados uma unica vez e mantém pose da 61.
+- OnApplicationFocus: lida com perda temporaria do foco.
+- GarantirCursor: retoma CursorLockMode.Locked se outros scripts liberarem
+  durante o modo bau aberto.
+- Restaurar Cursor ao sair/fechar.
+- Diagnostico opt-in de foco, cursor, delta e yaw/pitch.
+- Editor menu 61A com backup e habilitacao de captura.
+
+NAO ALTERA:
+SR61BauOrientacao.cs, BauTesouroEsconderijo.cs, a geometria, pontos de
+interior/saida, lid hinge, SR59 e os controles da locomocao.

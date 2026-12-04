@@ -1,0 +1,81 @@
+SAUSAGE RUN 3D - AGARRAR SOMENTE PELA LATERAL V27.5
+Unity 6.6 (6000.6.6f1)
+
+OBJETIVO EXCLUSIVO
+Impedir a acao G = Agarrar / Arrastar enquanto Scooby estiver de pe
+EM CIMA de um movel arrastavel, sem afetar agarrar pela lateral,
+colisoes, movimento, pulos, IA da Maria, audio ou HUD geral.
+
+POR QUE APARECIA G NO ALTO DO MOVEL
+O script SRHUDPromptSourceV27 usava proximidade horizontal e diferenca
+de altura para mostrar o cartao, nao verificava contato com o TOPO.
+
+CONTEUDO
+- SRGrabSideOnlyV275.cs: detecta apoio real dos PES em moveis marcados,
+  por sondas para baixo e normais de superficie; retorna CanStartGrab.
+- SRDraggableSurfaceV275.cs: identifica os colliders de moveis arrastaveis.
+- SRHUDPromptSourceV27.cs: oculta prompt de Agarrar/Arrastar enquanto bloqueado.
+- SRCanvasGuiBridgeV273.cs: oculta tambem eventual aviso legado convertido.
+- SRGrabSideOnlyInstallerV275.cs: menu Unity com diagnostico,
+  backup da cena e integracao pontual da entrada G quando reconhecida.
+
+INSTALAR
+1. Saia de Play Mode e faca backup do projeto.
+2. Extraia o ZIP na raiz do projeto Unity (pasta com Assets e ProjectSettings).
+   Quando solicitado, substitua APENAS os .cs existentes, mantendo seus .meta.
+3. Abra Unity 6.6, aguarde compilacao e abra a cena jogavel.
+4. Menu Tools > Sausage Run 3D > Gameplay >
+   27.5 - Bloquear agarrar em cima dos moveis
+5. Clique 1 - DIAGNOSTICAR OBJETOS E COMANDO G.
+6. Confirme "Scooby" no campo Scooby (raiz).
+7. Clique 2 - BACKUP + INSTALAR BLOQUEIO NOS OBJETOS.
+8. Confira o diagnostico de scripts de G. Selecione o SCRIPT que
+   realmente executa a acao de agarrar (geralmente ScoobyMordida
+   ou ObjetoMordivel, dependendo da implementacao do projeto).
+9. APENAS se o diagnostico indicar UMA chamada G reconhecida no script,
+   marque a confirmacao e clique 3 - BACKUP + PROTEGER CHAMADA G.
+   Ele inclui o bloqueio na mesma condicao G original, fazendo copia .txt
+   antes da alteracao. Se nao identificar essa chamada, NAO altera o script.
+10. Entre em Play. Pressione VALIDAR ESTADO EM PLAY para confirmar
+    se o contato com o TOPO eh detectado.
+
+TESTES OBRIGATORIOS
+A. No chao ao lado do movel: [G] Agarrar / Arrastar aparece; G funciona.
+B. Em cima do movel: [G] desaparece e G NAO inicia arrasto.
+C. Ao descer: prompt reaparece somente quando na distancia valida;
+   G volta a funcionar.
+D. Ao pular e passar por cima: o prompt depende do apoio real;
+   NAO deve travar movimento ou camera.
+E. Em cima de outro movel: tambem bloqueia quando marcado.
+F. Agua, racao, baus, biscoitos, pulos e Ctrl/C continuam normais.
+G. Console: nenhum erro de compilacao ou excecao novo.
+
+LIMITACAO TECNICA FUNDAMENTAL
+O arquivo de cena original NAO contem o codigo-fonte das mecanicas G.
+O pacote so pode bloquear de forma garantida o ARRANQUE DO ARRASTO
+quando o handler real de G chamar CanStartGrab. O instalador oferece
+uma alteracao automatica RESTRITA (exatamente uma chamada de G reconhecida
+no script selecionado). Se o seu handler usa InputActions/UnityEvents ou
+metodos diferentes, a etapa 3 informara que nao foi possivel integrar.
+Nesse caso, abra o script real e adicione esta verificacao no ponto de
+INICIO DO ARRASTO (nao no Update geral):
+
+    if (!SausageRun3D.GrabSideV275.SRGrabSideOnlyV275.CanStartGrabCurrentScooby())
+        return;
+
+ADICIONE-A APENAS EM METODO void (para bool, retorne false). Se a interacao
+nao for um metodo que usa return nesse ponto, use a condicao booleana
+!IsStandingOnAnyDraggable em seu fluxo especifico. Sem a integracao de G,
+so o CARTAO eh ocultado; a acao ainda pode ser executada pelo codigo antigo.
+Nao e apropriado mascarar isso afirmando que a mecanica foi corrigida.
+
+BACKUP E REVERSAO
+Backup da cena:
+Assets/_SausageRun3D/InGameV27/GrabSideV275/SceneBackups
+Backup do script original G:
+Assets/_SausageRun3D/InGameV27/GrabSideV275/ScriptBackups
+Para reverter: restaure a cena de backup e o .cs correspondente ao
+backup .cs.txt, preservando o .meta original.
+
+NAO reinicie os instaladores V27/OnGUI antigos para corrigir o agarrar.
+Este pacote altera APENAS o bloqueio da interacao e seu prompt.

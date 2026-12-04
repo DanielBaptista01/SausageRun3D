@@ -1,0 +1,13 @@
+--- SRGameplayEventFixInstallerV238.cs (V23.8)
++++ SRGameplayEventFixInstallerV238.cs (V23.8.1)
+@@ -61,8 +61,8 @@
+                 }
+                 if (GUILayout.Button("Resetar trava de derrota/vitoria (APENAS TESTE)"))
+                 {
+-                    SRGameplaySfxV238 d = FindDirector(SceneManager.GetActiveScene());
+-                    if (d) d.ResetForTesting();
++                    SRGameplaySfxV238 resetDirector = FindDirector(SceneManager.GetActiveScene());
++                    if (resetDirector) resetDirector.ResetForTesting();
+                 }
+                 var d = FindDirector(SceneManager.GetActiveScene());
+                 if (d)

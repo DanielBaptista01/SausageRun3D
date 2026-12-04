@@ -1,0 +1,22 @@
+SAUSAGE RUN 3D HUD V29.2 - VALIDACAO LOCAL
+
+Verificacoes realizadas:
+- 5 arquivos .cs presentes e sintaticamente equilibrados (aspas, parenteses, colchetes, chaves).
+- #if / #endif equilibrados; nenhuma chamada GetInstanceID() nos novos arquivos.
+- V29.1 deixa de ler V29.hangPromptActive como unica autorizacao visual.
+- Fallback geometrico para pendurar desativado por padrao.
+- V29 antigo tem seu prompt Q removido por owner, sem remover outros avisos.
+- Controles A/D, W e S sao posicionados nas mesmas coordenadas Y.
+- Agarrar exige alvo, distancia em 3D e regra de altura do V27.7.
+- Relay OnGUI nao duplica "Agarrar" quando ha fonte de HUD dedicada.
+- Botao de instalacao salva backup da cena antes de editar.
+
+NAO TESTADO NESTE AMBIENTE:
+- Compilacao Unity 6000.6.6f1 (Editor nao disponivel aqui).
+- Inspecao do fonte ScoobyPendurar.cs e do handler real do G (nao enviados).
+- Condicoes exatas de disponibilidade/raio na execucao original.
+- Renderizacao em resolucoes finais e Play Mode.
+
+Para coincidencia EXATA do range, o componente original deve fornecer flag,
+evento ou alcance que corresponda ao handler da tecla. Sem isso, o fallback
+geometrico e apenas aproximacao e fica desligado por padrao para pendurar.

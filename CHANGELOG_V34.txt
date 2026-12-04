@@ -1,0 +1,8 @@
+V34 - Menu opções visual responsivo
+- Nova camada visual uGUI com painel arredondado verde-petróleo/borda dourada
+- Escala conforme dimensões do Canvas em resolução e proporção de tela
+- 3 Sliders originais propagam valores e são sincronizados continuamente
+- Toggle de tela cheia vinculado ao original com fallback nativo
+- Botões originais encaminhados por Button.onClick (Continuar/Reiniciar/Sair)
+- Nenhuma alteração nos scripts e eventos de gameplay ou áudio existentes
+- Instalação com backup da cena, diagnóstico e reversão

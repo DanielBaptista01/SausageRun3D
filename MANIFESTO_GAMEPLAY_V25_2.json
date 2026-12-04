@@ -1,0 +1,15 @@
+{
+  "name": "SausageRun3D_Gameplay_V25_2_Casinha_Paginas_Potes",
+  "unity": "6.6 (6000.6.6f1)",
+  "version": "V25.2",
+  "features": [
+    "reposiciona_paginas_internas",
+    "quadro_scooby_beagle_tricolor",
+    "objetos_decorativos_nos_cantos",
+    "potes_de_racao_e_agua_interativos",
+    "restaura_coracoes_com_G",
+    "remove_texto_scooby",
+    "limpeza_overlays_debug",
+    "menu_de_opcoes_ingame"
+  ]
+}

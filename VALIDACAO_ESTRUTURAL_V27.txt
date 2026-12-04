@@ -1,0 +1,12 @@
+Revisao de engenharia V27
+- Nova HUD apenas em Canvas/UGUI: nao ha novos paines runtime OnGUI.
+- Fontes internas: LegacyRuntime.ttf (Unity 6.6).
+- Graficos da HUD gerados via RectTransform/Image/Graphic; sem texturas externas.
+- Corações via SRHeartGraphicV27, sem sprites importados.
+- Scripts de gameplay originais nao sao substituidos pelo ZIP.
+- Unity Input System: novos scripts de HUD nao leem teclado ou mouse.
+- Nova HUD desativa apenas SRCompactHudV26 e controladores visuais explicitamente reconhecidos, preservando audio V26 e menu ESC.
+- Paineis antigos UGUI: somente textos e fundos de HUD de tela sao ocultados; paginas WorldSpace dentro da casinha sao preservadas.
+- OnGUI legado: ferramenta 27.1 faz backup e guarda somente metodos de desenho; eventos/botoes em OnGUI sao mantidos e sinalizados.
+- Revogacao: backup de cena e copias dos scripts C# alterados.
+- Validacao do .zip e revisao estrutural efetuadas; compilacao/executavel Unity nao disponiveis neste ambiente.

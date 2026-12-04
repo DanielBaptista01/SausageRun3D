@@ -1,0 +1,72 @@
+SAUSAGE RUN 3D — HOTFIX SR59: CAMERA INICIA DENTRO/ATRAS DE SUPERFICIE
+Versao: SR59 V1 / Unity 6.6 (6000.6.6f1)
+
+ERRO REPORTADO
+[SR59] A lente iniciou dentro/atras de superficie e nao foi possivel determinar o lado externo.
+Origem no Console: Assets/SausageRun59/Runtime/SR59BarreiraVisaoExterna.cs
+  linha 491: ValidarAntesDoDesenho()
+  linha 406: LateUpdate()
+
+DIAGNOSTICO DA CENA ENVIADA
+- current_version.unity e um arquivo binario Unity 6000.6.6f1.
+- Contem referencias a CameraScooby e SR59BarreiraVisaoExterna.
+- Tambem contem sistemas SR52, SR53 e SR58 de camera.
+- O CODIGO-FONTE de SR59BarreiraVisaoExterna.cs nao estava no arquivo de cena enviado.
+- A aba de Visual Studio exibida no segundo print e SROnGUIVisualInstallerV273.cs;
+  nao e a origem da mensagem [SR59].
+
+O QUE O PACOTE FAZ
+1. Identifica a CameraScooby, a raiz Scooby e o script SR59 na cena aberta.
+2. Diagnostica intersecoes da lente com colliders nao pertencentes ao Scooby.
+3. Faz backup da cena na pasta SR59_Backups na raiz do projeto (fora de Assets).
+4. Adiciona SR59LensPreflightV1 apenas a CameraScooby. Nos primeiros 1,5 s de Play,
+   procura intersecao da lente com colliders e tenta um deslocamento limitado
+   (maximo 0,24 m), sem atravessar um obstaculo entre Scooby e a posicao proposta.
+   Se a correcao nao for segura, NAO move a camera e registra um aviso.
+5. Ajusta a ordem de execucao do SR59 para 31000, DEPOIS do pre-flight (30000),
+   para ele validar a camera apos os ajustes de spawn por outros scripts.
+6. A ordem de execucao do script SR59 e uma configuracao GLOBAL do projeto,
+   portanto tambem se aplica a outras cenas que usam o mesmo componente.
+7. Preserva SR59 ATIVO: nao esconde o erro e nao desliga a barreira de visao.
+8. Inclui reversao que remove o novo componente e restaura a ordem anterior.
+
+INSTALACAO
+1. Pare Play, feche Unity e faca backup do projeto.
+2. Extraia este ZIP na raiz do projeto (diretorio que contem Assets/ e ProjectSettings/).
+3. Abra Unity, aguarde compilar, carregue a cena jogavel usada no teste.
+4. Menu: Tools > Sausage Run 3D > Camera > 59.1 - Corrigir camera iniciando dentro da superficie.
+5. Clique 1 - DIAGNOSTICAR. Confirme CameraScooby, Scooby, SR59 e eventuais colliders.
+6. Marque a confirmacao e clique 2 - BACKUP + AJUSTAR ORDEM + INSTALAR PRE-FLIGHT.
+7. A Unity pode reimportar o script devido a ordem de execucao. Aguarde recompilacao.
+8. Pressione Play, limpe o Console e teste mover a camera perto de paredes/moveis.
+9. Clique em 3 - VALIDAR em Play para ver:
+    - Correcoes aplicadas
+    - Obstrucao atual
+    - Falha em encontrar posicao segura
+    - Nome do collider, se identificado
+10. Para reverter, pare Play e clique 4 - REMOVER PRE-FLIGHT E RESTAURAR ORDEM.
+
+TESTES NECESSARIOS
+A. Abrir a fase jogavel, sair da casinha e andar em corredores/quinas.
+B. Olhar para paredes, teto, baus, moveis e piso sem enxergar suas faces internas.
+C. Confirmar que a camera nao atravessa paredes/objetos nem desloca Scooby.
+D. Confirmar que o Console nao reproduz o erro [SR59] no inicio.
+E. Entrar/sair do bau e testar pendurar, pular e interagir, confirmando que
+   nenhuma mecanica foi alterada.
+
+LIMITES / SEGURANCA
+- Este reparo previne uma causa tipica: camera nascendo dentro de um collider e
+  scripts de camera executando na ordem errada.
+- O SR59 tambem pode reclamar de superfices sem Collider, malhas invertidas,
+  objetos com escala negativa, ou da matematica interna do SR59. Nesses casos,
+  o pre-flight NAO GARANTE a remocao do erro; ele nao mascara o problema.
+- A cena binaria nao permite inspecionar o corpo do metodo ValidarAntesDoDesenho.
+  Se o erro persistir, sera necessario analisar o arquivo REAL:
+  Assets/SausageRun59/Runtime/SR59BarreiraVisaoExterna.cs
+  especialmente linhas 380-510, para corrigir a causa exata.
+- Nao diminua indiscriminadamente o Near Clip Plane nem desative SR59, pois isso
+  pode reintroduzir a visao do interior dos objetos.
+
+CONFERENCIA
+Este pacote nao substitui arquivo .cs existente. Nao altera SR59 original,
+HUD V29, animacoes, audio, IA, fisica de Scooby, nem movimentacao.

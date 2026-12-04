@@ -1,0 +1,72 @@
+SAUSAGE RUN 3D | HUD DA BOLINHA + PONTO DE VITORIA V38
+Unity 6.6 (6000.6.6f1) — instalacao REVERSIVEL
+
+ESCOPO
+1) HUD novo para a bolinha, com a identidade verde-petroleo/dourado do jogo.
+2) Quando Scooby entra no alcance da bolinha, o HUD fica verde e pulsa suavemente.
+3) Indicacao de coleta: "RECUPERAR A BOLINHA" / "BOLINHA AO ALCANCE!".
+4) Marco dentro da casinha, com anel luminoso, flecha dourada que sobe/desce,
+   plaquinha e pequenos brilhos. E visual, nao um colisor.
+5) O estado de vitoria real continua sob responsabilidade dos scripts originais
+   (CasinhaScoobyObjetivo/SR38D_CasinhaObjetivo). NAO cria vitoria dupla.
+
+IMPORTANTE SOBRE O ALCANCE EXATO
+O arquivo de cena enviado anteriormente identifica o componente BolinhaColetavel
+com campos distanciaDeColeta, margemAdicionalCollider e distanciaContatoDireto,
+mas seu SCRIPT C# ORIGINAL nao esta neste pacote. Por padrao a V38 usa a
+DISTANCIA DE COLETA lida desse componente, e testa visibilidade livre.
+Isso e uma aproximacao conservadora — sem o codigo original, nao e possivel
+prometer equivalencia matematica em todos os casos (colliders, animacoes etc).
+Para precisao EXATA, exponha no handler original um campo/propriedade booleana
+que represente o comando de coleta, indique seu nome no instalador em
+"Booleano exato" e reexecute a instalacao. A V38 NAO muda distanciaDeColeta.
+
+A bolinha parece possuir coleta por proximidade na cena. Portanto a V38 NAO
+atribui a ela a tecla G sem comprovacao no gameplay; nao altera a coleta.
+Se a bolinha for desativada imediatamente apos estar no range, a V38 infere
+sua coleta SOMENTE PARA O VISUAL do checkpoint (nao dispara vitoria).
+Para correspondencia perfeita, quando a coleta real ocorrer, o script original pode chamar:
+  SR38BallHUD.OnBallCollected()  (ou MarkBallCollected())
+para informar o marco que a bolinha ja esta com Scooby.
+Para animar estado final apos a VITORIA REAL, pode chamar:
+  SR38VictoryBeacon.OnGameVictory().
+Essas chamadas sao OPCIONAIS e nao criam vitoria.
+
+COMO INSTALAR
+1. PARE Play, feche Unity e faca um backup do projeto inteiro.
+2. Copie o conteudo deste ZIP para a RAIZ do projeto Unity (nao na pasta Assets).
+3. Abra a cena jogavel mais recente, NAO a cena do menu principal.
+4. Tools > Sausage Run 3D > Gameplay > 38 - HUD da bolinha + checkpoint animado
+5. Execute 1 - DIAGNOSTICAR. Confira:
+   - Scooby
+   - BolinhaColetavel
+   - 38_CasinhaScooby_Corredor
+   - PisoInterno
+   - Spawn_Scooby (se disponivel)
+6. Execute 2 - BACKUP + INSTALAR V38 NA CENA.
+7. Em Scene View, clique 4 - LOCALIZAR CHECKPOINT.
+8. Entre em Play e execute 3 - VALIDAR EM PLAY.
+
+O INSTALADOR
+- Nao instala se nao achar o piso interno com Renderer/bounds validos.
+- Posiciona o anel dentro da area do PisoInterno, preferindo o Spawn_Scooby.
+- Cria os objetos 3D na cena e salva os materiais/malha em Generated.
+- Nao altera o codigo de BolinhaColetavel, DesafioBiscoitos ou o objetivo de vitoria.
+- Se detectar HUD de bolinha antigo, desativa SOMENTE esse HUD, via Undo.
+- Salva backup automatico da cena antes de modificar.
+- Pode reexecutar sem duplicar o novo checkpoint.
+- Inclui reversao da V38 e reativa as fontes antigas da bolinha.
+
+TESTES
+[A] Longe da bolinha: HUD nao aparece.
+[B] Na aproximacao: HUD dourado.
+[C] Em alcance validado e linha de visao: HUD verde pulsante.
+[D] Atras de obstaculo: HUD nao fica verde.
+[E] Coletar: a mecanica antiga deve continuar funcionando.
+[F] Na casinha: checkpoint flutua para cima/baixo sem colisoes.
+[G] Retornar com bolinha: a vitoria ocorre SOMENTE pelo sistema original.
+[H] Resetar cena: nao duplica HUD ou checkpoint.
+
+VALIDACAO
+Arquivos C# e ZIP foram checados estaticamente. Nao foi possivel executar a
+Unity 6.6 neste ambiente; compilacao e comportamento real devem ser validados.

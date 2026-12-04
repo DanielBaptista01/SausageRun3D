@@ -1,0 +1,74 @@
+SAUSAGE RUN 3D - INTERFACE IN-GAME V26 / UNITY 6.6
+================================================
+
+OBJETIVOS
+- Organizar a interface durante a fase: HUD compacto para energia, biscoitos e objetivo.
+- Ocultar sinalizadores visuais/debug conhecidos sem desligar scripts de jogabilidade.
+- Substituir o menu de opcoes V25 pelo menu V26, mantendo ESC.
+- Aplicar o volume geral ao AudioListener e volumes Musica/Efeitos a AudioSources reais.
+- Preservar o sistema de trilhas V23, variacoes de suspense, perseguicao e SFX originais.
+- Tela cheia: no Editor maximiza/restaura a aba Game; no executavel alterna Windowed / FullScreenWindow.
+- Restaurar o cursor quando fechar o menu; mantem mouse desbloqueado no menu.
+
+OBSERVACAO SOBRE O ARQUIVO ENVIADO
+O arquivo versao_atual.unity e uma cena Unity serializada em formato binario.
+Foi inspecionado para identificar componentes da AudioV23, menu V25 e HUD,
+mas nao foi regravado diretamente fora do Editor.
+O instalador C# modifica a cena salvando-a PELO PROPRIO UNITY e cria backup antes.
+
+COMO INSTALAR
+1. Pare o Play Mode. Salve a cena atual e faca backup do projeto.
+2. Feche Unity (recomendado) e extraia o ZIP na raiz D:\unity_games\SausageRun3D\,
+   que ja contem Assets\ e ProjectSettings\. NAO extraia dentro de Assets\.
+3. Abra Unity 6.6 e aguarde compilar. O projeto precisa ter UI/UGUI e Input System.
+4. Abra a cena jogavel ATUAL (nao SR_MenuPrincipal_V24).
+5. Acesse Tools > Sausage Run 3D > Gameplay > 26 - Limpar interface + corrigir volumes e tela cheia.
+6. Execute 1 - DIAGNOSTICAR CENA / AUDIO / HUD.
+7. Execute 2 - BACKUP + INSTALAR V26; o instalador cria um backup da cena
+   e desativa o GameObject SR_InGameOptions_V25 se encontrado.
+8. Execute 3 - VALIDAR INSTALACAO. Salve a cena.
+9. Pressione Play e ESC: abra o novo painel; arraste as tres barras e teste.
+10. Teste real: musicas e efeitos tocando > Musica 0%, 50%, 100%, depois
+    Efeitos 0%, 50%, 100%; Volume geral deve afetar ambos.
+11. Teste Tela cheia em Editor (maximizar/retornar Game) e no executavel gerado.
+12. Confira HUD compacto, coracoes, biscoitos e estados do jogo.
+
+ORGANIZACAO E CONTEUDO
+Assets/_SausageRun3D/InGameV26/Scripts/SRAudioVolumesV26.cs
+  Aplica os ganhos de audio existentes; nao substitui faixas ou sons.
+  Descobre AudioSources periodicamente; permite classificacao explicita no Inspector.
+Assets/_SausageRun3D/InGameV26/Scripts/SROptionsMenuV26.cs
+  Menu UGUI estilizado, ESC, cursor, 3 sliders, tela cheia e continuar/reiniciar/sair.
+Assets/_SausageRun3D/InGameV26/Scripts/SRCompactHudV26.cs
+  HUD compacto baseado em textos/campos de dados disponiveis; flags visuais legadas.
+Assets/_SausageRun3D/InGameV26/Editor/SRInGameUIInstallerV26.cs
+  Janela de diagnostico, backup, instalacao, validacao e reversao.
+
+IMPORTANTE SOBRE FONTES E SCRIPTS DE HUD
+A cena enviada usa diversos sistemas antigos de debug, alguns IMGUI (OnGUI).
+O V26 oculta somente os textos UGUI identificados e flags comuns como
+mostrarDiagnostico, mostrarHUD, mostrarObjetivo, mostrarDicas etc.
+Se um script desenhar texto por OnGUI SEM uma flag de exibicao, esse texto nao pode
+ser removido com seguranca sem conhecer o script fonte. Para esse caso, identifique
+pela Hierarchy/Inspector o script que o gera e envie seu .cs para ajuste cirurgico.
+NAO recomendamos desativar GameObjects de gameplay inteiros, pois isso quebra IA/fisica.
+
+AUDIO E TESTES
+O ganho AudioSource e calculado sem sobrescrever musicas/efeitos ou comandos Play/Stop.
+A fonte original pode ter volumes animados por um diretor V23. O driver observa e
+aplica o fator de musica/efeitos sobre o ultimo volume do diretor.
+A classificacao usa nome dos clips, objetos, diretor musical e duracao/loop.
+Se uma musica estiver indevidamente no canal Efeitos, selecione SR_InGameUI_V26
+na Hierarchy e atribua-a em SRAudioVolumesV26 > Explicit Music Sources;
+e o inverso em Explicit Effect Sources. Nao altere audioSource.playOnAwake.
+
+REVERSAO
+Tools > ... > 26 ... > 4 - REVERTER V26 (REABILITAR MENU V25).
+Para reversao integral, restaure o backup de cena em:
+Assets/_SausageRun3D/InGameV26/SceneBackups/[nome]_ANTES_V26_[timestamp].unity
+A reversao do instalador NAO altera as configuracoes do Input System em Player Settings.
+
+LIMITES DE VERIFICACAO
+Nao ha Editor Unity instalado neste ambiente para compilar ou testar Play.
+Foram verificadas a estrutura do codigo e a integridade do ZIP, mas o funcionamento
+precisa ser validado no Unity 6.6.6f1 com o projeto completo.

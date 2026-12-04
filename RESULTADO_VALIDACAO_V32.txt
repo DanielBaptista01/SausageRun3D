@@ -1,0 +1,12 @@
+VALIDACAO ESTATICA V32 — Unity 6.6
+NÃO substitui testes de compilação/Play na Unity.
+
+OK Assets/_SausageRun3D/InGameV31/Bowls/Runtime/SR31BowlInteraction.cs | 113 linhas | delimitadores balanceados
+OK Assets/_SausageRun3D/InGameV32/Bowls/Editor/SR32BowlsRemodelInstaller.cs | 677 linhas | delimitadores balanceados
+OK Assets/_SausageRun3D/InGameV32/Bowls/Runtime/SR32BowlHUDGlow.cs | 122 linhas | delimitadores balanceados
+
+Instalacao V32: bloqueia movimentacao se piso validado para ambos for ausente.
+Remodelagem V32: novos meshes e materiais gerados pelo Unity Editor, sem depender de FBX.
+HUD V32: muda a cor apenas se G estiver elegivel pelo SR31Bowl.CanUse.
+Integracao V31: audio e ScoobyVida originais preservados.
+Compilacao Unity / resultado Play: NÃO EXECUTADOS.

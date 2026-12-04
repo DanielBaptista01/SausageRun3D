@@ -1,0 +1,49 @@
+DIAGNOSTICO TECNICO — ETAPA 59
+
+DADOS UTILIZADOS:
+- Capturas e videos das etapas 52–58 do usuario.
+- SR58CameraContatoSeguro.cs (fornecido no ZIP da Etapa 58)
+- SR53CameraExteriorGuard.cs (ZIP da Etapa 53)
+- SR56ProtecaoProximidade.cs e SR56VisaoAnatomicaReal.cs (ZIP da Etapa 56)
+- Cena serializada version_project.unity, mas SEM os scripts atuais do jogo.
+
+CAUSA NO CODIGO SR58:
+- Ajustava cameraOlhos.transform.position, nao a raiz Scooby.
+- Ao aproximar-se, o controlador FP podia reposicionar a lente novamente.
+- Usava Colliders existentes, que nao necessariamente descrevem a malha
+  que o jogador enxerga em cenas com muitos objetos.
+
+CAUSAS EM ETAPAS ANTERIORES:
+- SR53CameraExteriorGuard, SR56ProtecaoProximidade e SR52CameraGuard
+  usam mascara de camera 0 + fundo preto para posicao insegura.
+- Esse procedimento oculta o defeito mas e desagradavel para jogar.
+
+ARQUITETURA DA NOVA BARREIRA:
+- Fisica 3D separada: meshes reais + contra-faces e AABBs conservadoras.
+- O clip plane da camera e o FOV determinam o raio da lente.
+- SphereCast entre a ultima posicao segura e o local atual.
+- OverlapSphere + ComputePenetration para recuar da pele do objeto.
+- Correcao aplicada a raiz do personagem, preservando relacao camera/cabeca.
+- Checagens em LateUpdate e antes de renderizar (URP/Builtin).
+- Suspensao no baú por pontos interiores e SR58OlharBau.Ativo.
+- Diagnostico: proxy count, caixas conservadoras, sem cobertura, recuos.
+
+O QUE NAO FOI VALIDADO NESTE AMBIENTE:
+- Compilacao real C# na Unity, execucao URP / Builtin em 6000.6.6f1.
+- Todos os objetos nao legiveis e/ou transparentes da cena.
+- Conflitos com todos os scripts atuais de movimento (nao recebidos).
+- Protecao de objetos instanciados via Addressables ou com mudanca de mesh
+  DURANTE o quadro (recriados/reconhecidos na proxima varredura).
+
+CRITERIOS DE ACEITACAO EM PLAY MODE:
+[ ] Encostar de frente em parede: sem ver o outro lado, sem ficar preto.
+[ ] Encostar de lado/canto: camera nao atravessa.
+[ ] Tentar atravessar parede fina rapidamente: barrado por swept sphere.
+[ ] Encostar na mesa/sofa: permanece fora da geometria.
+[ ] Objeto movel deslocado: nova posicao do mesh e respeitada.
+[ ] Janela/passagem real: movimento permitido em espaco aberto.
+[ ] Abertura e fechamento de bau: camera dentro dele sem teleporte da SR59.
+[ ] Saida e respawn: nao prende o jogador/teleporta a camera.
+[ ] Console: 0 erros, e sem avisos de modelos sem cobertura na area.
+[ ] Contador SR59 RecuosAplicados aumenta ao pressionar contra uma parede.
+[ ] FPS aceitavel na fase inteira.

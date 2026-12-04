@@ -1,0 +1,14 @@
+{
+  "version": "30.1",
+  "scope": "visual only: mouse instead of A and D",
+  "files": [
+    {
+      "path": "Assets/_SausageRun3D/InGameV30/ChestHUD/Editor/SRChestHUDInstallerV30.cs",
+      "sha256": "3f03e7f5a61e9a8b5e2ca9b4acb9683be75515eac2ec991ad6d6ae7a7d37eb55"
+    },
+    {
+      "path": "Assets/_SausageRun3D/InGameV30/ChestHUD/Runtime/SRChestHUDV30.cs",
+      "sha256": "b85371e0eb137d8d2f2263987cfdc2430506b4c07a73991d7eb9884c02fc5c01"
+    }
+  ]
+}

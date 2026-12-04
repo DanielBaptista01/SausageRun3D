@@ -1,0 +1,28 @@
+{
+  "version": "34",
+  "unity": "6000.6.6f1",
+  "scope": "InGame options layout; no audio/gameplay replacement",
+  "source_available": false,
+  "files": [
+    {
+      "path": "Assets/_SausageRun3D/InGameV34/Options/Editor/SRResponsiveOptionsInstallerV34.cs",
+      "sha256": "17636e58e93336995e3587b3c4b1544f68c6a12c9bb9c6c2883fb8f8e9bcd6c8"
+    },
+    {
+      "path": "Assets/_SausageRun3D/InGameV34/Options/Runtime/SRResponsiveOptionsV34.cs",
+      "sha256": "5eda14961c6091734b2d539dba63b8b8336da262a494e9c7d9c6511c48af1ecf"
+    },
+    {
+      "path": "CHANGELOG_V34.txt",
+      "sha256": "59a8f00c67e5521ecc73b697657c6c29c86e92de90387c056ad977f32bd4157f"
+    },
+    {
+      "path": "LEIA_PRIMEIRO_V34.txt",
+      "sha256": "9e85f45aa63cdfead2eafef1c5ffd85bd3834e87a95220f796ac0277ecdc0e6f"
+    },
+    {
+      "path": "RELATORIO_VALIDACAO_V34.txt",
+      "sha256": "13b59d83de64f75f36f4e26fa7e0f83044cf8cfe1dbe1350f44c7f5782a7ae80"
+    }
+  ]
+}

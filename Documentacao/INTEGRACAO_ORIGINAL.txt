@@ -1,0 +1,28 @@
+Etapa 65 - notas tecnicas
+
+Apenas ajustar o campo alcanceMordida no Inspector nao prova que todas as
+entradas possiveis de G estejam limitadas. A validacao deve ocorrer ANTES de
+criar a mordida e ANTES de mostrar o aviso da tecla G.
+
+Exemplo de ponto de integracao quando o codigo original contem:
+
+    if (Input.GetKeyDown(KeyCode.G)) { ... }
+
+O instalador transforma a leitura em:
+
+    if ((Input.GetKeyDown(KeyCode.G) && SausageRun65.SR65AlcanceMordida.PermiteG(this))) { ... }
+
+Este helper consulta a superficie fisica com Collider. Nao usa a raiz distante
+ou o ponto central da mesh como aproximação. Objetos apenas com Trigger
+ou sem Collider solido falham com segurança.
+
+LIMITACAO: o instalador nao pode identificar se o script original possui outra
+via de morder (por exemplo InputAction ou evento UI) nem como a label de G e
+montada. Se houver uma segunda via, ela tambem deve chamar PermiteG(this).
+Se o proprio ScoobyMordida buscar o alvo de modo incorreto apos o helper
+validar um objeto diferente, a selecao original tambem precisa ser corrigida.
+Para isso, forneca o codigo atual de ScoobyMordida.cs e ObjetoMordivel.cs.
+
+Ajuste anatomico: referenciaBoca nao deve ser a camera; deve apontar para o
+focinho/cabeca real, com offset frontal calibrado. O filtro nunca altera a
+malha do Scooby, as transformacoes fisicas ou o controle de arrasto.

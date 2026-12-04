@@ -1,0 +1,10 @@
+Checklist de teste no Unity 6.6
+1. Verificar Console sem erro CS0165 ou outro erro de compilacao.
+2. Antes de pegar a bolinha: seta e anel invisiveis inclusive ao entrar na casinha.
+3. Coletar 5 biscoitos e bolinha: o indicador aparece quando a coleta for CONFIRMADA.
+4. Olhar a placa de ambos lados: texto CHEGADA sem espelhamento.
+5. Abrir Scene e conferir quadro na parede interna direita.
+6. Recarregar fase: checkpoint de novo oculto ate obter a bolinha.
+7. Confirmar que as regras originais de vitoria e som nao foram modificadas.
+8. Se checkpoint nao aparecer depois de pegar, executar VALIDAR EM PLAY;
+   verificar bolinha obtida (HUD); conectar evento original OnBallCollected se necessario.

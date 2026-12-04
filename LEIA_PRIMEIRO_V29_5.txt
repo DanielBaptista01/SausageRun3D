@@ -1,0 +1,43 @@
+SAUSAGE RUN 3D - HUD V29.5 - UNITY 6.6 (6000.6.6f1)
+========================================================
+OBJETIVO UNICO: restaurar o aviso G - Agarrar / Arrastar e diminuir o alcance de ESPACO+Q - Pendurar.
+
+CAUSA DO G SUMIDO:
+A V29.4 fez SRHUDPromptSourceV27 exigir contato do colisor para desenhar o aviso inteiro.
+A V29.5 separa VISIBILIDADE (range/altura/flag original) de DESTAQUE (contato lateral real).
+G aparece dourado dentro do alcance, e fica verde somente ao encostar.
+Scooby acima do topo do movel continua impedido pelo SRPromptRangeV292 / SRGrabElevationV277.
+
+PENDURAR:
+A V29.4 permitia fallback de 0.75m a partir dos marcadores. O padrao V29.5 eh 0.35m.
+Adicionalmente, aplica o menor valor entre essa distancia e o campo 'alcanceMaximo'
+de cada BordaPenduravel, quando disponivel; aplica diferencaMaximaDeAltura.
+Se existir bool/callback REAL em ScoobyPendurar, ele tem prioridade.
+Essa geometria por si so nao prova que o comando ESPACO+Q esta habilitado.
+Para correspondencia EXATA com a mecanica, ligue ReportHangAvailability(bool) do SRHangHintV291
+nos eventos de entrar/sair do alcance do ScoobyPendurar original.
+
+COMO INSTALAR
+1. PARE Play; feche Unity; faca backup do projeto inteiro.
+2. Extraia este ZIP na RAIZ D:/unity_games/SausageRun3D e mantenha os .meta existentes.
+   Arquivos .cs da V29.4 e V27 serao substituidos; a versao antiga permanece no backup.
+3. Abra a cena jogavel e va em Tools > Sausage Run 3D > Gameplay > 29.5 - Restaurar G + alcance curto pendurar.
+4. Clique 1 DIAGNOSTICAR. Verifique fontes G, ScoobyPendurar e 66 marcadores.
+5. Clique 2 BACKUP + APLICAR V29.5, com Play desligado.
+6. Entre em Play e execute 3 VALIDAR NO PLAY.
+
+TESTES
+- No chao ao lado do movel, quando estiver dentro do range valido: G dourado.
+- Em contato lateral: G fica verde.
+- Ao afastar antes do limite: verde desaparece; eventualmente some G.
+- Sobre o topo de qualquer movel/plataforma acima: G oculto por limite de altura.
+- Borda longe: ESPACO+Q ausente.
+- Encostar na borda: ESPACO+Q presente SE o estado/limite geometricamente conservador validar.
+- Pendurado: painel de A/D, W, S e ESPACO continua como na V29.3.
+
+RESTRICOES / SEGURANCA
+- O instalador nao altera scripts originais de gameplay, controle de input, fisica ou cameras.
+- Mantem as classes e paths anteriores, evitando componentes Missing Script.
+- Faz backup da cena com sufixo _ANTES_V295_ antes de salvar.
+- Nenhum teste em Unity Editor foi executado neste ambiente; a compilacao final e o resultado em Play precisam ser validados localmente.
+- SE nenhuma fonte G ou nenhum alvo for encontrado, instale apenas apos inspecionar o script real de agarrar. Nao invente handlers.

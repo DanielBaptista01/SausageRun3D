@@ -1,0 +1,7 @@
+{
+  "name": "SR53.Runtime",
+  "rootNamespace": "SausageRun53",
+  "references": [],
+  "autoReferenced": true,
+  "noEngineReferences": false
+}

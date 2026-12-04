@@ -1,0 +1,55 @@
+SAUSAGE RUN 3D | CORRECAO DE GAMEPLAY + AUDIO V29
+Unity 6.6 (6000.6.6f1) | cena analisada: corrigir_som.unity
+
+OBJETIVOS
+1) HUD de BISCOITOS exibe o contador REAL de DesafioBiscoitos.
+   Se o contador nao puder ser descoberto, usa como alternativa as transicoes
+   de BiscoitoColetavel: objeto consumido, desativado, flag de coleta ou script desabilitado
+   perto do Scooby. NAO simula coleta por mera proximidade.
+2) Exibe [Q] Pendurar no mesmo HUD Canvas V27, quando ScoobyPendurar publica
+   disponibilidade ou perto de marcadores BordaPenduravel confirmados.
+   Usa distancia 3D para evitar avisos quando estiver muito acima/abaixo.
+3) Sons de coleta de biscoito, coleta de bolinha e fechamento da tampa.
+   Sao associados a eventos/mudancas reais, nao a proximidade isolada.
+   Inclui um efeito original para biscoito e copia dos WAVs V28 para bolinha/tampa.
+
+INSTALACAO
+1. Pare Play e FACA BACKUP do projeto Unity antes de qualquer modificacao.
+2. Feche a Unity e extraia o ZIP na raiz do projeto: D:\unity_games\SausageRun3D
+   A pasta Assets/_SausageRun3D/GameFixV29 sera adicionada.
+3. Abra a Unity 6.6 e espere a importacao / compilacao.
+4. Abra a cena jogavel corrigir_som (ou sua atual mais recente), SALVE-A.
+5. Tools > Sausage Run 3D > Gameplay > 29 - HUD biscoitos + Q pendurar + sons.
+6. 1 - DIAGNOSTICAR FONTES E EVENTOS. Confira:
+   DesafioBiscoitos, HUD V27, Scooby, BiscoitoColetavel, BolinhaColetavel,
+   ScoobyPendurar, BordaPenduravel, pivots da tampa e clipes WAV.
+7. 2 - BACKUP + INSTALAR V29 NA CENA.
+8. 3 - VALIDAR A INSTALACAO.
+9. Play: colete um biscoito REAL (HUD 1/5 + som), aproxime a borda
+   (deve surgir [Q] Pendurar), colete a bolinha e feche a tampa do bau.
+10. A janela de validacao no Play mostra a origem do contador e quantos sons dispararam.
+
+AJUSTES IMPORTANTES
+- Se o contador nao acompanhar DesafioBiscoitos, use o campo
+  'Campo contador (se souber)' com o nome exato identificado no diagnostico
+  (somente int/short/byte com valor 0..5); execute 2 novamente, fora do Play.
+- Se Q surgir longe, DESMARQUE 'Detectar marcadores BordaPenduravel' e
+  conecte 'Campo pode pendurar' a uma flag booleana REAL do ScoobyPendurar.
+  Alternativamente, o script do jogo pode enviar SetHangAvailable(bool).
+- Caso o pivô do bau nao seja identificado, selecione-o manualmente.
+  Se o script do bau expuser 'tampaAberta', informe-o no campo apropriado.
+- Se o som tocar no botao de teste mas nao na acao real, a coleta ou tampa pode
+  nao expor uma transicao observavel. Os hooks OnBiscuitCollected(),
+  OnBallPickedUp() e OnChestLidClosed() estao prontos para serem chamados
+  pelos callbacks originais.
+- Para nao duplicar efeitos, o componente verifica contadores da versao V28
+  e suprime novos disparos quando ela ja tratou o mesmo evento.
+- Nenhum script de gameplay existente e modificado nesta versao.
+  A etapa de instalacao apenas acrescenta/configura SR_GameplayFeedback_V29.
+- Nenhum componente OnGUI adicional e criado; os avisos utilizam SRHUDV27.
+- Verificar o pacote e os scripts NAO substitui testar o evento em Play na Unity.
+
+REVERSAO
+Use o botao 4 para remover apenas SR_GameplayFeedback_V29; antes de
+cada instalacao/reversao a ferramenta cria copia da cena em
+Assets/_SausageRun3D/GameFixV29/SceneBackups.

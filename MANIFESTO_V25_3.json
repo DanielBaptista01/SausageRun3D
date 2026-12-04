@@ -1,0 +1,13 @@
+{
+  "nome": "Sausage Run 3D - Input System V25.3",
+  "unity": "6000.6.6f1",
+  "alvo": "Input System Package (New)",
+  "arquivos": [
+    "Assets/_SausageRun3D/InGameV25/Scripts/SRInGameOptionsMenuV25.cs",
+    "Assets/_SausageRun3D/InGameV25/Scripts/SRDoghouseBowlInteractV25.cs",
+    "Assets/_SausageRun3D/InGameV25/Scripts/SRInputCompatV253.cs",
+    "Assets/_SausageRun3D/InGameV25/Editor/SRInputSystemAuditV253.cs"
+  ],
+  "preserva": ["MariaAI", "Scooby", "colisores", "animacoes", "sonorizacao", "decoracao V25.2", "cena original"],
+  "observacao": "Compilacao e Play precisam ser validados no Editor Unity do usuario."
+}

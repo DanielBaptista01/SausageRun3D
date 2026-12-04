@@ -1,0 +1,56 @@
+SAUSAGE RUN 3D - HUD PENDURAR V29.1
+Unity 6.6 (6000.6.6f1)
+
+OBJETIVO DESTA ATUALIZACAO
+- Quando a V29 informa que Scooby pode pendurar, mostra um cartao com:
+    [ ESPACO + Q ]  PENDURAR
+- Quando Scooby ja esta pendurado, substitui o aviso por um painel contendo:
+    PENDURADO NA BORDA
+    [A / D] Mover pela borda
+    [W] Subir
+    [S] Descer / soltar
+- O painel so aparece quando o estado pendurado for detectado.
+- Ambos os cards sao Canvas/UGUI, SEM OnGUI em Play.
+- O texto usa a identidade visual verde-petroleo, bege e dourado do jogo.
+- Os labels sao configuraveis no instalador e no componente, pois a cena
+  binaria fornecida NAO inclui o fonte ScoobyPendurar.cs para verificar teclas.
+
+IMPORTANTE: ESCOPO VISUAL
+Este pacote atualiza os avisos e a HUD; nao muda a condicao de entrada na
+mecanica ScoobyPendurar. A frase 'Espaco + Q' sera mostrada, mas se a mecanica
+original aceitar somente Q ou outra combinacao, e necessario ajustar
+ScoobyPendurar.cs separadamente. Nao alteramos a logica sem ter o fonte.
+
+DETECCAO REAL DE PENDURADO
+1. Procura campo/propriedade bool de estado em ScoobyPendurar;
+2. Se nao houver, procura no Animator estados/clips chamados Hang/Pendurar;
+3. Se nao expuser estado nem clip reconhecivel, use o campo
+   'Estado pendurado (bool)' ou chame ReportHanging(true/false) a partir
+   dos eventos reais OnHangStarted/OnHangStopped do script ScoobyPendurar.
+Apenas proximidade de borda NAO ativa o painel de controles pendurado.
+
+INSTALACAO
+1. Pare o Play Mode e faca backup do projeto.
+2. Extraia este ZIP na raiz do projeto SausageRun3D (pasta que contem Assets).
+3. Abra o projeto Unity e a cena JOGAVEL onde V29 e HUD V27 estao instaladas.
+4. Acesse Tools > Sausage Run 3D > Gameplay >
+    29.1 - Espaco + Q e controles pendurado
+5. Execute 1 - DIAGNOSTICAR CENA E ESTADO PENDURADO.
+6. Confira as teclas de subir, descer e mover contra a mecanica real. Ajuste-as
+   no instalador, se necessario. Valores iniciais sao A/D, W, S.
+7. Execute 2 - BACKUP + INSTALAR HUD DE PENDURAR.
+8. Execute 3 - VALIDAR CONFIGURACAO.
+9. Entre em Play e chegue a uma borda: deve aparecer 'ESPACO + Q - Pendurar'.
+10. Enquanto Scooby estiver realmente pendurado, deve aparecer o painel
+    com os controles. Ao sair, ambos desaparecem.
+11. Em Play use 'VALIDAR' para verificar o campo Fonte da deteccao.
+12. Se o painel nao aparecer, teste 'Simular Scooby pendurado' apenas no Editor
+    para confirmar a interface e depois clique 'Retomar deteccao automatica'.
+
+REVERSAO
+No instalador, clique 4 - REVERTER SOMENTE HUD V29.1.
+A ferramenta cria uma copia da cena antes da instalacao e da reversao em:
+Assets/_SausageRun3D/GameFixV29/HangHUDV291/SceneBackups/
+
+NENHUM SCRIPT EXISTENTE E SOBRESCRITO
+V27, V29, ScoobyPendurar, cenas, Input, MariaAI, audio e fisica continuam intactos.

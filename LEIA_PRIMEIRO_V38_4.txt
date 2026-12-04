@@ -1,0 +1,29 @@
+SAUSAGE RUN 3D — CORREÇÃO V38.4 | QUADRO DE MISSÃO COM TEXTO LEGÍVEL
+
+Problema corrigido:
+- O quadro interno da casinha estava aparecendo com o texto espelhado / ao contrário.
+
+Causa:
+- O Canvas World Space do quadro estava orientado no sentido oposto ao lado de leitura do jogador.
+
+Correção aplicada:
+- Rotação do quadro ajustada em 180° no eixo Y durante a instalação do V38.2,
+  preservando o restante da lógica já corrigida na V38.3.
+
+Arquivo corrigido:
+- Assets/_SausageRun3D/InGameV38/BallCheckpoint/Editor/SR38CheckpointFixInstallerV382.cs
+
+Como aplicar:
+1. Feche a Unity.
+2. Extraia este ZIP na raiz do projeto.
+3. Substitua apenas o arquivo .cs acima.
+4. Preserve o .meta original do seu projeto.
+5. Reabra a Unity e aguarde a recompilação.
+6. Abra o instalador:
+   Tools > Sausage Run 3D > Gameplay > 38.2 - Checkpoint so apos bolinha + quadro da missao
+7. Execute novamente:
+   2 - BACKUP + INSTALAR V38.2
+   Isso recriará o quadro com a orientação correta.
+
+Observação:
+- Esta correção é pontual e não altera coleta da bolinha, checkpoint, HUD ou vitória.

@@ -1,0 +1,67 @@
+{
+  "version": "23.7.0",
+  "unity_target": "6000.6.6f1",
+  "modifies_existing_v23_scripts": false,
+  "assets": [
+    {
+      "path": "Assets/_SausageRun3D/AudioV23/Scripts/SRChestAudioV237.cs",
+      "sha256": "94b6b1de12ad74c5a63ef8438f12f355c6343c00fb9181141ec7efa3fd5af899",
+      "bytes": 4846
+    },
+    {
+      "path": "Assets/_SausageRun3D/AudioV23/Scripts/SRGameplayWatchersV237.cs",
+      "sha256": "ed2a0bb43944fa59f79a2e77ec813d231cb737df3ac6c1a9225bba7114dd489e",
+      "bytes": 8185
+    },
+    {
+      "path": "Assets/_SausageRun3D/AudioV23/Scripts/SRGameplayAudioDirectorV237.cs",
+      "sha256": "de0dca3be43f3256d3c4f2bd417783c8ddb5a279d86fb3fd781ee99641a39d23",
+      "bytes": 8859
+    },
+    {
+      "path": "Assets/_SausageRun3D/AudioV23/Scripts/SRAudioSignalsV237.cs",
+      "sha256": "4f9cb5ca438311d52285716d1fd4410e6c68583f229f0ad9d62cdefa3daf152e",
+      "bytes": 1846
+    },
+    {
+      "path": "Assets/_SausageRun3D/AudioV23/Audio/GameplayV237/Vitoria_Casinha.wav",
+      "sha256": "6dfdc35767174176d57c8562cc437ab4cd639cffe3ef36dfb52f8af375df3105",
+      "bytes": 163244
+    },
+    {
+      "path": "Assets/_SausageRun3D/AudioV23/Audio/GameplayV237/Derrota_Maria.wav",
+      "sha256": "6ef25ad41ef330afcc0e37098c9da7a9bdcf96e352c7a770cc01d7a79960f288",
+      "bytes": 144044
+    },
+    {
+      "path": "Assets/_SausageRun3D/AudioV23/Audio/GameplayV237/Bolinha_Pegou.wav",
+      "sha256": "7eaaaa0ede47d30c37f0ec90eb06ad2971ddee466019fa5cabc6c96ffd2d65c7",
+      "bytes": 39404
+    },
+    {
+      "path": "Assets/_SausageRun3D/AudioV23/Audio/GameplayV237/Bau_Interior_Abafado.wav",
+      "sha256": "bbe233345cf275a7f10fc99adc14b1d20573ee28da250a11e459b853049098c0",
+      "bytes": 264044
+    },
+    {
+      "path": "Assets/_SausageRun3D/AudioV23/Audio/GameplayV237/Bau_Tampa_Fechar.wav",
+      "sha256": "d8037c777c29bbf32c72498a861e2e3642de239a0b5a24302f5d0442c3ef45e5",
+      "bytes": 47084
+    },
+    {
+      "path": "Assets/_SausageRun3D/AudioV23/Audio/GameplayV237/Biscoito_Coletado.wav",
+      "sha256": "ec4afbe4394ac0f5f7c6628189d213b86791a4be9985b4781108ecf11121fda0",
+      "bytes": 40844
+    },
+    {
+      "path": "Assets/_SausageRun3D/AudioV23/Audio/GameplayV237/Bau_Tampa_Abrir.wav",
+      "sha256": "d9bf1ca3325f3e985bbbcae45aab07deee1659db30bdbf59dd7b814b11d36250",
+      "bytes": 60044
+    },
+    {
+      "path": "Assets/_SausageRun3D/AudioV23/Editor/SRGameplayAudioInstallerV237.cs",
+      "sha256": "4147230f7a060cfc63711dc79e21c082d2b3792a3d59406191d0d389bfce7695",
+      "bytes": 20675
+    }
+  ]
+}

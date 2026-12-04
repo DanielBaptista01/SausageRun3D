@@ -1,0 +1,11 @@
+--- SR38BallHUD.cs (V38)
++++ SR38BallHUD.cs (V38.1)
+@@ -118,7 +118,7 @@
+             bool nearby = currentDistance <= pickupRange;
+             bool preview = currentDistance <= Mathf.Max(previewDistance, pickupRange);
+ 
+-            bool authoritative;
++            bool authoritative = false; // V38.1: inicializa mesmo quando a verificacao condicional e interrompida.
+             bool foundAuthoritative = preferOriginalCanCollect &&
+                 !string.IsNullOrWhiteSpace(originalCanCollectBool) &&
+                 TryReadBoolean(bolinhaColetavel, originalCanCollectBool, out authoritative);

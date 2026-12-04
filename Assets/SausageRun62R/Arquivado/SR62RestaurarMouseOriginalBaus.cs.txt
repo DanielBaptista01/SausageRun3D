@@ -1,0 +1,361 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+/// <summary>
+/// ETAPA 62 - restaura a responsabilidade da camera e do mouse ao BauTesouroEsconderijo
+/// original (mecanica introduzida na etapa 31). Nao implementa um segundo mouse-look.
+/// Desativa os controladores 58/61, incluindo substituicoes 61A/61B, mantendo a Etapa 59.
+/// Nao altera a geometria, a tampa, as coordenadas ou os controles normais do Scooby.
+/// </summary>
+public sealed class SR62RestaurarMouseOriginalBaus : EditorWindow
+{
+    const string PastaBackup = "Assets/SausageRun62/Backups";
+    const string CampoMouse = "sensibilidadeVisaoDentro";
+    const string CampoLimite = "anguloMaximoOlharLateral";
+
+    private readonly List<MonoBehaviour> originais = new List<MonoBehaviour>();
+    private readonly List<MonoBehaviour> interferentes = new List<MonoBehaviour>();
+    private readonly List<MonoBehaviour> guardas59 = new List<MonoBehaviour>();
+    private readonly List<MonoBehaviour> guardas58 = new List<MonoBehaviour>();
+    private Camera olhos;
+    private SceneAsset backupAnterior;
+    private string diagnostico = "Clique em DETECTAR para examinar a cena atual.";
+    private string previewBackup = "Nenhum backup selecionado.";
+    private Vector2 rolagem;
+    private bool reabilitarOriginal = true;
+    private bool sincronizarBausNa59 = true;
+    private bool desligarGuarda58Duplicado = true;
+    private bool restaurarMouseDoBackup = false;
+    private readonly Dictionary<string, Vector2> parametrosBackup = new Dictionary<string, Vector2>();
+    private int pareadosBackup;
+
+    [MenuItem("Sausage Run/62 - RESTAURAR mouse ORIGINAL dos baus (Etapa 31)", false, 62)]
+    public static void AbrirSausage() { GetWindow<SR62RestaurarMouseOriginalBaus>("Scooby 62 - Restaurar Bau 31"); }
+
+    [MenuItem("Tools/Scooby/62 - Restaurar mouse da Etapa 31", false, 62)]
+    public static void AbrirTools() { AbrirSausage(); }
+
+    private void OnEnable() { Detectar(); }
+    private void OnInspectorUpdate() { if (EditorApplication.isPlaying) Repaint(); }
+
+    private static IEnumerable<MonoBehaviour> ComponentesDaCena(Scene cena)
+    {
+        if (!cena.IsValid() || !cena.isLoaded) yield break;
+        foreach (GameObject root in cena.GetRootGameObjects())
+            foreach (MonoBehaviour b in root.GetComponentsInChildren<MonoBehaviour>(true))
+                if (b != null) yield return b;
+    }
+
+    private static IEnumerable<Camera> CamerasDaCena(Scene cena)
+    {
+        if (!cena.IsValid() || !cena.isLoaded) yield break;
+        foreach (GameObject root in cena.GetRootGameObjects())
+            foreach (Camera c in root.GetComponentsInChildren<Camera>(true))
+                if (c) yield return c;
+    }
+
+    // Caminho de nomes usado SOMENTE para buscar os baus em uma cena historica;
+    // nomes/caminhos duplicados sao explicitamente rejeitados.
+    private static string CaminhoUnicoDesejado(Transform t)
+    {
+        var nomes = new List<string>();
+        while (t) { nomes.Add(t.name); t = t.parent; }
+        nomes.Reverse();
+        return string.Join("/", nomes.ToArray());
+    }
+
+    private static SerializedProperty Campo(MonoBehaviour mb, string campo)
+    {
+        return new SerializedObject(mb).FindProperty(campo);
+    }
+
+    private static Transform TransformCampo(MonoBehaviour mb, string campo)
+    {
+        if (!mb) return null;
+        SerializedProperty prop = Campo(mb, campo);
+        return prop != null && prop.propertyType == SerializedPropertyType.ObjectReference
+            ? prop.objectReferenceValue as Transform : null;
+    }
+
+    private static string FloatCampo(MonoBehaviour mb, string campo)
+    {
+        SerializedProperty p = Campo(mb, campo);
+        return p != null && p.propertyType == SerializedPropertyType.Float
+            ? p.floatValue.ToString("0.###") : "NAO ENCONTRADO";
+    }
+
+    private void Detectar()
+    {
+        originais.Clear(); interferentes.Clear(); guardas59.Clear(); guardas58.Clear();
+        Scene cena = SceneManager.GetActiveScene();
+        olhos = CamerasDaCena(cena).FirstOrDefault(c => c.name == "Scooby_Visao_Olhos");
+        foreach (MonoBehaviour mb in ComponentesDaCena(cena))
+        {
+            string tipo = mb.GetType().Name;
+            if (tipo == "BauTesouroEsconderijo") originais.Add(mb);
+            else if (tipo == "SR61VisaoBauAberto" || tipo == "SR58OlharBau") interferentes.Add(mb);
+            else if (tipo == "SR59BarreiraVisaoExterna") guardas59.Add(mb);
+            else if (tipo == "SR58CameraContatoSeguro") guardas58.Add(mb);
+        }
+        var s = new StringBuilder();
+        s.AppendLine("CENA: " + cena.path);
+        s.AppendLine("Scooby_Visao_Olhos: " + (olhos ? "DETECTADA" : "NAO ENCONTRADA"));
+        s.AppendLine("BauTesouroEsconderijo (ORIGINAL): " + originais.Count);
+        s.AppendLine("Controladores paralelos SR58/SR61/61A/61B: " + interferentes.Count +
+                     " (habilitados: " + interferentes.Count(x => x && x.enabled) + ")");
+        s.AppendLine("Barreira 59 preservada: " + guardas59.Count);
+        foreach (MonoBehaviour b in originais)
+        {
+            s.AppendLine("BAU " + CaminhoUnicoDesejado(b.transform) +
+                         " | original=" + (b.enabled ? "ATIVO" : "DESATIVADO") +
+                         " | mouse=" + FloatCampo(b, CampoMouse) +
+                         " | limite=" + FloatCampo(b, CampoLimite) +
+                         " | interior=" + (TransformCampo(b, "pontoInterior") ? "OK" : "FALTA") +
+                         " | tampa=" + (TransformCampo(b, "tampaPivo") ? "OK" : "FALTA"));
+        }
+        foreach (MonoBehaviour c in interferentes)
+            s.AppendLine("INTERFERENCIA: " + c.GetType().Name + " | " +
+                         CaminhoUnicoDesejado(c.transform) + " | ativo=" + c.enabled);
+        if (originais.Count == 0)
+            s.AppendLine("ERRO: nao ha BauTesouroEsconderijo na cena; desativar controladores nao restauraria a mecanica.");
+        if (olhos)
+        {
+            s.AppendLine("COMPONENTES NA CAMERA (diagnostico, sem alterar):");
+            foreach (MonoBehaviour mb in olhos.GetComponents<MonoBehaviour>())
+                if (mb) s.AppendLine("  " + mb.GetType().Name + " - " + (mb.enabled ? "ATIVO" : "desativado"));
+        }
+        diagnostico = s.ToString();
+        Repaint();
+    }
+
+    private void OnGUI()
+    {
+        GUILayout.Label("CORRECAO 62 | RESTAURAR MOUSE DA ETAPA 31", EditorStyles.boldLabel);
+        EditorGUILayout.HelpBox(
+            "As correcoes 61, 61A e 61B podem sobrescrever a rotacao feita pelo BauTesouroEsconderijo " +
+            "original ate mesmo no instante de renderizacao. Esta ferramenta DESATIVA esses controladores " +
+            "em vez de criar mais um. Mantem as configuracoes, a geometria e a barreira 59.", MessageType.Info);
+        if (GUILayout.Button("1. DETECTAR BAUS E CONFLITOS DE CAMERA", GUILayout.Height(35))) Detectar();
+        EditorGUILayout.ObjectField("Scooby_Visao_Olhos", olhos, typeof(Camera), true);
+        reabilitarOriginal = EditorGUILayout.ToggleLeft("Ativar BauTesouroEsconderijo original, se estiver desativado", reabilitarOriginal);
+        sincronizarBausNa59 = EditorGUILayout.ToggleLeft("Manter a excecao dos baus na barreira 59", sincronizarBausNa59);
+        desligarGuarda58Duplicado = EditorGUILayout.ToggleLeft("Desativar recuo duplicado 58 (somente quando a 59 existir)", desligarGuarda58Duplicado);
+
+        EditorGUILayout.Space(8);
+        GUILayout.Label("OPCIONAL - RECUPERAR PARAMETROS DE MOUSE DE UM BACKUP", EditorStyles.boldLabel);
+        EditorGUILayout.HelpBox("Se tiver uma cena backup da Etapa 31, selecione-a para copiar APENAS " +
+            "sensibilidadeVisaoDentro e anguloMaximoOlharLateral. A copia e opcional; " +
+            "nao importa coordenadas, colliders, malhas ou baus antigos.", MessageType.None);
+        SceneAsset novo = (SceneAsset)EditorGUILayout.ObjectField("Cena backup da Etapa 31", backupAnterior, typeof(SceneAsset), false);
+        if (novo != backupAnterior)
+        {
+            backupAnterior = novo;
+            parametrosBackup.Clear(); pareadosBackup = 0;
+            previewBackup = "Backup alterado. Clique em LER BACKUP para comparar.";
+            restaurarMouseDoBackup = false;
+        }
+        using (new EditorGUI.DisabledScope(EditorApplication.isPlaying || !backupAnterior))
+        if (GUILayout.Button("2. LER BACKUP SEM MODIFICAR A CENA", GUILayout.Height(30))) LerBackup();
+        restaurarMouseDoBackup = EditorGUILayout.ToggleLeft(
+            "Restaurar somente sensibilidade e limite de olhar dos baus correspondentes", restaurarMouseDoBackup);
+        EditorGUILayout.HelpBox(previewBackup, MessageType.None);
+
+        bool pronto = !EditorApplication.isPlaying && olhos && originais.Count > 0 &&
+                      (!restaurarMouseDoBackup || pareadosBackup > 0);
+        using (new EditorGUI.DisabledScope(!pronto))
+        if (GUILayout.Button("3. BACKUP + RESTAURAR MECANICA ORIGINAL DO BAU", GUILayout.Height(47))) Aplicar();
+
+        if (EditorApplication.isPlaying && olhos)
+        {
+            EditorGUILayout.Space(10);
+            GUILayout.Label("PLAY MODE - VERIFICACAO", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Rotacao da camera", olhos.transform.eulerAngles.ToString("F1"));
+            EditorGUILayout.LabelField("Cursor", Cursor.lockState + " / visivel=" + Cursor.visible);
+            EditorGUILayout.HelpBox("Entre no bau, abra a tampa e mova o mouse na aba Game. " +
+                "Se a rotacao nao mudar APOS desativar os controladores, o script original " +
+                "BauTesouroEsconderijo ou o input principal precisara ser corrigido no codigo-fonte.", MessageType.Info);
+        }
+        if (GUILayout.Button("COPIAR DIAGNOSTICO")) EditorGUIUtility.systemCopyBuffer = diagnostico;
+        rolagem = EditorGUILayout.BeginScrollView(rolagem);
+        EditorGUILayout.SelectableLabel(diagnostico, EditorStyles.textArea, GUILayout.MinHeight(175));
+        EditorGUILayout.EndScrollView();
+    }
+
+    private void LerBackup()
+    {
+        parametrosBackup.Clear(); pareadosBackup = 0;
+        string caminho = AssetDatabase.GetAssetPath(backupAnterior);
+        Scene atual = SceneManager.GetActiveScene();
+        if (string.IsNullOrEmpty(caminho) || caminho == atual.path)
+        {
+            previewBackup = "ERRO: escolha uma cena backup diferente da cena atual.";
+            return;
+        }
+        Scene historica = default(Scene);
+        try
+        {
+            historica = EditorSceneManager.OpenScene(caminho, OpenSceneMode.Additive);
+            var grupos = ComponentesDaCena(historica)
+                .Where(b => b.GetType().Name == "BauTesouroEsconderijo")
+                .GroupBy(b => CaminhoUnicoDesejado(b.transform))
+                .ToDictionary(g => g.Key, g => g.ToArray());
+            var gruposAtuais = originais.GroupBy(b => CaminhoUnicoDesejado(b.transform))
+                .ToDictionary(g => g.Key, g => g.ToArray());
+            foreach (KeyValuePair<string, MonoBehaviour[]> par in grupos)
+            {
+                if (par.Value.Length != 1 || !gruposAtuais.TryGetValue(par.Key, out MonoBehaviour[] local) || local.Length != 1) continue;
+                SerializedProperty sens = Campo(par.Value[0], CampoMouse);
+                SerializedProperty limite = Campo(par.Value[0], CampoLimite);
+                if (sens == null || limite == null || sens.propertyType != SerializedPropertyType.Float ||
+                    limite.propertyType != SerializedPropertyType.Float || sens.floatValue <= 0f || limite.floatValue <= 0f) continue;
+                parametrosBackup[par.Key] = new Vector2(sens.floatValue, limite.floatValue);
+                pareadosBackup++;
+            }
+            previewBackup = "Parametros de mouse correspondentes: " + pareadosBackup + "/" + originais.Count +
+                ". Correspondencia EXATA pelo caminho unico, sem duplicatas. Outros baus ficarao inalterados.";
+        }
+        catch (Exception ex)
+        {
+            parametrosBackup.Clear(); pareadosBackup = 0;
+            previewBackup = "Falha ao ler a cena backup: " + ex.Message;
+            Debug.LogWarning("[SR62] " + previewBackup);
+        }
+        finally
+        {
+            if (historica.IsValid() && historica.isLoaded) EditorSceneManager.CloseScene(historica, true);
+            if (atual.IsValid() && atual.isLoaded) SceneManager.SetActiveScene(atual);
+            Repaint();
+        }
+    }
+
+    private int Sincronizar59()
+    {
+        var pontos = originais.Select(b => TransformCampo(b, "pontoInterior"))
+            .Where(t => t).Distinct().ToArray();
+        int alterados = 0;
+        foreach (MonoBehaviour guarda in guardas59)
+        {
+            if (!guarda) continue;
+            SerializedObject so = new SerializedObject(guarda);
+            SerializedProperty array = so.FindProperty("pontosInterioresBaus");
+            if (array == null || !array.isArray) continue;
+            var lista = new List<UnityEngine.Object>();
+            for (int i = 0; i < array.arraySize; i++)
+            {
+                UnityEngine.Object t = array.GetArrayElementAtIndex(i).objectReferenceValue;
+                if (t && !lista.Contains(t)) lista.Add(t);
+            }
+            foreach (Transform t in pontos)
+                if (!lista.Contains(t)) lista.Add(t);
+            if (lista.Count == array.arraySize) continue;
+            Undo.RecordObject(guarda, "SR62: preservar excecoes de bau na barreira 59");
+            array.arraySize = lista.Count;
+            for (int i = 0; i < lista.Count; i++) array.GetArrayElementAtIndex(i).objectReferenceValue = lista[i];
+            so.ApplyModifiedProperties();
+            EditorUtility.SetDirty(guarda);
+            alterados++;
+        }
+        return alterados;
+    }
+
+    private void Aplicar()
+    {
+        Scene cena = SceneManager.GetActiveScene();
+        if (EditorApplication.isPlaying || !cena.IsValid() || !cena.isLoaded || string.IsNullOrEmpty(cena.path))
+        {
+            EditorUtility.DisplayDialog("Etapa 62", "Saia do Play Mode e SALVE a cena primeiro.", "OK"); return;
+        }
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        string resumo = "Desativar TODOS os SR61VisaoBauAberto e SR58OlharBau que controlam a camera.\n" +
+                        "Restituir o controle ao BauTesouroEsconderijo original.\n" +
+                        "Nao modificar as tampas, posicoes, escalas, animacoes ou WASD.\n" +
+                        "Preservar a barreira SR59.\n" +
+                        (restaurarMouseDoBackup ? "Copiar parametros de mouse do backup para " + pareadosBackup + " bau(s).\n" :
+                         "Manter os parametros atuais do baus.\n") +
+                        "Criar copia COMPLETA da cena antes de alterar.";
+        if (!EditorUtility.DisplayDialog("Sausage Run 62 | Restaurar Etapa 31", resumo,
+            "FAZER BACKUP E RESTAURAR", "CANCELAR")) return;
+        try
+        {
+            Directory.CreateDirectory(PastaBackup);
+            string arquivoBackup = AssetDatabase.GenerateUniqueAssetPath(PastaBackup + "/" +
+                Path.GetFileNameWithoutExtension(cena.path) + "_antes62.unity");
+            File.Copy(cena.path, arquivoBackup);
+            AssetDatabase.ImportAsset(arquivoBackup);
+            Undo.IncrementCurrentGroup();
+            int grupo = Undo.GetCurrentGroup();
+            Undo.SetCurrentGroupName("SR62 - devolver camera a BauTesouroEsconderijo (Etapa 31)");
+            int desativados = 0, reativados = 0, restaurados = 0, desligados58 = 0;
+            foreach (MonoBehaviour mb in interferentes)
+            {
+                if (!mb || !mb.enabled) continue;
+                Undo.RecordObject(mb, "SR62: desativar controlador paralelo de bau");
+                mb.enabled = false;
+                EditorUtility.SetDirty(mb);
+                desativados++;
+            }
+            if (reabilitarOriginal)
+            foreach (MonoBehaviour b in originais)
+            {
+                if (!b || b.enabled) continue;
+                Undo.RecordObject(b, "SR62: reativar bau original");
+                b.enabled = true;
+                EditorUtility.SetDirty(b);
+                reativados++;
+            }
+            if (desligarGuarda58Duplicado && guardas59.Any(g => g && g.enabled))
+            foreach (MonoBehaviour g in guardas58)
+            {
+                if (!g || !g.enabled) continue;
+                Undo.RecordObject(g, "SR62: desativar guarda de camera 58 duplicado");
+                g.enabled = false;
+                EditorUtility.SetDirty(g);
+                desligados58++;
+            }
+            if (restaurarMouseDoBackup)
+            foreach (MonoBehaviour b in originais)
+            {
+                if (!b || !parametrosBackup.TryGetValue(CaminhoUnicoDesejado(b.transform), out Vector2 valores)) continue;
+                SerializedObject so = new SerializedObject(b);
+                SerializedProperty s = so.FindProperty(CampoMouse), l = so.FindProperty(CampoLimite);
+                if (s == null || l == null || s.propertyType != SerializedPropertyType.Float ||
+                    l.propertyType != SerializedPropertyType.Float) continue;
+                Undo.RecordObject(b, "SR62: recuperar mouse da Etapa 31");
+                s.floatValue = valores.x;
+                l.floatValue = valores.y;
+                so.ApplyModifiedProperties();
+                EditorUtility.SetDirty(b);
+                restaurados++;
+            }
+            int g59 = sincronizarBausNa59 ? Sincronizar59() : 0;
+            Undo.CollapseUndoOperations(grupo);
+            EditorSceneManager.MarkSceneDirty(cena);
+            EditorSceneManager.SaveScene(cena);
+            string fim = "Copia da cena: " + arquivoBackup +
+                "\nControladores paralelos DESATIVADOS: " + desativados +
+                "\nScripts originais reativados: " + reativados +
+                "\nParametros de mouse recuperados: " + restaurados +
+                "\nGuardas 58 duplicados desativados: " + desligados58 +
+                "\nBarreiras 59 sincronizadas: " + g59 +
+                "\n\nEntre no Play Mode: baú > tampa aberta > clique Game > mova o mouse.";
+            Debug.Log("[SR62] " + fim);
+            EditorUtility.DisplayDialog("Etapa 62 | Reparacao instalada", fim, "OK");
+            Detectar();
+        }
+        catch (Exception ex)
+        {
+            Debug.LogException(ex);
+            EditorUtility.DisplayDialog("Erro - Etapa 62", ex.Message +
+                "\nRestaure a cena pelo backup criado, se necessario.", "OK");
+        }
+    }
+}
+#endif

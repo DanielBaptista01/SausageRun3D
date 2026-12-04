@@ -1,0 +1,27 @@
+SAUSAGE RUN 3D - CORRECAO V38.1 | Unity 6.6
+
+Erro corrigido:
+Assets/_SausageRun3D/InGameV38/BallCheckpoint/Runtime/SR38BallHUD.cs(126,47): error CS0165: Use of unassigned local variable 'authoritative'
+
+Causa:
+A avaliacao com && pode terminar antes de TryReadBoolean(..., out authoritative),
+deixando a variavel local sem inicializacao definitiva para o compilador C#.
+
+Modificacao UNICA no codigo:
+  bool authoritative;
+passa a:
+  bool authoritative = false;
+
+COMO APLICAR:
+1. PARE Play Mode e feche Unity. Faca backup do script original.
+2. Extraia o ZIP na RAIZ do projeto SausageRun3D (a pasta acima de Assets).
+3. Confirme que a substituicao ocorreu em:
+   Assets/_SausageRun3D/InGameV38/BallCheckpoint/Runtime/SR38BallHUD.cs
+4. Preserve o .meta existente, nao duplique o script nem extraia dentro de Assets.
+5. Reabra o Unity e aguarde a recompilacao. Confira a Console.
+
+NAO modificado: scripts de checkpoint, instalador, cena Unity, gameplay, efeitos,
+regra de distancia, habilidade de coletar ou estado de vitoria.
+
+Verificacoes executadas: comparacao do arquivo original V38 e ZIP integro.
+Compilacao no Unity nao foi executada neste ambiente.

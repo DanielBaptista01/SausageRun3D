@@ -1,0 +1,10 @@
+V39 - MENU DE TECLAS
++ Botao TECLAS entre CONTINUAR e REINICIAR FASE.
++ 4 botoes centralizados com altura reduzida para caber no painel.
++ Guia interativo com titulo, seções em cartões e rolamento vertical.
++ Movimento, interação, pendurar, dentro do baú, objetivos.
++ VOLTAR retorna às opções sem disparar os callbacks de pausa/retomada.
++ Quando ESC fecha o menu, a próxima abertura volta às opções.
++ O novo conteúdo usa o mesmo Canvas e a mesma moldura; sem duplicação.
++ Campos de texto para tecla de correr/morder configuráveis no Inspector.
+= Sem alterar jogabilidade, áudio, UI de gameplay ou lógica do menu V37.

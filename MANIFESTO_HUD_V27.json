@@ -1,0 +1,20 @@
+{
+  "name": "SausageRun3D_HUD_V27_Coracoes_Interacoes_MigracaoOnGUI",
+  "version": "27.1",
+  "target_unity": "6000.6.6f1",
+  "files": [
+    "Assets/_SausageRun3D/InGameV27/Scripts/SRHUDV27.cs",
+    "Assets/_SausageRun3D/InGameV27/Scripts/SRHeartGraphicV27.cs",
+    "Assets/_SausageRun3D/InGameV27/Scripts/SRHUDPromptSourceV27.cs",
+    "Assets/_SausageRun3D/InGameV27/Scripts/SRHUDV27EventRelay.cs",
+    "Assets/_SausageRun3D/InGameV27/Scripts/SRHUDV27InstallState.cs",
+    "Assets/_SausageRun3D/InGameV27/Editor/SRHUDInstallerV27.cs",
+    "Assets/_SausageRun3D/InGameV27/Editor/SROnGUIMigratorV27.cs"
+  ],
+  "migration": {
+    "legacy_ugui": "runtime hidden; original data retained",
+    "legacy_ongui_noninteractive": "guarded with backups by opt-in tool",
+    "legacy_ongui_interactive": "reported for manual callback migration; never auto-disabled"
+  },
+  "tests": "static/integrity; Unity 6.6 runtime verification still required"
+}

@@ -1,0 +1,13 @@
+{
+  "nome": "Sausage Run 3D — HUD bolinha V38.5",
+  "unity": "6.6",
+  "substituir": "Assets/_SausageRun3D/InGameV38/BallCheckpoint/Runtime/SR38BallHUD.cs",
+  "arquivo_sha256": "07736bb01736e94553ab652f3434eef73831165c096701851e986bc8cfe6437f",
+  "altera_mecanica_de_coleta": false,
+  "mudancas": [
+    "E fixo",
+    "Pegar a bolinha fixo",
+    "dourado/verde somente por readyGreen",
+    "HUD horizontal sem subtitulo"
+  ]
+}

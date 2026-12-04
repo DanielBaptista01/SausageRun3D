@@ -1,0 +1,34 @@
+ETAPA 55 — MATRIZ DE ACEITACAO
+
+[ ] Play Mode: frente — orelhas nas duas bordas, focinho curto com nariz na base central.
+[ ] Play Mode: olhar cima — orelhas e focinho continuam visiveis, sem triângulos soltos.
+[ ] Play Mode: olhar para esquerda e direita — HUD nao gira separado nem some.
+[ ] Play Mode: olhar 18-64 graus abaixo — patas entram progressivamente.
+[ ] Play Mode: olhar totalmente para baixo — focinho pequeno, patas dianteiras na base.
+[ ] Renderizacao: camera dos olhos nao enxerga dentro do Scooby 3D original.
+[ ] Renderizacao: Scene View e demais cameras continuam mostrando o modelo 3D integral.
+[ ] Sem sobreposicao com malha antiga SR54_Focinho_Original_FP.
+[ ] WASD, mouse vertical, caminhada, salto e agachamento identicos ao original.
+[ ] UI: cliques em controles nao interceptados pelo desenho (raycastTarget=false).
+[ ] Baú: se camera especial estiver ativa, silhuetas se ocultam quando necessário.
+[ ] Mudanca de resolucao/aspect ratio: nao distorce perigosamente o layout.
+[ ] Console: nenhum erro vermelho da Etapa 55.
+[ ] Paredes/moveis: a protecao de cenario ativa continua funcionando, se presente.
+
+PONTOS TECNICOS
+- Uma representacao em Canvas ScreenSpaceOverlay sempre se mantem visivel
+  independentemente de camera rotation/near clip, evitando cortes anatomicos.
+- Nenhuma malha original foi reescrita. O design alterado e EXCLUSIVAMENTE
+  a aparencia da visao em primeira pessoa. O corpo 3D tem anatomia original.
+- Ocultacao por Camera usa Renderer.forceRenderingOff nos callbacks URP e Built-in.
+- Viewmodels da Etapa 54 sao desligados, nao apagados.
+- O script de renderizacao SR55 NAO protege sozinho paredes e moveis; um
+  Collider/mesh adequado e um guard de cenario sao necessarios se a lente
+  puder atravessar os objetos.
+- A cor, o nariz e o contorno do desenho sao customizaveis no Inspector.
+- As pre-visualizacoes PNG nao sao capturas de Unity: sao mockups do layout
+  produzido pelo algoritmo, com fundo ilustrativo de cor neutra.
+
+STATUS:
+Conferencia estatica e arquivos preparados: OK.
+Compilacao de Unity/Play Mode: NAO EXECUTADOS aqui.

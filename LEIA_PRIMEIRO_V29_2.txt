@@ -1,0 +1,92 @@
+SAUSAGE RUN 3D - HUD V29.2 - RANGES EXATOS + CONTROLES HORIZONTAIS
+Unity 6.6 (6000.6.6f1)
+
+ESCOPO: APENAS INTERFACE. Nao altera Q/Espaco/G no gameplay, raycasts da IA, audio ou Rigidbody.
+
+CORRECOES
+1) PENDURAR:
+ - O aviso '[ ESPACO + Q ] Pendurar' nao usa mais hangPromptActive da V29,
+   que podia ficar verdadeiro somente por estar perto de um marcador de borda.
+ - Prefere a disponibilidade REAL informada por um bool de ScoobyPendurar
+   (podePendurar/canHang etc.) ou pelo callback ReportHangAvailability(true/false).
+ - Tambem aceita o evento explicito V29.SetHangAvailable(true), enquanto valido.
+ - Na ausencia de um flag real, por seguranca NAO mostra o aviso. A aproximacao
+   por marcadores existe como fallback OPCIONAL, DESATIVADO por padrao.
+ - O range estimado, quando explicitamente ativado, e distancia 3D do Scooby
+   ate o collider/posicao de BordaPenduravel, e pode ser limitado por campo de
+   alcance do controller. Um range geometrico nao garante que o input real aceite.
+ - Quando Scooby entra no estado PENDURADO, mostra UMA LINHA HORIZONTAL:
+   [ A / D ] Mover pela borda | [ W ] Subir | [ S ] Descer / soltar.
+ - Quando Scooby sai, esconde automaticamente o painel. Evita duplicar Q antigo.
+
+2) AGARRAR:
+ - SRHUDPromptSourceV27 verifica range 3D + comparacao dos PES de Scooby com
+   o TOPO do movel via SRGrabElevationV277.CanOfferGrab.
+ - Limita o alcance visual sem ampliar o range anterior.
+ - Opcionalmente le o bool e o campo de alcance do handler ORIGINAL (se expos).
+ - O relay OnGUI antigo nao desenha um segundo aviso de Agarrar quando ja ha
+   uma fonte de prompt V27 dedicada; sem uma fonte dedicada, verifica distancia
+   3D e alvo valido antes de desenhar.
+ - A V29.2 NAO altera a permissao da acao G; isso permanece no script original.
+
+ARQUIVOS SUBSTITUIDOS (mantenha os .meta EXISTENTES)
+ Assets/_SausageRun3D/GameFixV29/HangHUDV291/Runtime/SRHangHintV291.cs
+ Assets/_SausageRun3D/InGameV27/Scripts/SRHUDPromptSourceV27.cs
+ Assets/_SausageRun3D/InGameV27/OnGUIBridgeV273/Runtime/SRCanvasGuiBridgeV273.cs
+
+ARQUIVOS NOVOS
+ Assets/_SausageRun3D/InGameV27/GrabElevationV277/Runtime/SRPromptRangeV292.cs
+ Assets/_SausageRun3D/GameFixV29/HangHUDV292/Editor/SRPromptRangeInstallerV292.cs
+
+INSTALACAO
+1. Pare Play Mode, feche Unity, faca backup da pasta do projeto.
+2. Extraia este ZIP na RAIZ do projeto (pasta que contem Assets), substituindo os
+   tres arquivos .cs acima. NAO remova/reescreva os seus .meta existentes.
+3. Reabra Unity, espere compilar, abra a cena jogavel com HUD V27 e V29.
+4. Menu Tools > Sausage Run 3D > Gameplay >
+   29.2 - Ranges reais + controles na horizontal
+5. Clique 1 - DIAGNOSTICAR RANGES E FONTES.
+6. Confira se ScoobyPendurar expos algum bool que significa que a ACAO esta
+   realmente disponivel. Se conhecer o nome exato, informe 'Bool pode pendurar'.
+7. Para agarrar, se o script original tem um bool/range, indique o script no
+   campo 'Handler REAL de agarrar' e os campos que correspondem ao comando G.
+8. Fallback de borda: MANTENHA DESLIGADO se nao houver confirmacao do range real.
+9. Clique 2 - BACKUP + APLICAR AJUSTES VISUAIS V29.2; depois 3 - VALIDAR.
+10. Em Play, teste o range-limite de Q/Espaco, os avisos G e a HUD horizontal.
+
+SE O SCOOBYPENDURAR NAO EXPOE BOOL E NEM EVENTO DE DISPONIBILIDADE
+Para associar o range EXATO sem inventar distancia, conecte o evento real:
+
+  // No ponto onde a logica original decide que pendurar ficou disponivel:
+  GameObject.Find("SR_HangHelp_V29_1")?.SendMessage(
+      "ReportHangAvailability", true, SendMessageOptions.DontRequireReceiver);
+
+  // Quando a logica original decide que NAO pode mais pendurar:
+  GameObject.Find("SR_HangHelp_V29_1")?.SendMessage(
+      "ReportHangAvailability", false, SendMessageOptions.DontRequireReceiver);
+
+Este codigo e apenas exemplo de INTEGRACAO ao callback existente; nao e
+instalado automaticamente porque o fonte de ScoobyPendurar.cs nao foi fornecido.
+Tambem ha ReportHanging(true/false) para inicio/fim do estado de pendurado.
+
+TESTES CRITICOS
+A) Fora do range de borda: [ESPACO + Q] nao aparece.
+B) No range e com flag real true: aviso aparece; com flag false: some.
+C) Em estado pendurado: tres teclas A/D, W, S lado a lado.
+D) Ao sair do estado: painel horizontal desaparece.
+E) Movel agarravel fora do alcance 3D: G nao aparece.
+F) Scooby acima do topo Y do movel, ainda que em cima de outro objeto: G nao aparece.
+G) Scooby ao lado, abaixo do topo e em range do movel: G pode aparecer.
+H) Se o handler de G informar indisponivel: o prompt nao aparece.
+
+LIMITACAO DE VERIFICACAO
+O arquivo .unity e a captura nao incluem o codigo-fonte de ScoobyPendurar.cs
+nem do handler original de agarrar. Sem expor esses flags/callbacks, nenhuma
+checagem geometrica por aproximacao comprova o 'range exato' do gameplay.
+A V29.2 usa estado real sempre que disponivel e nao anuncia Q sem ele por padrao.
+Compilacao e Play Mode devem ser validados na Unity 6.6 do usuario.
+
+REVERSAO
+Restaure a copia dos .cs originais feita ANTES de extrair este zip, mais a
+copia da cena criada em:
+Assets/_SausageRun3D/GameFixV29/HangHUDV292/SceneBackups/

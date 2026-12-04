@@ -1,0 +1,9 @@
+VERIFICACAO ESTRUTURAL V34 (fora da Unity)
+
+OK - Assets/_SausageRun3D/InGameV34/Options/Runtime/SRResponsiveOptionsV34.cs | 555 linhas | tokens e delimitadores balanceados
+OK - Assets/_SausageRun3D/InGameV34/Options/Editor/SRResponsiveOptionsInstallerV34.cs | 198 linhas | tokens e delimitadores balanceados
+OK - Slider, Toggle, Buttons encaminhados aos controles originais
+OK - Slider sem dependência de UnityEngine.Input legado
+OK - Canvas responsivo + backup + reversao
+
+NAO validado: compilacao Unity, runtime do menu V25/V26 e funcionamento real dos callbacks.

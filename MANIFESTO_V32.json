@@ -1,0 +1,33 @@
+{
+  "name": "SausageRun3D Potes V32",
+  "target": "Unity 6.6 (6000.6.6f1)",
+  "required_previous_package": "SausageRun3D V31 instalado",
+  "source_scene_diagnostic": "corrigir_potes.unity",
+  "contents": [
+    {
+      "file": "Assets/_SausageRun3D/InGameV31/Bowls/Runtime/SR31BowlInteraction.cs",
+      "bytes": 4714,
+      "sha256": "c4bab9742789805da3757ab19d38e2b2580dd3df0c911c062eecbf4950188e3d"
+    },
+    {
+      "file": "Assets/_SausageRun3D/InGameV32/Bowls/Editor/SR32BowlsRemodelInstaller.cs",
+      "bytes": 35566,
+      "sha256": "e17f724d359ca8bd5d2bcae1e38c15517b45365c2b6ddb09a0fecefe05900d29"
+    },
+    {
+      "file": "Assets/_SausageRun3D/InGameV32/Bowls/Runtime/SR32BowlHUDGlow.cs",
+      "bytes": 5914,
+      "sha256": "f841ac3d8325a508bae1b1bf393fcb1d14754b5d6432f1b4fe35619151d07892"
+    },
+    {
+      "file": "LEIA_PRIMEIRO_V32.txt",
+      "bytes": 4414,
+      "sha256": "a91a68b01572cba7df8d0af29d8b53b444939711ae3316d91ff61c75490c362c"
+    },
+    {
+      "file": "RESULTADO_VALIDACAO_V32.txt",
+      "bytes": 779,
+      "sha256": "cd50018720cc5acc2d3f97a917d30e599204bbcb8cf0d8debf275c943c5e8d3c"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+VALIDACAO ESPERADA V35
+- Abrir o menu de opcoes com ESC.
+- Nao deve existir outro menu duplicado por tras.
+- Os tres sliders devem aparecer mais finos.
+- O texto de fontes detectadas nao deve aparecer.
+- Os botoes Continuar/Reiniciar/Sair devem continuar funcionando.
+- A opcao Tela cheia deve continuar funcional.

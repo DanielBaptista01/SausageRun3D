@@ -1,0 +1,23 @@
+{
+  "version": "V37",
+  "unity": "6000.6.6f1",
+  "target": "Sausage Run 3D",
+  "files": [
+    {
+      "path": "Assets/_SausageRun3D/InGameV36/Options/Runtime/SRResponsiveOptionsV36.cs",
+      "sha256": "2762e5dadbd469af912c874935a73a83069b55435e9b40e0ac39151b40719326"
+    },
+    {
+      "path": "Assets/_SausageRun3D/InGameV37/Options/Editor/SRMenuOptionsInstallerV37.cs",
+      "sha256": "d7730a7cc4682b28a64fbdb9838469e20edd78c0ce9a7c40ccd621ef0daa60d9"
+    },
+    {
+      "path": "CHANGELOG_V37.txt",
+      "sha256": "8de8cb78a8b94f80c979efd8b708c73c6658aaee0d5d4b0b4d8a9f86750b2d83"
+    },
+    {
+      "path": "LEIA_PRIMEIRO_V37.txt",
+      "sha256": "85a1dc1f07f9068af9ccf51860e6c0c4ffa7e8514ba3ffb7ec0b8e033779e49a"
+    }
+  ]
+}

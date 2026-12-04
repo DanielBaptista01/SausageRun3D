@@ -1,0 +1,14 @@
+TESTES DE ACEITACAO SR66A
+
+[ ] Sem erros vermelhos no Console apos instalar.
+[ ] O instalador reconhece o Scooby, ScoobyAgachar, Animator, clip com curvas.
+[ ] Para fonte bool, campo realmente muda quando o Scooby agacha.
+[ ] Para fonte tecla, tecla e modo correspondem ao comando original.
+[ ] A animacao SR66_Crouch e exibida enquanto agachado, tanto parado como andando.
+[ ] Quando levantar, retorna a locomocao original e a preview volta a atuar.
+[ ] O tamanho do Scooby nao foi alterado, corpo realmente flexiona com o rig.
+[ ] Nao houve regressao na mordida, camera, esconderijo, WASD.
+[ ] Caso haja problema com a colisao de moveis, NAO marque capsula sem revisar ScoobyAgachar.cs.
+[ ] Teste com rig e skinned mesh sob diferentes direcoes de observacao.
+
+NAO COMPILADO NEM TESTADO NO UNITY NESTE AMBIENTE.

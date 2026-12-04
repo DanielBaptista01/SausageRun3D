@@ -1,0 +1,30 @@
+{
+  "name": "MariaV21_FBX_Rebind",
+  "verifiedFBX": {
+    "Maria_Modelo3D.fbx": "33dabd05bbfe50b74751cf3c5c60d8e9b9c56f7377c3cc9594d7a6ec6064978e",
+    "Maria_Anim_Idle.fbx": "aca279e08e7b61ab90d8349d9f3991aa7c17570768a829f6bb5e75f3c48b1b3c"
+  },
+  "notes": "FBX originals not included. Unity scripts were structurally checked, not executed/compiled in Unity. Remaining ten animation FBX checked at runtime.",
+  "files": [
+    {
+      "path": "Assets/_SausageRun3D/Editor/MariaV21/MariaV21RebindTool.cs",
+      "bytes": 30957,
+      "sha256": "e888d78e9c725d6039dbbefa7542e9d51050b8b0401282aa45254ae15ea97d7e"
+    },
+    {
+      "path": "Assets/_SausageRun3D/Scripts/MariaV21/MariaV21AnimationDriver.cs",
+      "bytes": 2955,
+      "sha256": "763fa00be5ec4ce0ba6761e555f9160a48350972def1a8928dfc10ea9196a904"
+    },
+    {
+      "path": "LEIA_PRIMEIRO_MARIA_V21.txt",
+      "bytes": 4467,
+      "sha256": "65aad7c42247116c0892a11185c0feefaf11d0222e3703d0c7d436ffaef1f5c0"
+    },
+    {
+      "path": "RELATORIO_ANALISE_FBX_ORIGINAIS.txt",
+      "bytes": 2287,
+      "sha256": "8c2f7994b4616a32cb07686148c1405caa90a40b86b88547f3e298a46f77fe90"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+SAUSAGE RUN 3D - HOTFIX V25.4
+Unity 6.6 / Input System novo
+
+CORRIGE
+- Cursor do mouse permanece visivel e destravado durante todo o menu ESC, mesmo depois de cliques.
+- Reforco de cursor aplicado em LateUpdate e OnGUI (inclusive se outros scripts tentarem ocultar novamente).
+- Scripts de camera/mouse conhecidos podem ser suspensos temporariamente (reabilitados ao fechar).
+- Cliques do menu continuam utilizando InputSystemUIInputModule.
+- Valores de sliders passam a refletir volume salvo (nao 0% falso).
+- Tela cheia ON/OFF sem quebra de linha.
+- Botoes Continuar, Reiniciar e Sair posicionados dentro do painel.
+- Ferramenta V25.4 para detectar e ocultar as duas janelas de debug desenhadas via OnGUI.
+- Preserva o painel central de objetivo (BISCOITOS 0/5) e demais interfaces essenciais.
+
+ARQUIVOS
+Assets/_SausageRun3D/InGameV25/Scripts/SRInGameOptionsMenuV25.cs
+Assets/_SausageRun3D/InGameV25/Scripts/SRInputCompatV253.cs
+Assets/_SausageRun3D/InGameV25/Scripts/SRDebugUIVisibilityV254.cs
+Assets/_SausageRun3D/InGameV25/Editor/SRGameplayInterfaceFixV254.cs
+
+INSTALACAO
+1. Pare o Play Mode, salve e feche a Unity.
+2. Extraia o ZIP na raiz D:\unity_games\SausageRun3D, preservando a estrutura Assets.
+3. Autorize substituir SRInGameOptionsMenuV25.cs e SRInputCompatV253.cs (nao apague os .meta).
+4. Abra a Unity e aguarde a compilacao. Corrija erros existentes antes de testar.
+5. Abra a cena JOGAVEL, nao o menu V24. Se houver cenas aditivas na Hierarchy, a ferramenta detecta scripts nelas tambem.
+6. Tools > Sausage Run 3D > Gameplay > 25.4 - Cursor e limpar paineis de debug
+7. Clique em 1 - DIAGNOSTICAR SEM ALTERAR.
+8. Confira os scripts que o relatorio encontrou para a caixa de teste superior e a caixa de log inferior.
+9. Clique em 2 - CRIAR BACKUPS E OCULTAR OS PAINEIS. Leia a confirmacao com a lista exata de arquivos antes de aceitar.
+10. Volte ao Play, aperte ESC e teste mouse, sliders, botoes e retorno ao jogo.
+
+OBSERVACAO IMPORTANTE SOBRE OS DOIS PAINEIS
+Os paines das capturas parecem ser OnGUI, isto e, desenhados em codigo pelo Unity e nao por objetos Text em Canvas.
+O reparador muda APENAS a funcao OnGUI dos scripts que voce aprovar; nao desliga scripts de movimento, fisica ou IA.
+Ele procura textos como "Scooby 3D", "Teste de animacoes", "alternancias=", "bloqueio teto", "clip=".
+Se nao detectar automaticamente, procure tais textos em scripts .cs do seu projeto e selecione o MonoScript nos campos manuais da ferramenta.
+Se nao houver script com OnGUI identificavel, a ferramenta nao muda nada e informa a limitacao.
+
+BACKUP / REVERSAO
+Arquivos .cs originais ficam fora de Assets, em Library/SausageRun3D_V254_Backups.
+Use 4 - REVERTER SCRIPTS DE DEBUG (BACKUP) para recuperar os arquivos originais.
+O reparo do cursor e isolado a SRInGameOptionsMenuV25.cs.
+Nao altera a cena do menu, personagens, animacoes, IA ou colisores.
+
+VERIFICACAO
+O ZIP foi verificado em estrutura e sintaxe balanceada. Nao foi possivel executar a compilacao Unity neste ambiente.

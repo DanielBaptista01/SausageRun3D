@@ -13,6 +13,7 @@ public class ScoobyCameraEffects : MonoBehaviour
     [SerializeField] private Camera cameraScooby;
     [SerializeField] private CharacterController controlador;
     [SerializeField] private ScoobyController movimentoScooby;
+    private ScoobyAgachar agachamento;
 
     [Header("Balanco de caminhada (metros)")]
     [SerializeField, Range(0f, 0.07f)] private float bobAndando = 0.025f;
@@ -82,6 +83,7 @@ public class ScoobyCameraEffects : MonoBehaviour
         if (cameraScooby == null) cameraScooby = GetComponentInChildren<Camera>(true);
         if (controlador == null) controlador = GetComponentInParent<CharacterController>();
         if (movimentoScooby == null) movimentoScooby = GetComponentInParent<ScoobyController>();
+        if (agachamento == null) agachamento = GetComponentInParent<ScoobyAgachar>();
     }
 
     private void LateUpdate()
@@ -96,7 +98,11 @@ public class ScoobyCameraEffects : MonoBehaviour
 
         Vector3 velocidade = movimentoAtivo ? controlador.velocity : Vector3.zero;
         float velocidadeHorizontal = new Vector2(velocidade.x, velocidade.z).magnitude;
-        bool andando = noChao && velocidadeHorizontal > 0.18f;
+        // Enquanto agachado, a oscilacao vem EXCLUSIVAMENTE de
+        // ScoobyCameraImersao na camera filha. Assim o pivot nao acrescenta
+        // bobbing irregular causado por isGrounded/CharacterController.velocity.
+        bool agachado = agachamento != null && agachamento.EstaAgachado;
+        bool andando = !agachado && noChao && velocidadeHorizontal > 0.18f;
         float proporcaoCorrida = Mathf.InverseLerp(2.7f, 3.8f, velocidadeHorizontal);
 
         // Corrige a intensidade gradualmente para nao "dar trancos" ao comecar/parar.
@@ -120,7 +126,7 @@ public class ScoobyCameraEffects : MonoBehaviour
         // Detecta aterrissagem somente apos pulo/queda real.
         // Escalada desliga temporariamente o ScoobyController e o CharacterController,
         // entao nao produz um impacto falso ao terminar a animacao de escalada.
-        if (!movimentoAtivo)
+        if (!movimentoAtivo || agachado)
         {
             estavaNoChao = true;
             tempoNoAr = 0f;
@@ -160,7 +166,7 @@ public class ScoobyCameraEffects : MonoBehaviour
 
         Vector3 velocidadeLocal = movimentoScooby.transform.InverseTransformDirection(velocidade);
         float deslocamentoLateral = Mathf.Clamp(velocidadeLocal.x / 2.5f, -1f, 1f);
-        float inclinacaoAlvo = movimentoAtivo
+        float inclinacaoAlvo = movimentoAtivo && !agachado
             ? Mathf.Clamp(-grausPorSegundo * respostaCurvas -
                           deslocamentoLateral * inclinacaoDeslocamentoLateral,
                           -inclinacaoMaximaGraus, inclinacaoMaximaGraus)

@@ -1,0 +1,132 @@
+{
+  "version": "23.0",
+  "audio_slots_expected": 38,
+  "assets_in_zip": false,
+  "requires_download_from_unity": true,
+  "expected_relative_audio_stems": [
+    "Maria/Maria_Walk_1",
+    "Maria/Maria_Walk_2",
+    "Maria/Maria_Walk_3",
+    "Maria/Maria_Run_1",
+    "Maria/Maria_Run_2",
+    "Maria/Maria_Run_3",
+    "Maria/Maria_Alert",
+    "Maria/Maria_Search_Sniff",
+    "Maria/Maria_Catch",
+    "Maria/Maria_Jump",
+    "Maria/Maria_Crouch",
+    "Maria/Maria_Voice_Hmm",
+    "Maria/Maria_Voice_Ah",
+    "Maria/Maria_Voice_Heh",
+    "Maria/Maria_Giggle",
+    "Scooby/Scooby_Walk_1",
+    "Scooby/Scooby_Walk_2",
+    "Scooby/Scooby_Walk_3",
+    "Scooby/Scooby_Run_1",
+    "Scooby/Scooby_Run_2",
+    "Scooby/Scooby_Run_3",
+    "Scooby/Scooby_Bark_1",
+    "Scooby/Scooby_Bark_2",
+    "Scooby/Scooby_Bark_3",
+    "Scooby/Scooby_Growl_1",
+    "Scooby/Scooby_Growl_2",
+    "Scooby/Scooby_Jump",
+    "Scooby/Scooby_Land",
+    "Scooby/Scooby_Crouch",
+    "Scooby/Scooby_Bite",
+    "Scooby/Scooby_Hang",
+    "Scooby/Scooby_Whine",
+    "Scooby/Scooby_Pant",
+    "Scooby/Scooby_Sniff",
+    "Music/Musica_Ambiente",
+    "Music/Musica_Inspecao",
+    "Music/Musica_Inspecao_Pulso",
+    "Music/Musica_Perseguicao"
+  ],
+  "sources": [
+    {
+      "name": "Kenney Impact Sounds",
+      "license": "CC0-1.0",
+      "url": "https://kenney.nl/assets/impact-sounds",
+      "purpose": "Passos de madeira, carpete, concreto; impactos para agachar/saltar/morder"
+    },
+    {
+      "name": "Kenney RPG Audio",
+      "license": "CC0-1.0",
+      "url": "https://kenney.nl/assets/rpg-audio",
+      "purpose": "Foley de roupas e movimentos para pendurar quando disponivel"
+    },
+    {
+      "name": "OpenGameArt: Dog barking mono; Brandon Morris",
+      "license": "CC0 (ou OGA-BY alternativa)",
+      "url": "https://opengameart.org/content/dog-barking-mono",
+      "purpose": "Latido gravado do Scooby"
+    },
+    {
+      "name": "OpenGameArt: Random Sounds Samples; Augmentality",
+      "license": "CC0 (ou OGA-BY alternativa)",
+      "url": "https://opengameart.org/content/random-sounds-samples",
+      "purpose": "Latido e passos gravados"
+    },
+    {
+      "name": "OpenGameArt: Dog Growl; bonebrah",
+      "license": "CC0",
+      "url": "https://opengameart.org/content/dog-growl",
+      "purpose": "Rosnado gravado de cachorro"
+    },
+    {
+      "name": "OpenGameArt: Children voices; Yaroslav_Novikov",
+      "license": "CC0",
+      "url": "https://opengameart.org/content/children-voices",
+      "purpose": "Gravacao de vozes de criancas; seis trechos preparados automaticamente, revisar antes de usar"
+    },
+    {
+      "name": "OpenGameArt: Breathing Tired; mikeask",
+      "license": "CC0",
+      "url": "https://opengameart.org/content/breathing-tired",
+      "purpose": "Respiracao humana para investigacao, nao representa necessariamente uma crianca"
+    },
+    {
+      "name": "SFXMint: dog-whine-05",
+      "license": "CC0 (AI-generated)",
+      "url": "https://sfxmint.com/sounds/dog-whine-05",
+      "purpose": "Som de cachorro naturalista gerado por IA; requer declaracao de AI na plataforma de distribuicao conforme as regras"
+    },
+    {
+      "name": "SFXMint: dog-panting-05",
+      "license": "CC0 (AI-generated)",
+      "url": "https://sfxmint.com/sounds/dog-panting-05",
+      "purpose": "Som de cachorro naturalista gerado por IA"
+    },
+    {
+      "name": "SFXMint: dog-sniff-06",
+      "license": "CC0 (AI-generated)",
+      "url": "https://sfxmint.com/sounds/dog-sniff-06",
+      "purpose": "Farejar de cachorro naturalista gerado por IA"
+    },
+    {
+      "name": "OpenGameArt: Orchestra Loop; Brandon Morris",
+      "license": "CC0 (ou OGA-BY alternativa)",
+      "url": "https://opengameart.org/content/orchestra-loop",
+      "purpose": "Musica ambiente orquestral"
+    },
+    {
+      "name": "OpenGameArt: Minor Piano + Strings Loop; hornpipe2",
+      "license": "CC0",
+      "url": "https://opengameart.org/content/minor-piano-strings-loop",
+      "purpose": "Inspecao piano/cordas"
+    },
+    {
+      "name": "OpenGameArt: Opening Theme [Action/Suspense]; nene",
+      "license": "CC0",
+      "url": "https://opengameart.org/content/opening-theme-actionsuspense",
+      "purpose": "Camada de aumento de tensao; alinhar musicalmente apos ouvir"
+    },
+    {
+      "name": "OpenGameArt: Determined Pursuit; Emma_MA",
+      "license": "CC0",
+      "url": "https://opengameart.org/content/determined-pursuit-epic-orchestra-loop",
+      "purpose": "Perseguicao orquestral loopavel"
+    }
+  ]
+}

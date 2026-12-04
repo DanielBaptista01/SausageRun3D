@@ -6,7 +6,8 @@ using UnityEngine.InputSystem;
 
 /// <summary>
 /// Coleta a bolinha pressionando E perto dela e cria uma representacao visual
-/// junto a camera do Scooby. Nao altera o ScoobyController nem a ScoobyEscalada.
+/// junto a camera do Scooby. Corrigido para manter a cor aleatoria e cooperar
+/// com o posicionamento automatico dentro da caixa/cesto.
 /// </summary>
 public class BolinhaColetavel : MonoBehaviour
 {
@@ -26,13 +27,13 @@ public class BolinhaColetavel : MonoBehaviour
     private Renderer renderizador;
     private Collider colisor;
     private GameObject bolinhaNaBoca;
+    private BolinhaNaCaixa auxiliarCaixa;
 
     private void Awake()
     {
-        posicaoOriginal = transform.position;
-        rotacaoOriginal = transform.rotation;
         renderizador = GetComponent<Renderer>();
         colisor = GetComponent<Collider>();
+        auxiliarCaixa = GetComponent<BolinhaNaCaixa>();
 
         if (scooby == null)
         {
@@ -43,6 +44,23 @@ public class BolinhaColetavel : MonoBehaviour
             cameraScooby = scooby.GetComponentInChildren<Camera>();
         if (jogo == null)
             jogo = FindFirstObjectByType<SausageRunGameManager>();
+
+        AtualizarPosicaoOriginal();
+    }
+
+    private void Start()
+    {
+        if (auxiliarCaixa != null)
+        {
+            auxiliarCaixa.PosicionarAgora();
+            AtualizarPosicaoOriginal();
+        }
+    }
+
+    private void AtualizarPosicaoOriginal()
+    {
+        posicaoOriginal = transform.position;
+        rotacaoOriginal = transform.rotation;
     }
 
     private void Update()
@@ -90,17 +108,44 @@ public class BolinhaColetavel : MonoBehaviour
             bolinhaNaBoca.transform.localScale = Vector3.one * 0.16f;
 
             Renderer visualNaBoca = bolinhaNaBoca.GetComponent<Renderer>();
-            if (renderizador != null && visualNaBoca != null)
-                visualNaBoca.sharedMaterial = renderizador.sharedMaterial;
+            if (visualNaBoca != null)
+                CopiarVisual(visualNaBoca);
         }
 
         Debug.Log("Scooby pegou a bolinha! Volte pela janela para o corredor.");
     }
 
+    private void CopiarVisual(Renderer destino)
+    {
+        if (renderizador == null || destino == null) return;
+
+        Material materialOrigem = renderizador.sharedMaterial;
+        if (materialOrigem != null)
+        {
+            Material instancia = new Material(materialOrigem);
+            destino.sharedMaterial = instancia;
+
+            Color cor = Color.yellow;
+            if (auxiliarCaixa != null) cor = auxiliarCaixa.ObterCorAtual();
+            else
+            {
+                if (materialOrigem.HasProperty("_Color")) cor = materialOrigem.color;
+                else if (materialOrigem.HasProperty("_BaseColor")) cor = materialOrigem.GetColor("_BaseColor");
+            }
+            if (instancia.HasProperty("_Color")) instancia.color = cor;
+            if (instancia.HasProperty("_BaseColor")) instancia.SetColor("_BaseColor", cor);
+            if (instancia.HasProperty("_EmissionColor")) instancia.SetColor("_EmissionColor", cor * 0.15f);
+        }
+    }
+
     public void RestaurarBolinha()
     {
         Carregada = false;
-        transform.SetPositionAndRotation(posicaoOriginal, rotacaoOriginal);
+        if (auxiliarCaixa != null)
+            auxiliarCaixa.PosicionarAgora();
+        else
+            transform.SetPositionAndRotation(posicaoOriginal, rotacaoOriginal);
+
         if (renderizador != null) renderizador.enabled = true;
         if (colisor != null) colisor.enabled = true;
         if (bolinhaNaBoca != null)
@@ -112,6 +157,8 @@ public class BolinhaColetavel : MonoBehaviour
 
     private void OnGUI()
     {
+        if (Application.isPlaying && UnityEngine.GameObject.Find("SR_InGameHUD_V27") != null) return; // SR_V27_ONGUI_GUARD
+
         if (!mostrarDica || Carregada || scooby == null ||
             (jogo != null && jogo.JogadorBloqueado) || !EstaAoAlcance())
             return;
@@ -119,6 +166,32 @@ public class BolinhaColetavel : MonoBehaviour
         const float largura = 260f;
         Rect caixa = new Rect((Screen.width - largura) * 0.5f, Screen.height - 95f,
             largura, 38f);
-        GUI.Box(caixa, "[E] Pegar bolinha");
+        SRV273Proxy_447BB1EB0AE665.Box("SRV273Proxy_447BB1EB0AE665_169_0", caixa, "[E] Pegar bolinha");
     }
 }
+
+
+// SR_V273_RELAY - ponte visual gerada automaticamente. Backup em ScriptBackups.
+internal static class SRV273Proxy_447BB1EB0AE665
+{
+    private static UnityEngine.GameObject target;
+    private static void Send(string id, string kind, string text)
+    {
+        if (!UnityEngine.Application.isPlaying) return;
+        if (!target) target = UnityEngine.GameObject.Find("SR_OnGUI_CanvasBridge_V273");
+        if (target) target.SendMessage("ReceivePacket", new object[] { id, kind, text ?? "", null }, UnityEngine.SendMessageOptions.DontRequireReceiver);
+    }
+    public static void Box(string id, UnityEngine.Rect rect, string text) { Send(id,"box",text); }
+    public static void Box(string id, UnityEngine.Rect rect, string text, UnityEngine.GUIStyle style) { Send(id,"box",text); }
+    public static void Box(string id, UnityEngine.Rect rect, UnityEngine.GUIContent content) { Send(id,"box",content == null ? null : content.text); }
+    public static void Box(string id, UnityEngine.Rect rect, UnityEngine.GUIContent content, UnityEngine.GUIStyle style) { Send(id,"box",content == null ? null : content.text); }
+    public static void Box(string id, UnityEngine.Rect rect, UnityEngine.Texture image) { Send(id,"box",""); }
+    public static void Box(string id, UnityEngine.Rect rect, UnityEngine.Texture image, UnityEngine.GUIStyle style) { Send(id,"box",""); }
+    public static void Label(string id, UnityEngine.Rect rect, string text) { Send(id,"label",text); }
+    public static void Label(string id, UnityEngine.Rect rect, string text, UnityEngine.GUIStyle style) { Send(id,"label",text); }
+    public static void Label(string id, UnityEngine.Rect rect, UnityEngine.GUIContent content) { Send(id,"label",content == null ? null : content.text); }
+    public static void Label(string id, UnityEngine.Rect rect, UnityEngine.GUIContent content, UnityEngine.GUIStyle style) { Send(id,"label",content == null ? null : content.text); }
+    public static void Label(string id, UnityEngine.Rect rect, UnityEngine.Texture image) { Send(id,"label",""); }
+    public static void Label(string id, UnityEngine.Rect rect, UnityEngine.Texture image, UnityEngine.GUIStyle style) { Send(id,"label",""); }
+}
+

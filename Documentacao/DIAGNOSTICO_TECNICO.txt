@@ -1,0 +1,42 @@
+RELATORIO ETAPA 60
+
+1. AUDITORIA REPRODUZIVEL
+Arquivo revisado: Assets/SausageRun58/Runtime/SR58OlharBau.cs (anexo ZIP anterior)
+- Metodo LateUpdate() detecta chest por distancia de Scooby/camera ao pontoInterior.
+- Se tampa aberta, sobreescreve posicao da camera pelo pontoInterior,
+  lê Input.GetAxisRaw("Mouse X/Y") e escreve Camera.transform.rotation.
+- Isso conflita com o script antigo BauTesouroEsconderijo, que tem campos
+  proprios de mouse e visao no interior do bau.
+
+Arquivo revisado: Assets/SausageRun58/Editor/SR58Instalador.cs
+- Instala SR58OlharBau na camera;
+- muda sensibilidadeVisaoDentro se <0.1 e anguloMaximoOlharLateral se <30.
+
+Arquivo revisado: Assets/SausageRun59/Runtime/SR59BarreiraVisaoExterna.cs
+- Quando nao detecta estado especial, pode mover a raiz do Scooby para
+  proteger a lente. Ja possui tratamento especial por pontosInterioresBaus.
+- A Etapa 60 preserva a barreira, mas garante que pontosInterioresBaus
+  contenha as referencias de todos os baus da cena.
+
+2. ESTRATEGIA
+- Nao gerar novos sistemas de mouse / controle de camera.
+- Desativar o auxiliar SR58OlharBau e restituir responsabilidade ao script original.
+- Opcionalmente restaurar limites de olhar anteriores a 58 a partir do backup real.
+- Desativar recuo duplicado SR58CameraContatoSeguro apenas se etapa 59 ativa.
+- Nao tocar nas transforms dos baus, camera, Scooby ou ancoras.
+
+3. CONFERENCIAS FEITAS AQUI
+- Auditoria estatica dos scripts das etapas 58 e 59 existentes.
+- Verificacao de campos serializados na cena binaria version_project.unity.
+- Criacao de script de Editor isolado que nao depende de tipos de classes antigas.
+- Verificacao do formato e integridade do arquivo ZIP.
+
+4. NAO VERIFICADO
+- Unity nao executado neste ambiente: compilacao, orientacao, mouse real,
+  suporte Input System, abertura/fechamento, todos os tamanhos de baus.
+- Sem codigo-fonte BauTesouroEsconderijo.cs atual, impossivel garantir que
+  a logica original esteja intacta ou que a orientacao original esteja correta.
+
+5. SE PERSISTIR
+Envie BauTesouroEsconderijo.cs, controlador de camera/mouse em uso e
+captura do Console. Nao instale outro controlador de camera auxiliar.

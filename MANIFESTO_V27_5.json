@@ -1,0 +1,18 @@
+{
+  "jogo": "Sausage Run 3D",
+  "versao": "V27.5 - Agarrar somente pela lateral",
+  "unity": "6.6 (6000.6.6f1)",
+  "escopo": "Prevenir agarrar sobre moveis e ocultar prompt indevido",
+  "preserva": ["MariaAI", "Scooby", "colisores existentes", "movimentacao", "audio", "HUD de coracoes", "biscoitos", "cameras", "animacoes"],
+  "arquivos_substituidos": [
+    "Assets/_SausageRun3D/InGameV27/Scripts/SRHUDPromptSourceV27.cs",
+    "Assets/_SausageRun3D/InGameV27/OnGUIBridgeV273/Runtime/SRCanvasGuiBridgeV273.cs"
+  ],
+  "scripts_novos": [
+    "Assets/_SausageRun3D/InGameV27/GrabSideV275/Runtime/SRGrabSideOnlyV275.cs",
+    "Assets/_SausageRun3D/InGameV27/GrabSideV275/Runtime/SRDraggableSurfaceV275.cs",
+    "Assets/_SausageRun3D/InGameV27/GrabSideV275/Editor/SRGrabSideOnlyInstallerV275.cs"
+  ],
+  "integracao_acao_real": "Etapa 3 do instalador, se identificar exatamente uma chamada G no script original; senao integracao manual exigida",
+  "validacao": "ZIP e estrutura dos C# verificados estaticamente; compilacao e Play dependem do Editor Unity do usuario"
+}

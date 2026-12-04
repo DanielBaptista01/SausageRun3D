@@ -1,0 +1,40 @@
+{
+  "version": "V39",
+  "unity": "Unity 6.6",
+  "changes": "Botão TECLAS e guia responsivo no controlador existente V36/V37",
+  "files": [
+    {
+      "path": "Assets/_SausageRun3D/InGameV36/Options/Runtime/SRResponsiveOptionsV36.cs",
+      "sha256": "dbd6fcf1b479451439a60eb44c7f44974e3f4386e310598bf9718e38b2095322",
+      "bytes": 53680
+    },
+    {
+      "path": "Assets/_SausageRun3D/InGameV39/Options/Editor/SRMenuTeclasInstallerV39.cs",
+      "sha256": "1a4e63d63f3c4377441e0d058bf29a9043c15f8707f9ce3febfd610ecf2429b5",
+      "bytes": 7684
+    },
+    {
+      "path": "CHANGELOG_V39.txt",
+      "sha256": "4955524d877701fd942fa2081d3e3c098b53b3cc09ffa16288db5a18f309c754",
+      "bytes": 640
+    },
+    {
+      "path": "LEIA_PRIMEIRO_V39.txt",
+      "sha256": "4a40a2b95b6d072ff02a67d721c434279ff778574dceee2de7c628cc923f9a41",
+      "bytes": 2865
+    }
+  ],
+  "static_checks": {
+    "single canvas reuse": true,
+    "four buttons": true,
+    "explicit back": true,
+    "restart original": true,
+    "original buttons callbacks": true,
+    "scroll mask": true,
+    "scroll content": true,
+    "reset on close": true,
+    "no legacy Input calls": true,
+    "all sections": true
+  },
+  "unity_compile_tested": false
+}

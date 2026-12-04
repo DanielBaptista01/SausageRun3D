@@ -1,0 +1,28 @@
+VIDEO ANALISADO: SausageRun3D - version_project - 22/11/2026 18:47:04 (57,83 s)
+0-12s: FPS caminha pelo corredor. Acesso a banco, caixas e janela.
+12-32s: mordida de bau de brinquedos e proximidade de moveis.
+32-44s: agachamento indicado na HUD, visao se aproxima de paredes e teto;
+        por volta de 40 s o horizonte/ceu se torna visivel indevidamente.
+48s: baus de tesouro visiveis na sala.
+52s: tela PRETA enquanto estado ESCONDIDO no bau.
+56s: estado BAU ABERTO e visao da parede/tampa, sem olhar externo adequado.
+
+CAUSAS DO CODIGO QUE PUDERAM SER INSPECIONADAS:
+- SR53CameraExteriorGuard e SR56ProtecaoProximidade podem colocar cullingMask=0
+  e clearFlags=SolidColor Color.black. O SR57 desligava apenas flags mas nao
+  garantia a resolucao do clipping.
+- SR57AnimatorAgachar procurava estado 'Crouch' e acionava somente se ja
+  estivesse presente na maquina. O prefab tem clip Crouch, mas nao temos
+  prova de que havia transicao/estado no controller.
+- SR57LimitadorMordida vinha DESATIVADO por padrao. Ajustar sozinho o campo
+  'alcanceMordida' nao garante que o script original de G use esse campo.
+- BauTesouroEsconderijo na cena serializada expõe pontoInterior, pontoSaida,
+  tampaPivo, sensibilidadeVisaoDentro e anguloMaximoOlharLateral; nao foi
+  fornecido codigo-fonte para verificar sua logica de camera.
+
+O QUE NAO PODEMOS AFIRMAR:
+- O guard contra clipping funciona em todo renderer e toda animacao.
+- Os controles de baus antigos foram recuperados exatamente.
+- Todas as chamadas ao original ScoobyMordida obedecem ao limite novo.
+- A animacao Crouch especifica passa em todas as transicoes sem testar.
+Esses testes dependem de Unity e dos quatro scripts originais atualizados.

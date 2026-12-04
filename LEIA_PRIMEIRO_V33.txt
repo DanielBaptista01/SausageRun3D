@@ -1,0 +1,69 @@
+SAUSAGE RUN 3D — V33: SOM REAL DE CACHORRO NOS POTES
+====================================================
+
+OBJETIVO
+Substituir os WAV sintetizados na V31 (água/ração) por gravações reais
+capturadas de cães. Este ZIP NÃO INCLUI SOM BINÁRIO GERADO / SINTETIZADO:
+o importador usa exclusivamente arquivos de áudio gravados por pessoas.
+
+GRAVAÇÃO VERIFICADA: DACHSHUND COMENDO RAÇÃO
+Fonte: "Soul Food 4.wav" de delphidebrain
+https://freesound.org/people/delphidebrain/sounds/234161/
+O autor documenta que gravou o dachshund preto "Soul" com Zoom H4.
+Licença: Creative Commons Attribution 4.0 (CC BY 4.0).
+Deve aparecer nos créditos do jogo:
+"Soul Food 4.wav" — delphidebrain — Freesound.org — CC BY 4.0,
+https://freesound.org/people/delphidebrain/sounds/234161/
+https://creativecommons.org/licenses/by/4.0/
+(Caso recortado, indique: trecho editado da gravação original.)
+
+GRAVAÇÃO VERIFICADA: CACHORRO BEBENDO ÁGUA (RAÇA NÃO CONFIRMADA)
+Fonte: "Dog Drinking Water" de Ivana___
+https://freesound.org/people/Ivana___/sounds/832571/
+A autora informa que gravou seu cachorro com Zoom H4n e Rode NTG3.
+Licença: Creative Commons Zero (CC0), atribuição não obrigatória.
+A página NÃO confirma que o cão seja dachshund.
+Se precisa que AMBOS os sons sejam COMPROVADAMENTE de um dachshund,
+substitua a gravação de água por uma gravação própria/de fonte identificada.
+
+COMO OBTER OS SONS
+1. Acesse as páginas das fontes acima no Freesound.
+2. Ouça e faça download dos arquivos originais usando sua conta Freesound.
+3. Selecione trechos reais de 1,2 a 7 s no instalador.
+4. O arquivo de água não é apresentado como dachshund sem documentação.
+
+INSTALAÇÃO NA UNITY 6.6
+1. Pare o Play; faça backup; feche a Unity.
+2. Extraia ZIP na raiz do projeto SausageRun3D (junto a Assets/).
+3. Reabra a Unity e abra a CENA JOGÁVEL (aquela com os potes V31/V32).
+4. Tools > Sausage Run 3D > Gameplay > 33 - Trocar sons sintetizados por gravacoes reais
+5. Clique Importar gravação REAL de comida e selecione o WAV do dachshund.
+6. Clique Importar gravação REAL de água e selecione o WAV real de água.
+7. Ouça e escolha os pontos onde há mastigação e lambidas naturais.
+8. Ajuste início dos trechos e duração (3,4s por padrão).
+9. 1 - DIAGNOSTICAR. Confirme fontes diferentes e não sintéticas.
+10. 2 - BACKUP + INSTALAR SOM REAL.
+11. Entre em Play. Chegue ao pote e pressione G. Confira áudio autêntico e cura.
+
+GARANTIAS DE ESCOPO
+- NENHUM gerador/algoritmo de áudio sintético é incluído.
+- Trechos são cópias de amostras PCM da gravação original, com fades
+  de 15ms para retirar cliques de corte. Não imita nem gera novos sons.
+- As referências useSound de SR31Bowl são atualizadas IN PLACE.
+- Recuperação de vida, input G, HUD verde V32, visual e posição de potes
+  permanecem exatamente como estavam.
+- A versão anterior dos WAV sintetizados continua nos Assets, mas não
+  é mais referenciada pelos potes após instalação bem-sucedida.
+- O instalador bloqueia nomes e hashes dos dois WAV sintetizados V31.
+- Não é possível garantir a identidade da raça de uma gravação
+  sem informação do autor ou uma gravação fornecida pelo usuário.
+
+REVERTENDO
+Use o backup da cena no Assets/_SausageRun3D/InGameV33/RealDogAudio/SceneBackups/
+Ou reatribua manualmente os AudioClips originais aos componentes SR31Bowl.
+
+IMPORTANTE
+Este ambiente não consegue acessar diretamente os WAV originais do Freesound.
+Assim, este pacote fornece o código de importação/recorte/vinculação,
+mas NÃO inclui gravações que não foram realmente baixadas/licenciadas.
+O script foi revisado estaticamente; a execução em Unity requer teste local.

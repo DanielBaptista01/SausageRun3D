@@ -1,0 +1,45 @@
+RELATORIO TECNICO — ETAPA 49
+
+FATOS CONFIRMADOS NOS ARQUIVOS INSPECIONADOS:
+1) O .blend original tem Scooby_Mesh unico com rig Scooby_GameRig; a frente do
+   cachorro, no sistema LOCAL do Blender, e aproximadamente -X.
+2) O instalador SausageRun48_CameraAnatomica.cs permite APENAS +/-Z como eixo
+   longitudinal e calcula o olho com um raio VERTICAL de cima para baixo.
+   Isso pode posicionar a camera sobre a cabeca/torso em vez da regiao ocular.
+3) ScoobyCamera43PrimeiraPessoa.cs possui LateUpdate() que FORCA a camera a
+   uma ancora local a cada quadro. O log [Scooby 43] nos screenshots confirma
+   que ao menos durante os testes anteriores esse componente estava ativo.
+4) Scooby47SomenteMalhaOriginalNaCamera.cs substitui o sharedMesh inteiro
+   por uma versao recortada durante a renderizacao da camera de primeira pessoa.
+   Os fragmentos nos screenshots sao compativeis com selecao inadequada de triangulos.
+5) ScoobyOlharVertical41.cs controla pitch em LateUpdate; continua como
+   unico controlador vertical, sem duplicar input no novo componente.
+6) A cena Unity enviada foi verificada em disco. Ela esta no formato binario
+   serializado da Unity 6000.6.6f1, nao no formato YAML texto; foram encontrados
+   identificadores Scooby_Visao_Olhos e Scooby_Visual3D, mas nao foi possivel
+   reconstruir todos os estados runtime sem executar o editor.
+
+ARQUITETURA ESCOLHIDA:
+- Um unico modelo original, sem alteração dos meshes ou materiais.
+- Camera original Scooby_Visao_Olhos, sem nova Camera.
+- Ponto vazio externo calculado sobre superficie frontal real na altura dos olhos.
+- O ponto acompanha osso Head; a camera segue apenas a POSICAO ao final do quadro.
+- Inclinação continua sob responsabilidade do ScoobyOlharVertical41.
+- Remove interferencia dos controladores anteriores e da troca de mesh 47.
+
+VALIDACOES REALIZADAS AQUI:
+- Inspecao estatica dos scripts 41,43,44,45,46,47,48 existentes.
+- Inspecao dos metadados e nomes da cena Unity binaria fornecida.
+- Inspecao da orientação principal do .blend original.
+- Conferencia de estrutura dos arquivos novos e integridade do ZIP.
+
+NAO REALIZADOS (somente na Unity 6.6 do usuario):
+- Compilacao dos scripts no editor.
+- Ponto ocular fora da pele em cada frame de animação.
+- Focinho e orelhas visiveis sem clipping olhando para frente.
+- Peitoral e patas dianteiras visiveis adequadamente olhando para baixo.
+- Todas as direcoes com movimento, salto, agachamento e escalada.
+- Ausencia de dupla camera, artefatos do Near Clip ou rig com pesos errados.
+- Testes completos dos 12 criterios de aceitacao da solicitacao anterior.
+
+A Etapa 49 NAO constitui declaracao de correcao definitiva antes desses testes.

@@ -1,0 +1,2 @@
+Assets/SausageRun56/Runtime/SR56ProtecaoProximidade.cs
+B4B386C731FDAF

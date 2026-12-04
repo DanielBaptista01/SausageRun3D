@@ -1,0 +1,21 @@
+{
+  "version": "V40",
+  "Unity": "6000.6.6f1",
+  "component": "SRMenuPlayFixV40",
+  "scenes": "Menu (0) + jogavel selecionada (1)",
+  "unity_editor_tested": false,
+  "files": [
+    {
+      "path": "LEIA_PRIMEIRO_V40.txt",
+      "sha256": "161282bb898940ee8a564b6ec6e1e57d6e8392c6e08303b839159a5cc6dee025"
+    },
+    {
+      "path": "Assets/_SausageRun3D/MenuV40/Runtime/SRMenuPlayFixV40.cs",
+      "sha256": "79820a49cb5c4c9ba48d021993d42e2c186557477d27e86a126de428685502f2"
+    },
+    {
+      "path": "Assets/_SausageRun3D/MenuV40/Editor/SRMenuPlayFixInstallerV40.cs",
+      "sha256": "1cdb64acfa0f187d3c2232ebd44efe25d0d621283a3dd702f2ff97de6923be94"
+    }
+  ]
+}

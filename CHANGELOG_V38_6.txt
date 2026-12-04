@@ -1,0 +1,8 @@
+V38.6 — Sausage Run 3D
+* Nao oculta a seta ao se aproximar do checkpoint.
+* Corrige renderer.enabled deixado falso por versoes anteriores.
+* Corrige inversao de CHEGADA usando a mesma rotacao da camera no Canvas 3D.
+* Amplia confirmacao da bolinha: bool original, evento, reparenting,
+  desativacao do visual e movimento conjunto persistente com Scooby.
+* Adiciona diagnostico e instalador com backup e sem duplicacao de objetos.
+* Preserva HUD de E, missao da casinha, objetivo de vitoria, sons e demais HUDs.

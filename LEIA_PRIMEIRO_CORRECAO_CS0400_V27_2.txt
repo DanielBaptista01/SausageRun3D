@@ -1,0 +1,48 @@
+SAUSAGE RUN 3D | HOTFIX DE COMPILACAO V27.2
+Unity 6.6 - Correcao segura de CS0400 em SR52CameraGuard.cs e SR53CameraExteriorGuard.cs.
+
+CAUSA CONFIRMADA NO CODIGO DO ZIP V27:
+O instalador 27.1 inseriu esta expressao nos metodos OnGUI de scripts externos:
+    global::SausageRun3D.InGameV27.SRHUDV27.IsActive
+Esse nome nao esta visivel ao compilar certas assemblies independentes.
+A protecao e apenas visual; nao faz parte da fisica, da visao ou da camera.
+
+ESTE ZIP INCLUI
+1) Corrigir_CS0400_V27_2.ps1 (script texto, executado fora da Unity)
+2) EXECUTAR_CORRECAO_V27_2.cmd (atalho para Windows PowerShell)
+3) Assets/_SausageRun3D/InGameV27/Editor/SROnGUIMigratorV27.cs
+   Corrige o gerador para nunca mais escrever essa referencia direta em scripts de outras assemblies.
+
+INSTALAR (COM O UNITY FECHADO)
+1) FACA BACKUP DO PROJETO.
+2) Extraia este ZIP em D:\unity_games\SausageRun3D (raiz com Assets e ProjectSettings).
+   Substitua somente SROnGUIMigratorV27.cs. Nao apague o .meta preexistente.
+3) Feche o Editor Unity caso ainda esteja aberto.
+4) Execute EXECUTAR_CORRECAO_V27_2.cmd a partir da raiz do projeto.
+   Ele verifica os scripts e substitui somente a referencia direta que causou CS0400.
+5) O reparo cria um diretorio Backup_CS0400_V27_2_<data> ao lado de Assets,
+   guardando copias integrais dos .cs alterados e o RELATORIO.txt.
+6) Abra Unity, aguarde compilar e confira que o Console nao apresenta CS0400.
+7) Teste as cameras, a HUD V27 e o jogo em Play.
+
+ALTERNATIVA MANUAL (SEM EXECUTAR CMD/POWERSHELL)
+Abra os arquivos citados pelo Console:
+  Assets/SausageRun52/Runtime/SR52CameraGuard.cs
+  Assets/SausageRun53/Runtime/SR53CameraExteriorGuard.cs
+Encontre nas linhas apontadas pelo compilador:
+    global::SausageRun3D.InGameV27.SRHUDV27.IsActive
+E substitua APENAS essa parte por:
+    UnityEngine.GameObject.Find("SR_InGameHUD_V27") != null
+Salve e espere recompilar. Lembre-se de atualizar o migrador V27.1 do ZIP para nao recriar a falha.
+
+POR QUE FUNCIONA
+GameObject.Find usa apenas UnityEngine e o nome do objeto HUD que o instalador V27
+cria na cena. Isso elimina a dependencia entre assemblies.
+Quando a HUD estiver presente e ativa, o OnGUI apenas visual e suprimido,
+sem desativar o MonoBehaviour nem os metodos de seguranca da camera.
+
+OBSERVACOES
+- Nao altera/copia cenas .unity, modelos, audio, coracoes, animacoes nem os arquivos .meta.
+- Nao edita Unity Player Settings e nao exige instalar pacote novo.
+- O reparo e idempotente: repetir a execucao nao duplica linhas de codigo.
+- A integridade dos arquivos do ZIP foi testada, mas a compilacao precisa ser verificada no Unity.

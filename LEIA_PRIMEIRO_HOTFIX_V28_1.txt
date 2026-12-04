@@ -1,0 +1,43 @@
+SAUSAGE RUN 3D - AUDIO V28.1 - HOTFIX CS0619 (UNITY 6.6)
+
+Diagnostico:
+O Unity 6.6 (6000.6.6f1) nao aceita chamadas de Object.GetInstanceID().
+Na V28, havia 9 chamadas no script:
+Assets/_SausageRun3D/AudioV28/Runtime/SRGameplaySfxFixV28.cs
+
+O que foi corrigido:
+- Substituidos os 9 usos de GetInstanceID() por GetEntityId().
+- Atualizado o campo privado de identidade de int para UnityEngine.EntityId.
+- Atualizados os metodos privados de audio para receber EntityId sem conversao para int.
+- Atualizada a prevencao de duplicacao: dicionarios tipados por EntityId, sem hashes truncados.
+- Eventos publicos OnCoinCollected, OnBallCollected, OnChestOpened e OnChestClosed mantidos.
+- Nenhuma alteracao na logica de coleta, baus, IA, som do jogo, Animator ou Input System.
+
+COMO INSTALAR (REPARO APENAS DO SCRIPT)
+1. Pare o Play Mode e feche a Unity.
+2. Crie uma COPIA DE SEGURANCA do arquivo antigo:
+   Assets/_SausageRun3D/AudioV28/Runtime/SRGameplaySfxFixV28.cs
+3. Extraia este ZIP na PASTA RAIZ do projeto Unity (onde esta Assets/).
+4. Substitua o arquivo .cs com o mesmo nome (nao apague arquivos .meta).
+5. Abra o Unity e aguarde a recompilacao.
+6. Abra Console, clique Clear e confirme que desapareceram os 9 erros CS0619.
+7. Na cena corrigir_som (ou na cena jogavel atual), entre em Play e confira:
+   a) moeda coletada reproduz o clip;
+   b) bolinha coletada reproduz o clip;
+   c) tampa abre e fecha com sons distintos;
+   d) os sons podem ser ouvidos em novas interacoes, sem duplicacao no mesmo instante.
+8. Se ainda houver ausencia de som, execute o instalador V28 (Tools > Sausage Run 3D >
+   Audio > 28 - Corrigir sons de moeda, bolinha e bau) e use DIAGNOSTICAR / VALIDAR.
+   Confirme os AudioClips no SR_AudioEventFix_V28 e os componentes monitorados.
+
+REVERSAO
+Restaure o .cs original do backup antes da instalacao.
+
+VALIDACAO
+- Comparacao linha a linha contra o script V28 original, preservando callbacks e cenas.
+- 0 chamadas GetInstanceID no script corrigido.
+- Checagem lexica de chaves/parenteses e integridade de arquivo ZIP.
+- A compilacao final requer Editor Unity 6.6; nao foi executada fora do Unity.
+
+NOTA: Este hotfix corrige apenas CS0619 / EntityId; nao faz inferencia de eventos
+sem callback nem altera outros scripts que tambem usem APIs obsoletas.

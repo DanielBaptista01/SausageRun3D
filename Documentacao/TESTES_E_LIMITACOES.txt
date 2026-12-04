@@ -1,0 +1,35 @@
+MATRIZ DE VERIFICACAO - ETAPA 54
+
+Testes de fonte, nao realizados em Unity:
+[OK] O script nao altera transform.position ou rotation da camera de olhos.
+[OK] O script nao altera componentes de fisica, scripts de movimentacao, nem WASD.
+[OK] Existe menu Sausage Run, alternativa Tools e alternativa Assets.
+[OK] O viewmodel extrai geometria do SkinnedMeshRenderer real e usa UV/normais/cores.
+[OK] O original e separado por layer, nao alterado em suas malhas/materiais.
+[OK] Shader URP usa ZTest Always/ZWrite Off/Overlay para desenhar o focinho.
+[NAO REALIZADO] Compilacao C# no Unity 6.6.6f1, teste de GPU/URP e Play Mode.
+
+Testes de aceitação exigidos na Unity:
+[ ] Olhar para frente: o focinho real aparece pequeno na parte inferior central.
+[ ] Olhar para cima: nariz continua em seu lugar, nao some nem expõe cranio.
+[ ] Olhar para baixo: focinho continua visivel e sem triângulos gigantes.
+[ ] Olhar para esquerda/direita: focinho acompanha a direcao dos olhos.
+[ ] Rotacao continua: nenhuma malha duplicada, rosto desconectado ou tremor.
+[ ] Andar, correr, saltar, agachar: WASD e movimentacao preservados.
+[ ] Aproximar-se de paredes e moveis: o focinho permanece visivel sem mostrar
+    a geometria INTERNA do Scooby. Protetor de paredes da Etapa 53 segue responsavel
+    pela protecao do AMBIENTE.
+[ ] Outra camera ou Scene View: Scooby completo, orelhas, olhos, materiais intactos.
+[ ] Baú fechado: a tela escura/camera especial deve continuar controlando a imagem;
+    talvez precise ligar SR53CameraExteriorGuard.cameraEspecialAtiva na mecanica do bau.
+[ ] Console sem erros vermelhos.
+
+LIMITES
+O recorte GEOMETRICO somente seleciona triangulos existentes; isso nao fecha
+mesh com topo aberto ou corrige UVs/normais invertidas. Se a malha do focinho
+ficar visivelmente aberta, o recorte deve ser refinado no Editor/Blender a partir
+ da origem real, em vez de tentar ocultar com clipping.
+
+Uma representacao de primeira pessoa que fica sempre na tela e uma convencao
+de videogame; a visibilidade exata do focinho de um dachshund real muda com o
+angulo do olho. Aqui prevalece o requisito de design do usuario: sempre visivel.

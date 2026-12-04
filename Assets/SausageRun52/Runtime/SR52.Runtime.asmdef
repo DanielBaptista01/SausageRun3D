@@ -1,0 +1,8 @@
+{
+  "name": "SR52.Runtime",
+  "rootNamespace": "SausageRun52",
+  "references": [],
+  "includePlatforms": [],
+  "autoReferenced": true,
+  "noEngineReferences": false
+}

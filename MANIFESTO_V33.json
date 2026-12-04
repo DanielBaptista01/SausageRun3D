@@ -1,0 +1,30 @@
+{
+  "version": "V33",
+  "purpose": "Importar gravações autênticas de cão para os eventos de potes V31/V32",
+  "included_real_recordings": false,
+  "included_synthesized_audio": false,
+  "reason": "O original real não pôde ser baixado; importação manual a partir das fontes licenciadas",
+  "authentic_dachshund_food": {
+    "title": "Soul Food 4.wav",
+    "author": "delphidebrain",
+    "url": "https://freesound.org/people/delphidebrain/sounds/234161/",
+    "license": "CC BY 4.0"
+  },
+  "dog_drinking_unverified_breed": {
+    "title": "Dog Drinking Water",
+    "author": "Ivana___",
+    "url": "https://freesound.org/people/Ivana___/sounds/832571/",
+    "license": "CC0"
+  },
+  "files": [
+    {
+      "name": "LEIA_PRIMEIRO_V33.txt",
+      "sha256": "608e6a86c08ac9ca8b7007197bb238c2943de27759577aeec69f9bbfc9e78bee"
+    },
+    {
+      "name": "Assets/_SausageRun3D/InGameV33/RealDogAudio/Editor/SR33RealDogAudioInstaller.cs",
+      "sha256": "33f93e29a6ce9d12235cd82fe10a53e37c29e68fe93fd0006c8c17d71e9aa921"
+    }
+  ],
+  "validation": "Static source analysis only; Unity 6.6 runtime not tested"
+}

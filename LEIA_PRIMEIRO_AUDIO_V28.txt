@@ -1,0 +1,86 @@
+SAUSAGE RUN 3D - AUDIO V28 | MOEDA, BOLINHA E TAMPA DO BAU
+Compatibilidade alvo: Unity 6.6 (6000.6.6f1)
+
+OBJETIVO
+Reparar os gatilhos de audio de:
+1. Coleta de moeda.
+2. Coleta da bolinha.
+3. Abertura da tampa do bau.
+4. Fechamento da tampa do bau.
+
+O QUE VEM NO PACOTE
+- 2 scripts C#: controlador runtime e instalador editor.
+- 4 clipes WAV ORIGINAIS (sintetizados exclusivamente para este pacote).
+- Sem downloads de terceiros, dependencia de internet ou UnityEngine.Input.
+- Nao altera os scripts de gameplay existentes, modelos ou animacoes.
+
+INSTALACAO
+1. Pare o Play Mode e feche a Unity.
+2. Faca backup do projeto.
+3. Extraia este ZIP na raiz do projeto Unity (a pasta que contem Assets/).
+4. Abra a Unity e espere a compilacao e importacao dos WAVs.
+5. ABRA A CENA JOGAVEL REAL (nao o menu principal nem a cena de backup).
+6. Acesse: Tools > Sausage Run 3D > Audio > 28 - Corrigir sons de moeda, bolinha e bau.
+7. Execute 1 - DIAGNOSTICAR SONS E EVENTOS.
+8. Se algum objeto nao for identificado, associe manualmente o GameObject
+   da moeda/bolinha ou o Transform que gira ao abrir a tampa.
+9. Execute 2 - BACKUP + INSTALAR AUDIO V28 NA CENA.
+10. Execute 3 - VALIDAR INSTALACAO.
+11. Entre em Play. Use os quatro botoes de teste do instalador apenas
+    para confirmar que os arquivos WAV sao audiveis.
+12. Teste os EVENTOS REAIS: coletar moeda, coletar bolinha, abrir e fechar a tampa.
+13. Na opcao 'Registrar eventos no Console', habilite logs para confirmar
+    quais transicoes foram efetivamente reconhecidas.
+
+REGRA DO MONITOR
+- Nao toca som so por estar perto.
+- Coleta e detectada por ativacao/desativacao, collider, flag de coletado,
+  ou vinculo do coletavel ao Scooby, sempre proximo do personagem.
+- Tampa usa mudanca real de um booleano reconhecido (quando disponivel)
+  ou deslocamento angular de seu pivo.
+- Cenas carregadas nao disparam som inicial indevido.
+- Cada evento pode tocar novamente apos reset/reativacao ou nova ocorrencia.
+- Eventos observados e hooks diretos recebem protecao contra duplicacao.
+
+IMPORTANTE SOBRE 'MOEDA' E 'BISCOITO'
+- Moeda e biscoito sao tratados como interacoes diferentes por padrao.
+- Se voce usa o biscoito como moeda, habilite a opcao
+  'Tambem usar som de moeda para biscoitos' no instalador.
+- Se houver moedas instanciadas APOS o Start, conecte o evento original
+  ao metodo publico de sinalizacao (abaixo) para garantir o som.
+
+LIGACAO DIRETA AO EVENTO ORIGINAL (SE O MONITOR NAO RECONHECER)
+No script que CONFIRMA a coleta, APOS a coleta ter realmente ocorrido:
+
+    var audioV28 = GameObject.Find("SR_AudioEventFix_V28");
+    if (audioV28) audioV28.SendMessage("OnCoinCollected", SendMessageOptions.DontRequireReceiver);
+
+Para a bolinha, use "OnBallCollected".
+Para a tampa quando comeca a abrir, use "OnChestOpened".
+Para a tampa quando comeca a fechar, use "OnChestClosed".
+
+Esses nomes podem tambem ser conectados a UnityEvents no Inspector.
+Essa ligacao e usada SOMENTE se o evento real nao alterar nenhum estado
+observavel (a cena enviada nao inclui o codigo-fonte dos handlers originais).
+Nao injete um hook em Update nem no evento 'aproximar do objeto'.
+
+DIAGNOSTICO DE SOM MUDO
+- Verifique se Volume geral e Efeitos (menu V26) nao estao em 0.
+- Verifique se AudioListener.volume > 0 e se nao ha AudioListener.pause.
+- Se o botao de teste faz som mas coletar nao, falta a notificacao de evento;
+  use os logs e a ligacao direta acima no callback de sucesso.
+- Se abrir faz som mas fechar nao, confirme que selecionou o PIVO DA TAMPA,
+  e nao somente o mesh 'Tampa_Madeira' filho de um pivot estatico.
+- Os 4 clipes devem estar associados a SR_AudioEventFix_V28 na Hierarchy.
+
+REVERSAO
+Pelo instalador, execute 4 - REVERTER APENAS AUDIO V28. A cena e salva
+com backup ANTES da operacao em Assets/_SausageRun3D/AudioV28/SceneBackups.
+A reversao remove apenas o controlador V28. Os WAVs permanecem no projeto.
+
+LIMITACAO E VALIDACAO HONESTA
+O pacote e testado estaticamente e os arquivos WAV sao validados em disco.
+A compilacao final e o funcionamento nos handlers originais exigem um
+Play test dentro do seu projeto Unity. O monitor cobre as transicoes observaveis,
+mas callbacks que nao alteram nenhuma flag/transform/estado visivel precisam do
+hook direto descrito acima para garantia de sincronismo exato.

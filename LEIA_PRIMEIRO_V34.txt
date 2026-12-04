@@ -1,0 +1,69 @@
+SAUSAGE RUN 3D - MENU DE OPÇÕES RESPONSIVO V34
+===============================================
+Unity 6.6 (6000.6.6f1) | Pacote APENAS de interface do menu de opções
+
+OBJETIVO
+--------
+Refazer o layout da tela de opções do jogo seguindo o acabamento do menu inicial:
+- painel central com cantos arredondados, fundo verde-petróleo e borda dourada;
+- título OPÇÕES e subtítulo centralizados, fontes claras e legíveis;
+- Volume geral, Música e Efeitos em três linhas simétricas;
+- números percentuais alinhados à direita dos respectivos controles;
+- Tela cheia alinhada com o restante do conteúdo;
+- botões CONTINUAR, REINICIAR FASE e SAIR DO JOGO em uma única coluna central,
+  todos visíveis, sem extrapolar os limites inferiores da tela;
+- largura/altura limitadas ao espaço realmente disponível, para que 1280x720,
+  1600x900 e 1920x1080 preservem proporções.
+
+PRESERVAÇÃO DO GAMEPLAY
+----------------------
+O adaptador NÃO substitui nem desativa os scripts de opções V25/V26.
+Ao abrir o menu, o adaptador encontra os 3 Unity UI Sliders, o Toggle de tela
+cheia (se houver) e os botões existentes, desenha uma interface responsiva
+por cima do menu antigo e encaminha os valores/cliques aos controles originais.
+Portanto os callbacks atuais de volumes, tela cheia, pausa e reinício são
+preservados. Não altera áudio, gameplay, cena, câmera ou IA por conta própria.
+
+A interface só é construída se forem encontrados o título "OPÇÕES", 3 Sliders,
+e os botões Unity UI CONTINUAR, REINICIAR e SAIR no MESMO Canvas original.
+Se o projeto desenhar o menu através de OnGUI em vez de controles uGUI, ou se
+os botões não estiverem acessíveis, NENHUMA alteração destrutiva é feita:
+continua o menu antigo e o adaptador informa o motivo em currentStatus.
+Para esse caso, forneça os arquivos fonte de SRInGameOptionsMenuV25.cs e
+SROptionsMenuV26.cs para uma remodelagem interna exata.
+
+INSTALAÇÃO
+----------
+1. Pare Play, feche a Unity e faça backup COMPLETO do projeto.
+2. Descompacte este ZIP na RAIZ do projeto (pasta que contém Assets,
+   Packages e ProjectSettings). Não mova pastas nem sobrescreva .meta antigos.
+3. Abra a cena JOGÁVEL real, não a cena do menu principal isolado.
+4. Menu Unity > Tools > Sausage Run 3D > Gameplay >
+   34 - Opcoes responsivas alinhadas ao menu inicial.
+5. Execute 1 - DIAGNOSTICAR MENU E CONTROLES.
+6. Execute 2 - BACKUP + INSTALAR LAYOUT V34 em Edit Mode.
+   A cena anterior será copiada para:
+   Assets/_SausageRun3D/InGameV34/Options/SceneBackups/.
+7. Entre no Play e abra OPÇÕES com ESC. Execute 3 - VALIDAR MENU EM PLAY.
+8. Teste deslizar três volumes, tela cheia, continuar, reiniciar e sair.
+   Para botões destrutivos, salve a cena antes de testar.
+9. Verifique o layout em diversas resoluções pelo menu Game > Free Aspect.
+
+REVERSÃO
+--------
+Use 4 - REVERTER ADAPTADOR, com Play parado. O instalador cria backup antes
+de retirar o adaptador. O menu original permanece intacto.
+
+COMPORTAMENTOS / LIMITAÇÕES
+--------------------------
+- Este é um proxy visual de Unity uGUI, não um modificador de scripts C# V25/V26.
+- O controlador faz leitura dos valores reais de Slider/Toggle em tempo de jogo
+  e os replica; todas as ações são encaminhadas aos mesmos controles do projeto.
+- Se Tela cheia não usar um Toggle/Button original, há um fallback nativo
+  Screen.fullScreen para o clique do cartão.
+- Para não afetar o HUD do jogo, o adaptador não desativa Canvas originais;
+  exibe a interface em Canvas superior com fundo escurecido.
+- Unity pode posicionar o Canvas original dinamicamente. O instalador oferece
+  diagnóstico em Play caso a tela nova não apareça.
+- Não houve compilação nem testes dentro do Editor Unity no ambiente desta
+  entrega. A validação local é indispensável.

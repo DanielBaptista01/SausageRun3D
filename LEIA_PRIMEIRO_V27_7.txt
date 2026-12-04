@@ -1,0 +1,87 @@
+SAUSAGE RUN 3D - CORRECAO V27.7 | ARRASTo SOMENTE ABAIXO DO TOPO Y
+Unity 6.6 (6000.6.6f1)
+
+OBJETIVO (SOLICITACAO)
+Quando os pes do Scooby estiverem na altura/acima do TOPO (Y max) de um
+movel arrastavel, NUNCA permitir agarrar esse movel, mesmo que o Scooby
+esteja apoiado sobre OUTRO objeto (nao agarravel).
+Nao oferecer a interacao a longas distancias verticais.
+
+O QUE MUDA
+1) SRGrabElevationV277.cs (NOVO)
+   - Detecta altura dos pes do Scooby via CharacterController/collider.
+   - Obtém topo Y da geometria dos colliders do movel agarravel.
+   - Se pesY >= topoY - 0.055m, interacao de arrasto invalida.
+   - Para prompt, exige distancia REAL 3D a um collider do movel.
+2) SRHUDPromptSourceV27.cs (ATUALIZADO)
+   - Campo 'grabTarget' associado ao movel correto pelo instalador.
+   - Oculta G - Agarrar / Arrastar se Scooby estiver acima do topo do alvo,
+     mesmo se o componente legado estiver configurado incorretamente.
+   - Outras interacoes (G pote, baus, biscoitos) NAO sao alteradas.
+3) SRCanvasGuiBridgeV273.cs (ATUALIZADO)
+   - Oculta a mensagem legado Agarrar/Arrastar sem movel valido proximo
+     em distancia 3D ou quando Scooby estiver mais alto que movel proximo.
+4) SRGrabSideOnlyV275.cs (ATUALIZADO)
+   - O metodo ja existente CanStartGrabCurrentScooby() agora aplica a regra Y
+     e a proximidade 3D. Se o script original ja tinha o hook V27.5,
+     ele comeca a valer automaticamente com o novo criterio.
+5) SRGrabTopBarrierV276.cs (ATUALIZADO)
+   - Continua travando movel quando Scooby fica EM CIMA dele.
+   - NOVO: tambem trava se Scooby estiver sobre OUTRA plataforma acima
+     do topo Y do movel e perto no plano XZ (raio configuravel: 2.70m).
+   - A trava desfaz mudancas em Transform/Rigidbody feitas pelo arrasto antigo.
+6) SRGrabElevationInstallerV277.cs (NOVO)
+   - Diagnostico, backup, instalacao, vinculo dos prompts, validacao Play.
+   - Integra o handler de G quando encontra uma unica chamada e quando
+     o script esta no mesmo assembly, COM CONFIRMACAO E BACKUP.
+
+INSTALACAO
+1. PARE Play e faca backup do projeto. Feche Unity.
+2. Extraia o ZIP na raiz do projeto (onde ficam Assets/ e ProjectSettings/).
+3. Substitua os 4 scripts .cs ja existentes. NAO apague nenhum arquivo .meta.
+4. Abra o Unity e a cena JOGAVEL (nao a cena do menu principal).
+5. Tools > Sausage Run 3D > Gameplay > 27.7 - Bloquear arrasto acima do topo Y.
+6. Selecione a raiz 'Scooby' se ela nao for detectada automaticamente.
+7. Clique '1 - DIAGNOSTICAR MOVEIS E PROMPTS'. Confira a lista.
+8. Clique '2 - BACKUP + INSTALAR REGRA DE ALTURA'.
+   Confirme quais alvos e prompts foram vinculados no relatorio.
+9. Entre em Play, fique sobre um objeto NAO AGARRAVEL acima de um
+   movel agarravel e clique '3 - VALIDAR ALTURA EM PLAY'.
+10. Deve mostrar: 'acima=SIM' e, para o movel proximo em XZ ate 2.70m,
+    'trava=ATIVA'. O aviso G - Agarrar deve desaparecer.
+11. Desca e aproxime-se pela lateral: deve aparecer G e arrastar normalmente.
+
+ETAPA 4 - BLOQUEAR O ESTADO INTERNO DO AGARRAR (IMPORTANTE)
+- Se o script real do agarrar ainda inicia o estado 'segurando', mesmo sem
+  mover o movel, selecione o script de G (ex.: ObjetoMordivel / ScoobyMordida)
+  no campo 'Script que executa agarrar'.
+- Marque a confirmacao e use '4 - BACKUP + BLOQUEAR INICIO REAL DE AGARRAR'.
+- Somente scripts com UMA chamada G reconhecida e assembly compativel
+  sao alterados. Se houver mais de uma, a ferramenta recusa por seguranca.
+- Se ja havia hook V27.5, NAO aplique o passo 4 novamente: o metodo
+  atualizado ja usa a regra Y automaticamente.
+- Se o script que inicia arrasto utiliza outro gatilho, metodo ou alvo,
+  e obrigatorio revisar esse handler original para proteger o estado interno.
+
+TESTES OBRIGATORIOS
+A) Scooby no chao ao lado do movel -> G aparece e arrasta.
+B) Scooby em cima de um movel arrastavel -> G some, movel nao se move.
+C) Scooby em cima de um objeto NAO agarravel, acima de movel
+   agarravel ao lado -> G some, movel nao se move.
+D) Scooby no andar de cima, longe verticalmente -> G nao aparece.
+E) Scooby desce abaixo do topo e se aproxima -> arrastar volta a funcionar.
+F) Potes, biscoitos, baus, MariaAI, audio e HUD de vida continuam normais.
+
+OBSERVACOES / LIMITES
+- O topo e o ponto Y mais alto entre os colliders nao-trigger do objeto
+  selecionado. Se o marcador abrange a sala toda, o diagnostico nao sera valido:
+  selecione a raiz EXATA do movel na Hierarchy, nao a sala/parede/chao.
+- O bloqueio de MOVIMENTO e instalado mesmo sem acesso ao script original de
+  agarrar. Mas o estado interno do handler original so pode ser garantido
+  com a etapa 4 ou integracao manual orientada pelo codigo original.
+- O raio da barreira fisica de 2.70m evita congelar objetos da sala inteira
+  quando Scooby estiver numa plataforma elevada. Se seu sistema antigo
+  permite agarrar de mais longe, ajuste esse raio no componente SRGrabTopBarrierV276
+  ou corrija o alcance do proprio handler.
+- Todos os scripts foram verificados estaticamente; compilacao e testes
+  finais dependem do Unity local com o projeto completo.

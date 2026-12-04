@@ -1,0 +1,2 @@
+Assets/SausageRun59/Runtime/SR59BarreiraVisaoExterna.cs
+CD178D54C7B17F

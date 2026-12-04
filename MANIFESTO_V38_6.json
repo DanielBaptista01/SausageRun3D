@@ -1,0 +1,12 @@
+{
+  "pacote": "V38.6",
+  "unity": "6000.6.6f1",
+  "mudancas": "checkpoint, posicao e texto CHEGADA",
+  "arquivos": {
+    "LEIA_PRIMEIRO_V38_6.txt": "621f01b46df88c628ffdde7f224c945f1b92835a6038574bcee3c553fba79d4f",
+    "CHANGELOG_V38_6.txt": "036396697adab21570a27ec6d3e91c612186dbe1302871aad46ae4cfb26d99d9",
+    "Assets/_SausageRun3D/InGameV38/BallCheckpoint/Editor/SR38CheckpointRecoveryInstallerV386.cs": "d1ed4cbdbbc65d366385db2815dd3d3861c93b6364509de42fd9b30f17452cd8",
+    "Assets/_SausageRun3D/InGameV38/BallCheckpoint/Runtime/SR38BallHUD.cs": "bbf33afc6dad7a4946dcf08561ec944821ef4542781089c901d5518f44c4ae5b",
+    "Assets/_SausageRun3D/InGameV38/BallCheckpoint/Runtime/SR38VictoryBeacon.cs": "6f7c2d61330f9f0998648fd2f572f321aabd523dbfad02ca5e9c9d97860477d3"
+  }
+}

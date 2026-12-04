@@ -1,0 +1,16 @@
+PASS  hang      29869 bytes  braces/quotes/directives inspected
+PASS  glow      9058 bytes  braces/quotes/directives inspected
+PASS  editor    11342 bytes  braces/quotes/directives inspected
+PASS 4 command labels
+PASS space command
+PASS space+Q preprompt
+PASS real hang flag
+PASS hang glow when eligible only
+PASS grab checked 3d
+PASS grab legacy guarded fallback
+PASS grab UI must be visible
+PASS restoration on disable
+PASS backups and undo
+PASS editor-only installer
+PASS no gameplay input changes
+ALL STATIC CHECKS PASSED

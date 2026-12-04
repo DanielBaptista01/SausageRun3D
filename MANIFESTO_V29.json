@@ -1,0 +1,10 @@
+{
+  "project": "Sausage Run 3D",
+  "version": "29.0",
+  "unity": "6000.6.6f1",
+  "scene_inspected": "corrigir_som.unity",
+  "components": ["DesafioBiscoitos", "BiscoitoColetavel", "BolinhaColetavel", "ScoobyPendurar", "BordaPenduravel", "SRHUDV27", "SRGameplaySfxFixV28"],
+  "changes": ["cookie counter bridge", "contextual Q hanging prompt", "cookie pickup sound", "ball pickup sound", "chest lid close sound"],
+  "preserves": ["old scenes", "original gameplay scripts", "old audio", "MariaAI", "Scooby controls", "physics"],
+  "note": "Validate event triggering in Unity Play Mode. The video does not demonstrate a completed cookie pickup."
+}

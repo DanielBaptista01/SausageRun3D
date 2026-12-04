@@ -1,0 +1,23 @@
+{
+  "nome": "Sausage Run 3D - Grip V27.6 - Barreira fisica sob os pes",
+  "unity": "6000.6.6f1",
+  "objetivo": "Bloquear agarrar/arrastar moveis estando fisicamente em cima deles",
+  "mecanismos": [
+    "colisores e altura dos pes",
+    "Rigidbody FreezeAll temporario",
+    "restauracao de Transform ao final do frame",
+    "ocultar prompt invalido",
+    "reversao da cena"
+  ],
+  "arquivos": [
+    "Assets/_SausageRun3D/InGameV27/GrabSideV276/Runtime/SRGrabTopGeometryV276.cs",
+    "Assets/_SausageRun3D/InGameV27/GrabSideV276/Runtime/SRGrabTopBarrierV276.cs",
+    "Assets/_SausageRun3D/InGameV27/GrabSideV276/Editor/SRGrabTopBarrierInstallerV276.cs",
+    "Assets/_SausageRun3D/InGameV27/GrabSideV275/Runtime/SRGrabSideOnlyV275.cs",
+    "Assets/_SausageRun3D/InGameV27/OnGUIBridgeV273/Runtime/SRCanvasGuiBridgeV273.cs",
+    "Assets/_SausageRun3D/InGameV27/Scripts/SRHUDPromptSourceV27.cs",
+    "Assets/_SausageRun3D/InGameV27/GrabSideV275/Runtime/SRDraggableSurfaceV275.cs",
+    "Assets/_SausageRun3D/InGameV27/GrabSideV276/Runtime/SRGrabTopBarrierLateV276.cs"
+  ],
+  "observacao": "A aplicacao na cena e a validacao de runtime sao feitas dentro do editor Unity."
+}

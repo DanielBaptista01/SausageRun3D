@@ -1,0 +1,12 @@
+{
+  "version": "V35",
+  "title": "Menu de Opcoes limpo, divertido e sem duplicacao",
+  "unity": "6.6",
+  "files": [
+    "Assets/_SausageRun3D/InGameV35/Options/Runtime/SRResponsiveOptionsV35.cs",
+    "Assets/_SausageRun3D/InGameV35/Options/Editor/SRResponsiveOptionsInstallerV35.cs",
+    "LEIA_PRIMEIRO_V35.txt",
+    "CHANGELOG_V35.txt",
+    "RELATORIO_VALIDACAO_V35.txt"
+  ]
+}

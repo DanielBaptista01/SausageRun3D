@@ -1,0 +1,55 @@
+SAUSAGE RUN 3D — V40: CORRIGIR O BOTÃO JOGAR DO EXECUTÁVEL
+Unity 6.6 (6000.6.6f1) | Windows x64
+
+DIAGNÓSTICO
+- Menu executável apresenta: "Cena do jogo nao encontrada. Configure-a no instalador V24."
+- Build Profiles já inclui a cena, mas o Menu V24 não está vinculado à cena correta
+  no runtime. Referências SceneAsset (UnityEditor) não podem ser usadas no .exe.
+- A cena jogável anexada foi "corrigir_cena.unity"; a última Scene List mostrava
+  "corrigir_checkpoint". ESCOLHA QUAL DELAS É A VERSÃO FINAL ATUALIZADA.
+- O anexo .unity é a cena jogável, não a cena do menu, portanto o reparo deve
+  ser aplicado à cena SR_MenuPrincipal_V24 no seu próprio projeto Unity.
+
+O QUE O PATCH FAZ
+1. Faz cópia de segurança da cena do Menu V24 ANTES de alterá-la.
+2. Adiciona um componente pequeno à cena SR_MenuPrincipal_V24.
+3. Aguarda os botões serem gerados pelo Menu V24 em runtime.
+4. Reconhece o botão JOGAR pelo nome ou pelo texto (uGUI e TMP).
+5. Habilita o JOGAR se o V24 o mantiver desativado por causa de sua ligação antiga.
+6. Substitui APENAS o OnClick do JOGAR por carregamento da fase compilada.
+   Não altera COMO JOGAR, HISTÓRIA, OPÇÕES nem SAIR.
+7. Organiza Scene List: posição 0 = menu; posição 1 = cena jogável selecionada.
+8. Preserva as demais cenas e seus estados de habilitação.
+
+COMO INSTALAR
+1. Feche o executável SausageRun3D.exe.
+2. Faça backup do projeto Unity.
+3. Extraia o ZIP na pasta RAIZ do projeto (que contém Assets).
+4. Abra a Unity 6.6 e aguarde a recompilação SEM ERROS vermelhos.
+5. Tools > Sausage Run 3D > Build > 40 - Corrigir JOGAR do executavel
+6. Campo "Cena do menu (indice 0)": selecione SR_MenuPrincipal_V24.
+7. Campo "Cena jogavel (indice 1)": selecione a cena MAIS ATUALIZADA
+   (corrigir_cena OU corrigir_checkpoint, conforme suas alterações reais).
+8. Clique em 1 - DIAGNOSTICAR para confirmar os caminhos.
+9. Clique em 2 - BACKUP + CORRIGIR JOGAR E BUILD.
+10. Em File > Build Profiles > Scene List, verifique 0 menu, 1 jogo.
+11. Teste Play na cena do menu. Clique em JOGAR e confira a transição.
+12. Pare o Play. Em Build Profiles > Windows > Build And Run, gere um NOVO .exe.
+13. Abra o executável recém-compilado e teste JOGAR novamente.
+
+ATENÇÃO
+- O .exe antigo em D:\jogos\SausageRun3D NAO muda quando você altera código.
+  É obrigatório gerar outro Build. Recomenda-se uma pasta Builds/Windows_V40 nova.
+- Caso outro menu personalizado não use UnityEngine.UI.Button, a Console emitirá
+  uma mensagem clara; será necessário adaptar a ligação ao controlador original.
+- Se não houver EventSystem ativo, os cliques de todos os botões podem falhar.
+- O texto de erro decorativo do Menu V24 pode permanecer, pois o código original
+  do Menu V24 não foi disponibilizado. Este patch conserta o evento de JOGAR sem
+  sobrescrever todo o sistema do menu e sem prometer remover esse texto.
+- Ao substituir o OnClick do JOGAR, efeitos sonoros de clique ligados àquele
+  callback original podem precisar de reconexão. Os demais botões são preservados.
+- O patch não inclui o jogo, a cena do menu ou assets: modifica o projeto EXISTENTE.
+
+VALIDAÇÃO
+- Revisão estática, integridade dos arquivos do ZIP e da lógica de seleção.
+- Não foi possível abrir o Unity Editor nem compilar o executável neste ambiente.

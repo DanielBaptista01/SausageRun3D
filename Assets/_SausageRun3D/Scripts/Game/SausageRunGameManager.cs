@@ -25,11 +25,15 @@ public class SausageRunGameManager : MonoBehaviour
     public float zMinimoDoCorredor = -8.2f;
     public float xMaximoCorredor = 5.8f;
 
+    [Header("Etapa 38: vitoria somente dentro da casinha")]
+    public bool exigirCasinhaParaVencer = false;
+    public CasinhaScoobyObjetivo casinhaScooby;
+
     [Header("Interface")]
     public bool mostrarObjetivo = true;
 
     public bool Venceu { get; private set; }
-    public bool JogadorBloqueado { get { return Venceu || capturadoAgora; } }
+    public bool JogadorBloqueado { get { return Venceu || capturadoAgora || (maria != null && maria.CapturouScooby); } }
 
     private bool capturadoAgora;
     private Vector3 posicaoInicialScooby;
@@ -51,6 +55,8 @@ public class SausageRunGameManager : MonoBehaviour
             rotacaoInicialScooby = scooby.rotation;
         }
         if (maria == null) maria = FindFirstObjectByType<MariaAI>();
+        if (exigirCasinhaParaVencer && casinhaScooby == null)
+            casinhaScooby = FindFirstObjectByType<CasinhaScoobyObjetivo>(FindObjectsInactive.Include);
         if (bolinha == null) bolinha = FindFirstObjectByType<BolinhaColetavel>();
         if (maria != null) posicaoInicialMaria = maria.transform.position;
     }
@@ -66,9 +72,8 @@ public class SausageRunGameManager : MonoBehaviour
         // A IA existente desativa AMBOS os scripts quando Scooby e capturado.
         // Durante a escalada apenas ScoobyController e desativado, evitando
         // confundir uma escalada normal com a captura pela Maria.
-        bool capturadoNesteFrame = maria != null && maria.isActiveAndEnabled &&
-            movimentoScooby != null && escaladaScooby != null &&
-            !movimentoScooby.enabled && !escaladaScooby.enabled;
+        // Etapa 39: o bau desativa AMBOS para animar a entrada. Isso NAO e captura.
+        bool capturadoNesteFrame = maria != null && maria.CapturouScooby;
 
         if (capturadoNesteFrame && !capturadoAgora && bolinha != null)
             bolinha.RestaurarBolinha();
@@ -81,7 +86,8 @@ public class SausageRunGameManager : MonoBehaviour
         bool estaNoCorredor = p.z <= zMaximoParaVitoria &&
             p.z >= zMinimoDoCorredor && Mathf.Abs(p.x) <= xMaximoCorredor;
 
-        if (estaNoCorredor) ConcluirPartida();
+        // Na Etapa 38, voltar ao corredor NAO basta. E preciso entrar na casinha.
+        if (!exigirCasinhaParaVencer && estaNoCorredor) ConcluirPartida();
     }
 
     private static bool TeclaReiniciarPressionada()
@@ -93,6 +99,26 @@ public class SausageRunGameManager : MonoBehaviour
 #else
         return false;
 #endif
+    }
+
+    /// <summary>
+    /// Entrada publica e segura para a casinha finalizar a partida.
+    /// Nao libera vitoria apenas por voltar ao corredor.
+    /// </summary>
+    public bool TentarVencerNaCasinha(CasinhaScoobyObjetivo casinha)
+    {
+        if (!exigirCasinhaParaVencer || Venceu || capturadoAgora ||
+            casinhaScooby == null || casinha != casinhaScooby ||
+            scooby == null || bolinha == null || !bolinha.Carregada)
+            return false;
+
+        DesafioBiscoitos desafio = FindFirstObjectByType<DesafioBiscoitos>(FindObjectsInactive.Include);
+        if (desafio != null && !desafio.BolinhaLiberada) return false;
+
+        if (!casinhaScooby.ScoobyEstaDentro(scooby)) return false;
+
+        ConcluirPartida();
+        return true;
     }
 
     private void ConcluirPartida()
@@ -114,11 +140,14 @@ public class SausageRunGameManager : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        Debug.Log("VITORIA! Scooby voltou ao corredor com a bolinha!");
+        Debug.Log(exigirCasinhaParaVencer
+            ? "VITORIA! Scooby levou a bolinha para dentro da casinha!"
+            : "VITORIA! Scooby voltou ao corredor com a bolinha!");
     }
 
     private void ReiniciarPartida()
     {
+        BauTesouroEsconderijo.CancelarEsconderijoPorCaptura(scooby);
         Scene cena = SceneManager.GetActiveScene();
         if (cena.buildIndex >= 0)
         {
@@ -160,9 +189,11 @@ public class SausageRunGameManager : MonoBehaviour
         if (mostrarObjetivo && !Venceu)
         {
             string objetivo = bolinha != null && bolinha.Carregada
-                ? "BOLINHA ENCONTRADA!\nVolte pela janela para o corredor."
+                ? (exigirCasinhaParaVencer
+                    ? "BOLINHA ENCONTRADA!\nVolte ao corredor e entre na CASINHA!"
+                    : "BOLINHA ENCONTRADA!\nVolte pela janela para o corredor.")
                 : "OBJETIVO\nEntre na sala e encontre a bolinha.";
-            GUI.Box(new Rect(Mathf.Max(10f, Screen.width - 310f), 12f, 298f, 64f), objetivo);
+            SRV274Relay_FA91F75E460E.Box("SRV274Relay_FA91F75E460E_0", new Rect(Mathf.Max(10f, Screen.width - 310f), 12f, 298f, 64f), objetivo);
         }
 
         if (!Venceu) return;
@@ -171,9 +202,11 @@ public class SausageRunGameManager : MonoBehaviour
         const float h = 185f;
         Rect painel = new Rect((Screen.width - w) * 0.5f,
             (Screen.height - h) * 0.5f, w, h);
-        GUI.Box(painel, "SCOOBY CONSEGUIU!");
-        GUI.Label(new Rect(painel.x + 35f, painel.y + 52f, 340f, 55f),
-            "Voce resgatou a bolinha e escapou da Maria!\nSausage Run 3D — Vitoria!");
+        SRV274Relay_FA91F75E460E.Box("SRV274Relay_FA91F75E460E_1", painel, "SCOOBY CONSEGUIU!");
+        SRV274Relay_FA91F75E460E.Label("SRV274Relay_FA91F75E460E_2", new Rect(painel.x + 35f, painel.y + 52f, 340f, 55f),
+            exigirCasinhaParaVencer
+                ? "Bolinha entregue na casinha do Scooby!\nSausage Run 3D — Vitoria!"
+                : "Voce resgatou a bolinha e escapou da Maria!\nSausage Run 3D — Vitoria!");
         if (GUI.Button(new Rect(painel.x + 110f, painel.y + 124f, 170f, 36f),
             "Jogar novamente (R)"))
         {
@@ -181,3 +214,28 @@ public class SausageRunGameManager : MonoBehaviour
         }
     }
 }
+
+// SR_V274_RELAY | backup em OnGUIBridgeV274/ScriptBackups
+internal static class SRV274Relay_FA91F75E460E
+{
+    private static UnityEngine.GameObject target;
+    private static void Send(string id, string text)
+    {
+        if (!UnityEngine.Application.isPlaying) return;
+        if (!target) target = UnityEngine.GameObject.Find("SR_OnGUI_CanvasBridge_V273");
+        if (target) target.SendMessage("ReceivePacket", new object[] { id, "visual", text ?? string.Empty, null }, UnityEngine.SendMessageOptions.DontRequireReceiver);
+    }
+    public static void Box(string id, UnityEngine.Rect rect, string text) { Send(id, text); }
+    public static void Box(string id, UnityEngine.Rect rect, string text, UnityEngine.GUIStyle style) { Send(id, text); }
+    public static void Box(string id, UnityEngine.Rect rect, UnityEngine.GUIContent content) { Send(id, content == null ? null : content.text); }
+    public static void Box(string id, UnityEngine.Rect rect, UnityEngine.GUIContent content, UnityEngine.GUIStyle style) { Send(id, content == null ? null : content.text); }
+    public static void Box(string id, UnityEngine.Rect rect, UnityEngine.Texture image) { Send(id, string.Empty); }
+    public static void Box(string id, UnityEngine.Rect rect, UnityEngine.Texture image, UnityEngine.GUIStyle style) { Send(id, string.Empty); }
+    public static void Label(string id, UnityEngine.Rect rect, string text) { Send(id, text); }
+    public static void Label(string id, UnityEngine.Rect rect, string text, UnityEngine.GUIStyle style) { Send(id, text); }
+    public static void Label(string id, UnityEngine.Rect rect, UnityEngine.GUIContent content) { Send(id, content == null ? null : content.text); }
+    public static void Label(string id, UnityEngine.Rect rect, UnityEngine.GUIContent content, UnityEngine.GUIStyle style) { Send(id, content == null ? null : content.text); }
+    public static void Label(string id, UnityEngine.Rect rect, UnityEngine.Texture image) { Send(id, string.Empty); }
+    public static void Label(string id, UnityEngine.Rect rect, UnityEngine.Texture image, UnityEngine.GUIStyle style) { Send(id, string.Empty); }
+}
+

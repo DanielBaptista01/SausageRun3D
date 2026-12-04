@@ -1,0 +1,29 @@
+DIAGNOSTICO BASEADO NOS ARQUIVOS RECEBIDOS
+
+- Etapa 55: SR55VisaoEsboco herda MaskableGraphic e cria uma silhueta 2D
+  opaca em ScreenSpaceOverlay. Nao usa os vertices do Scooby. Essa e a
+  geometria artificial da imagem atual do usuario.
+- Etapa 55: SR55OcultarCorpoApenasOlhos.forceRenderingOff impede a camera
+  do jogador de renderizar o modelo 3D completo. Por isso a imagem mostra
+  orelhas/focinho de HUD e nao as partes do modelo real.
+- Etapa 54: SR54FocinhoPersistente prende um renderizador isolado a camera,
+  gerando o efeito de 'extensao'. Desativado por Etapa 56.
+- Etapas 43/47: controlador LateUpdate de posicao e recortes de sharedMesh
+  podem interferir. Etapa 56 desativa-os se estiverem presentes.
+- Scooby original usa Scooby_Visual3D, Scooby_Mesh, osso 'head',
+  Camera Scooby_Visao_Olhos, frente +Z na Unity confirmada pelo usuario.
+
+SOLUCAO
+1. Um unico modelo anatomico 3D original (SkinnedMeshRenderer).
+2. Variante opcional do proprio Mesh (reduz nariz sem alterar topologia).
+3. Camera sobre a testa externa, ligada a uma referencia VAZIA no osso head.
+4. Rotacao visual do osso Head acompanha a rotacao EXISTENTE da camera.
+5. Guard contra colliders proximos e camera dentro da malha fechada.
+6. Sem overlays, rendering layers adicionais, quads, ou primitivos anatômicos.
+7. Menu Sausage Run com backup e preview antes de aplicar.
+
+LIMITACAO HONESTA
+O codigo nao foi validado no Unity desta cena. A camera e o rig podem exigir
+calibragem individual. Objetos sem collider e modelos abertos sao excecoes
+tecnicas que exigem correcoes de asset. O resultado exato dos esbocos sera
+avaliado nos testes do Play Mode, nao presumido.

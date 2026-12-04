@@ -1,0 +1,47 @@
+SAUSAGE RUN 3D - CORRECAO V29.6 - VERDE NO RANGE DE AGARRAR
+============================================================
+Unity 6.6 (6000.6.6f1)
+
+PROBLEMA
+- O G/Agarrar aparece dourado mesmo quando Scooby ja esta na zona de agarrar.
+- A V29.5 exigia menos de 0,045 m entre DOIS COLLIDERS e por isso falhava.
+- Se houver mais de um SRGrabPromptReadyFxV293 na cena, um pode repintar o verde com dourado.
+
+O QUE O ZIP FAZ
+1. Substitui o codigo da MESMA classe SRGrabPromptReadyFxV293 (conserva a referencia Unity/.meta).
+2. O verde passa a usar CanOffer (altura e alcance em 3D) e, nesta ordem:
+   A) bool verdadeiro CONFIRMADO no script original de agarrar, se disponivel;
+   B) distancia dos pes de Scooby ate a superficie agarravel, default 0,55 m.
+3. Nunca faz verde em cima do topo do movel nem se CanOffer negar a acao.
+4. Nao muda a distancia de ativacao do G nem o handler/tecla G.
+5. Instalador desativa FX duplicados, preserva HUD e gera backup da cena.
+6. Inclui diagnostico de alcance, alvo e fonte da decisao.
+
+INSTALACAO
+1. Pare Play; feche Unity; faca BACKUP DO PROJETO.
+2. Extraia ZIP em D:/unity_games/SausageRun3D. Substitua SRGrabPromptReadyFxV293.cs.
+   PRESERVE o .meta ja existente desse arquivo. Nunca duplique o script em outro caminho.
+3. Reabra Unity e abra a cena JOGAVEL atual.
+4. Tools > Sausage Run 3D > Gameplay > 29.6 - Corrigir brilho verde do G.
+5. 1 - DIAGNOSTICAR, 2 - BACKUP + INSTALAR V29.6.
+6. Em Play, aproxime Scooby pela LATERAL ate onde a tecla G realmente funciona;
+   use 3 - VALIDAR G EM PLAY e observe VERDE, motivo, distancia e alvo.
+
+TESTES
+- Longe: G oculto, nao verde.
+- Na faixa visual, mas alem da zona de pegar: G dourado.
+- Na zona de pegar: G verde animado.
+- Scooby em cima do movel OU acima dele em outra plataforma: sem verde.
+- Agarrando um movel distante/sem collider: sem falso positivo.
+- Nenhuma alteracao na HUD de pendurar ou mecânica de arrastar.
+
+LIMITACAO
+A disponibilidade EXATA so e conhecida quando o script original do comando G expoe
+um bool/alcance real e esta conectado em SRHUDPromptSourceV27.grabLogic.
+Sem isso, a distancia a superficie e um LIMITE CONSERVADOR CONFIGURAVEL
+(0,55 m por padrao), nao uma garantia matematica do range do gameplay.
+O instalador permite ajustar a folga sem modificar o gameplay.
+
+VALIDACAO
+Os arquivos C# foram checados estaticamente; nao foi possivel compilar ou testar
+com o Unity Editor nesta sessao.

@@ -1,0 +1,39 @@
+{
+  "name": "Maria Unity6.6 Recuperacao Visual Isolada V20",
+  "created": "2026-11-28",
+  "requires": [
+    "Maria_Modelo3D.fbx",
+    "Maria_Anim_Idle.fbx",
+    "Maria_Anim_Walk.fbx",
+    "Maria_Anim_Run.fbx",
+    "Maria_Anim_Search.fbx",
+    "Maria_Anim_Alert.fbx",
+    "Maria_Anim_Catch.fbx",
+    "Maria_Anim_CrouchEnter.fbx",
+    "Maria_Anim_CrouchHold.fbx",
+    "Maria_Anim_CrouchExit.fbx",
+    "Maria_Anim_Jump.fbx",
+    "Maria_Anim_Turn.fbx",
+    "Maria3D_Controller_V17.controller",
+    "Maria_Material_V17.mat"
+  ],
+  "bundles_source_fbx": false,
+  "scene_backup_on_changes": true,
+  "files": [
+    {
+      "path": "LEIA_PRIMEIRO_MARIA_V20.txt",
+      "sha256": "21ab169257d47f0114ec9d4ecbe6d7576b8449ddba178010e4d6cd69417e63b4",
+      "bytes": 5352
+    },
+    {
+      "path": "Assets/_SausageRun3D/Editor/MariaV20/MariaVisualRecoveryV20.cs",
+      "sha256": "c8383f48090f89fb4d30c5a2fc75da51653a28ac4d572ab477f70a15c6ce5f04",
+      "bytes": 37328
+    },
+    {
+      "path": "Assets/_SausageRun3D/Scripts/MariaV20/MariaVisualHealthV20.cs",
+      "sha256": "49291f189b37bb1532aeeb40ba4846fc8342234e27311e7dda10aeaacfb283dc",
+      "bytes": 2695
+    }
+  ]
+}

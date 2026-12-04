@@ -1,0 +1,18 @@
+{
+  "project": "Sausage Run 3D",
+  "version": "V28",
+  "unity_target": "6000.6.6f1",
+  "purpose": "Moeda, bolinha, tampa do bau abrir/fechar",
+  "files": {
+    "runtime": "Assets/_SausageRun3D/AudioV28/Runtime/SRGameplaySfxFixV28.cs",
+    "editor": "Assets/_SausageRun3D/AudioV28/Editor/SRGameplaySfxInstallerV28.cs",
+    "clips": [
+      "Assets/_SausageRun3D/AudioV28/Clips/SR28_Moeda_Coleta.wav",
+      "Assets/_SausageRun3D/AudioV28/Clips/SR28_Bolinha_Pegar.wav",
+      "Assets/_SausageRun3D/AudioV28/Clips/SR28_Bau_Abrir.wav",
+      "Assets/_SausageRun3D/AudioV28/Clips/SR28_Bau_Fechar.wav"
+    ]
+  },
+  "guarantees": ["no changes to MariaAI or Scooby input", "no changes to other audio", "no OnGUI"],
+  "runtime_validation_required": true
+}

@@ -1,0 +1,44 @@
+SAUSAGE RUN 3D — HUD DA BOLINHA V38.5 (UNITY 6.6)
+
+OBJETIVO
+- Manter o texto "Pegar a bolinha" e a tecla "E" FIXOS, tanto no
+  estado dourado quanto no estado verde.
+- Mudar apenas as cores da borda do HUD e da tecla de acordo com
+  SR38BallHUD.readyGreen.
+- Exibir no mesmo formato compacto (tecla + acao horizontal) dos prompts
+  de interacao G do jogo.
+
+ALTERACOES
+1. Retira os textos alternados "RECUPERAR A BOLINHA", "BOLINHA AO ALCANCE!",
+   "Chegue mais perto para coletar" e "Aproxime-se e colete".
+2. Retira os simbolos "•" e "OK" da tecla.
+3. Usa "E" e "Pegar a bolinha" independentemente da distancia.
+4. O verde continua condicionado a validacao da V38.2:
+   - distanciaDeColeta (ou fallback), visibilidade; e
+   - bool original de coleta, se associado no Inspector.
+5. Preserva os eventos de coleta e o checkpoint implementados pela V38.2.
+
+INSTALACAO
+1. Pare o Play e feche a Unity.
+2. Faca BACKUP do arquivo original:
+   Assets/_SausageRun3D/InGameV38/BallCheckpoint/Runtime/SR38BallHUD.cs
+3. Extraia o ZIP na RAIZ do projeto Unity (onde existe a pasta Assets).
+4. Substitua somente o .cs acima. NAO remova o .meta existente.
+5. Reabra a Unity e aguarde recompilar.
+6. Entre em Play e aproxime Scooby da bolinha:
+   - A meia distancia: cartao dourado "E | Pegar a bolinha".
+   - Quando a condicao readyGreen for satisfeita: mesmo texto, cartao verde.
+   - Ao se afastar: dourado novamente; fora da zona de preview: oculto.
+   - Depois de coletar: HUD oculto e checkpoint conforme a V38.2.
+
+IMPORTANTE — TECLA E
+Este patch e exclusivamente VISUAL. Ele mostra a tecla E conforme solicitado,
+mas NAO altera nem implementa a entrada do componente original BolinhaColetavel.
+Para garantir que E realmente colete a bolinha, confira a configuracao do
+controlador original; seu codigo-fonte nao integra este pacote. Se E nao coletar,
+e necessario corrigir a entrada no componente original antes de tratar o
+HUD como confirmacao funcional de interacao.
+
+VALIDACAO
+O arquivo foi comparado com a V38.2 corrigida e analisado estaticamente.
+Nao foi possivel compilar ou testar no Unity Editor neste ambiente.

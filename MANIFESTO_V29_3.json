@@ -1,0 +1,20 @@
+{
+  "pacote": "Sausage Run 3D - HUD V29.3",
+  "unity_alvo": "6000.6.6f1",
+  "escopo": "Somente UI de pendurar/agarrar e destaque visual contextual",
+  "substitui": [
+    "Assets/_SausageRun3D/GameFixV29/HangHUDV291/Runtime/SRHangHintV291.cs"
+  ],
+  "adiciona": [
+    "Assets/_SausageRun3D/GameFixV29/HangHUDV293/Runtime/SRGrabPromptReadyFxV293.cs",
+    "Assets/_SausageRun3D/GameFixV29/HangHUDV293/Editor/SRHangReadyInstallerV293.cs"
+  ],
+  "invariantes": [
+    "Nao altera gameplay e controles",
+    "Nao altera IA da Maria nem HUD de coracoes/biscoitos",
+    "Nao inventa alcance real se controlador original nao o fornece",
+    "Faz backup da cena antes de instalar"
+  ],
+  "validacao": "Sintaxe estrutural e verificacao de ZIP fora do Unity; Play Mode ainda nao testado",
+  "fallback_legado_G": "Requer cartao G ativo e um movel elegivel no alcance 3D; nao equivale ao callback do handler"
+}

@@ -1,0 +1,14 @@
+{
+  "version": "24.0",
+  "project": "Sausage Run 3D",
+  "unity": "6000.6.6f1",
+  "feature": "menu principal independente da cena de gameplay",
+  "created_scene": "Assets/_SausageRun3D/MenuV24/Scenes/SR_MenuPrincipal_V24.unity (criada pelo instalador no Unity)",
+  "sprites": 8,
+  "audio_wav": 7,
+  "scripts_runtime": 4,
+  "scripts_editor": 1,
+  "audio_origin": "Original, síntese/modelagem acústica; não gravação real",
+  "requires": ["UnityEngine.UI (com.unity.ugui)", "Editor script executing inside Unity"],
+  "does_not_modify": ["MariaAI", "Scooby", "existing animations", "existing scenes", "original Audio V23"]
+}

@@ -60,6 +60,48 @@ public class MariaAI : MonoBehaviour
     private bool capturado;
     private bool avisoNavMeshMostrado;
 
+    // Etapa 31: jogador escondido em um bau com tampa fechada.
+    // A Maria ainda investiga a ultima posicao e, depois, volta a patrulhar.
+    private bool scoobyEscondidoEmBau;
+    public bool ScoobyEscondidoEmBau => scoobyEscondidoEmBau;
+    // Unica fonte de verdade para respawn/colecao/game manager.
+    public bool CapturouScooby => capturado;
+
+    private bool ScoobyProtegidoNoBau()
+    {
+        return scooby != null &&
+               (scoobyEscondidoEmBau || BauTesouroEsconderijo.ScoobyProtegido(scooby));
+    }
+
+    public void DefinirScoobyEscondidoEmBau(bool escondido, Vector3 posicaoBau)
+    {
+        if (scoobyEscondidoEmBau == escondido) return;
+        scoobyEscondidoEmBau = escondido;
+        if (escondido)
+        {
+            // Se Maria ja estava perseguindo, ela nao esquece instantaneamente:
+            // investiga o ultimo esconderijo e depois volta a patrulhar.
+            if (estadoAtual == EstadoMaria.Perseguindo || estadoAtual == EstadoMaria.Investigando)
+            {
+                ultimaPosicaoConhecida = posicaoBau;
+                estadoAtual = EstadoMaria.Investigando;
+                tempoSemEnxergar = segundosAtePerderScooby;
+                if (agente != null && agente.isOnNavMesh)
+                {
+                    agente.speed = velocidadePatrulha;
+                    IrAte(ultimaPosicaoConhecida);
+                }
+            }
+        }
+        else
+        {
+            // Evita um pico falso na velocidade medida apos sair do bau.
+            if (scooby != null) ultimaPosicaoScooby = scooby.position;
+            proximaPercepcao = Time.time + 0.12f;
+        }
+    }
+
+
     // Coordenadas globais, editaveis no Inspector. A Etapa 6B cria
     // rotas em torno dos novos moveis; a NavMesh ajusta cada destino.
     [Header("Pontos da patrulha ampliada")]
@@ -155,6 +197,10 @@ public class MariaAI : MonoBehaviour
 
     private void AtualizarPercepcao(float velocidadeScooby)
     {
+        // Tampa fechada: nenhuma visao ou ruido do Scooby dentro do bau.
+        // AtualizarComportamento continua executando a investigacao/patrulha.
+        if (ScoobyProtegidoNoBau()) return;
+
         bool dentro = ScoobyDentroDaSala();
         bool enxergou = dentro && ConsegueEnxergarScooby();
 
@@ -247,7 +293,7 @@ public class MariaAI : MonoBehaviour
             new Vector2(scooby.position.x, scooby.position.z));
 
         // Captura so quando proximo, dentro da sala e sem atravesar moveis.
-        if (ScoobyDentroDaSala() && distanciaHorizontal < 0.78f &&
+        if (!ScoobyProtegidoNoBau() && ScoobyDentroDaSala() && distanciaHorizontal < 0.78f &&
             Mathf.Abs(scooby.position.y - transform.position.y) < 1f &&
             LinhaDeVisaoLivre(transform.position + Vector3.up * alturaOlhosMaria,
                              scooby.position + Vector3.up * 0.45f))
@@ -321,7 +367,11 @@ public class MariaAI : MonoBehaviour
 
     private void Capturar()
     {
+        // Se a animacao de entrada foi iniciada antes da captura, protege o jogador.
+        if (capturado || ScoobyProtegidoNoBau()) return;
         capturado = true;
+        // A animacao/camera do bau nunca pode sobreviver a captura real.
+        BauTesouroEsconderijo.CancelarEsconderijoPorCaptura(scooby);
         if (agente.isOnNavMesh) agente.ResetPath();
         if (scriptMovimento != null) scriptMovimento.enabled = false;
         if (scriptEscalada != null) scriptEscalada.enabled = false;
@@ -332,6 +382,9 @@ public class MariaAI : MonoBehaviour
 
     private void ReiniciarTentativa()
     {
+        // Obrigatorio antes do respawn: solta o controle da camera, libera
+        // movimentacao e limpa a fase do bau em qualquer tamanho/rotacao.
+        BauTesouroEsconderijo.CancelarEsconderijoPorCaptura(scooby);
         // Reinicia somente a tentativa. A bolinha ainda nao e coletavel nesta etapa.
         if (controladorScooby != null) controladorScooby.enabled = false;
         scooby.position = posicaoInicialScooby;
@@ -344,6 +397,7 @@ public class MariaAI : MonoBehaviour
         if (agente.isOnNavMesh) agente.Warp(posicaoInicialMaria);
         ultimaPosicaoScooby = scooby.position;
         tempoSemEnxergar = 0f;
+        scoobyEscondidoEmBau = false;
         proximaPercepcao = Time.time + 1f;
         capturado = false;
         IniciarPatrulha();
@@ -355,7 +409,7 @@ public class MariaAI : MonoBehaviour
     {
         if (mostrarEstadoNaTela)
         {
-            GUI.Box(new Rect(12, 12, 240, 54),
+            SRV274Relay_68EE06116804.Box("SRV274Relay_68EE06116804_0", new Rect(12, 12, 240, 54),
                 "MARIA: " + estadoAtual + "\n" +
                 (capturado ? "Capturou Scooby!" : "Evite fazer barulho!"));
         }
@@ -366,8 +420,8 @@ public class MariaAI : MonoBehaviour
             float altura = 150f;
             Rect painel = new Rect((Screen.width - largura) * 0.5f,
                 (Screen.height - altura) * 0.5f, largura, altura);
-            GUI.Box(painel, "MARIA PEGOU O SCOOBY!");
-            GUI.Label(new Rect(painel.x + 28, painel.y + 52, 310, 26),
+            SRV274Relay_68EE06116804.Box("SRV274Relay_68EE06116804_1", painel, "MARIA PEGOU O SCOOBY!");
+            SRV274Relay_68EE06116804.Label("SRV274Relay_68EE06116804_2", new Rect(painel.x + 28, painel.y + 52, 310, 26),
                 "Pressione R para tentar novamente.");
             if (GUI.Button(new Rect(painel.x + 85, painel.y + 98, 170, 32),
                     "Recomecar (R)"))
@@ -383,3 +437,28 @@ public class MariaAI : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, alcanceCorrida);
     }
 }
+
+// SR_V274_RELAY | backup em OnGUIBridgeV274/ScriptBackups
+internal static class SRV274Relay_68EE06116804
+{
+    private static UnityEngine.GameObject target;
+    private static void Send(string id, string text)
+    {
+        if (!UnityEngine.Application.isPlaying) return;
+        if (!target) target = UnityEngine.GameObject.Find("SR_OnGUI_CanvasBridge_V273");
+        if (target) target.SendMessage("ReceivePacket", new object[] { id, "visual", text ?? string.Empty, null }, UnityEngine.SendMessageOptions.DontRequireReceiver);
+    }
+    public static void Box(string id, UnityEngine.Rect rect, string text) { Send(id, text); }
+    public static void Box(string id, UnityEngine.Rect rect, string text, UnityEngine.GUIStyle style) { Send(id, text); }
+    public static void Box(string id, UnityEngine.Rect rect, UnityEngine.GUIContent content) { Send(id, content == null ? null : content.text); }
+    public static void Box(string id, UnityEngine.Rect rect, UnityEngine.GUIContent content, UnityEngine.GUIStyle style) { Send(id, content == null ? null : content.text); }
+    public static void Box(string id, UnityEngine.Rect rect, UnityEngine.Texture image) { Send(id, string.Empty); }
+    public static void Box(string id, UnityEngine.Rect rect, UnityEngine.Texture image, UnityEngine.GUIStyle style) { Send(id, string.Empty); }
+    public static void Label(string id, UnityEngine.Rect rect, string text) { Send(id, text); }
+    public static void Label(string id, UnityEngine.Rect rect, string text, UnityEngine.GUIStyle style) { Send(id, text); }
+    public static void Label(string id, UnityEngine.Rect rect, UnityEngine.GUIContent content) { Send(id, content == null ? null : content.text); }
+    public static void Label(string id, UnityEngine.Rect rect, UnityEngine.GUIContent content, UnityEngine.GUIStyle style) { Send(id, content == null ? null : content.text); }
+    public static void Label(string id, UnityEngine.Rect rect, UnityEngine.Texture image) { Send(id, string.Empty); }
+    public static void Label(string id, UnityEngine.Rect rect, UnityEngine.Texture image, UnityEngine.GUIStyle style) { Send(id, string.Empty); }
+}
+

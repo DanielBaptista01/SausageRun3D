@@ -1,0 +1,11 @@
+{
+  "versao": "V27.4",
+  "unity": "6000.6.6f1",
+  "arquivos": [
+    "Assets/_SausageRun3D/InGameV27/OnGUIBridgeV273/Runtime/SRCanvasGuiBridgeV273.cs",
+    "Assets/_SausageRun3D/InGameV27/OnGUIBridgeV274/Editor/SROnGUIVisualInstallerV274.cs",
+    "Assets/_SausageRun3D/InGameV27/Scripts/SRHUDV27.cs"
+  ],
+  "escopo": "HUD visual, sem gameplay",
+  "compilacao_na_unity": "pendente"
+}

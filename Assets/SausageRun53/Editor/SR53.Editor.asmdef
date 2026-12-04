@@ -1,0 +1,8 @@
+{
+  "name": "SR53.Editor",
+  "rootNamespace": "SausageRun53Editor",
+  "references": ["SR53.Runtime"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true,
+  "noEngineReferences": false
+}

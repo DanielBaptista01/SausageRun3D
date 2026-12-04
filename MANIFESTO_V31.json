@@ -1,0 +1,44 @@
+{
+  "name": "Sausage Run 3D — Potes V31",
+  "unity_version": "6000.6.6f1",
+  "scene_inspected": "estado_atual.unity",
+  "scene_binary_modified": false,
+  "sound_provenance": "original synthesized foley, not recorded dog",
+  "source_files": [
+    {
+      "file": "Assets/_SausageRun3D/InGameV31/Bowls/Audio/SR31_Scooby_BebendoAgua.wav",
+      "bytes": 192320,
+      "sha256": "6a39410dc3785b75a8a35bd8b1ee68fee759a030283d230557f3857d958892c9"
+    },
+    {
+      "file": "Assets/_SausageRun3D/InGameV31/Bowls/Audio/SR31_Scooby_ComendoRacao.wav",
+      "bytes": 187910,
+      "sha256": "d94e6d7266eb1f16541b3ca37b1a79b0b22b5381201353ec80117f7c4f9839f8"
+    },
+    {
+      "file": "Assets/_SausageRun3D/InGameV31/Bowls/Editor/SR31BowlsInstaller.cs",
+      "bytes": 27535,
+      "sha256": "81cfcfe49c356baf1288e22cc7fcbc548ec85428e7cd7b63f77b3a589d1fa672"
+    },
+    {
+      "file": "Assets/_SausageRun3D/InGameV31/Bowls/Runtime/SR31Bowl.cs",
+      "bytes": 4694,
+      "sha256": "55102ea0247dfdace1cc7f6f5e7981c8e71afa3dba0004668736a4b7d260f87d"
+    },
+    {
+      "file": "Assets/_SausageRun3D/InGameV31/Bowls/Runtime/SR31BowlInteraction.cs",
+      "bytes": 4565,
+      "sha256": "85879f13b63aea83cf6788799b596e450dffbc7de8a95189edaf91e2a1c366d8"
+    },
+    {
+      "file": "Assets/_SausageRun3D/InGameV31/Bowls/Runtime/SR31HealingAdapter.cs",
+      "bytes": 10941,
+      "sha256": "a09678487139972e8d64544a5144d06aadf836ae18e513deaa223df9079d1edd"
+    },
+    {
+      "file": "LEIA_PRIMEIRO_V31.txt",
+      "bytes": 5173,
+      "sha256": "05e5ec8588ee278e3619d1809c97877971f7b62498dc10528b68cc9738e0a57f"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "nome": "Sausage Run 3D - V38.2 checkpoint e quadro da missao",
+  "unity": "6000.6.6f1",
+  "arquivos": [
+    {
+      "path": "Assets/_SausageRun3D/InGameV38/BallCheckpoint/Editor/SR38CheckpointFixInstallerV382.cs",
+      "sha256": "0ebb1de6e9b4b125321dbe1d33deba2fbbfebe673d76a0ef4c9017d555e4781a",
+      "bytes": 17024
+    },
+    {
+      "path": "Assets/_SausageRun3D/InGameV38/BallCheckpoint/Runtime/SR38BallHUD.cs",
+      "sha256": "05ebd319e1b3b755192a9ef02b3bc9aac63eea9581e09e6ee57163d1036a839f",
+      "bytes": 16204
+    },
+    {
+      "path": "Assets/_SausageRun3D/InGameV38/BallCheckpoint/Runtime/SR38VictoryBeacon.cs",
+      "sha256": "046e493df16261efb668420affc698186c876e23727d65072cae6c898c393a00",
+      "bytes": 18319
+    },
+    {
+      "path": "CHANGELOG_V38_2.txt",
+      "sha256": "cc39a983b1e702f6e3c7b093e0ce5f4007610edeb782be553205562982db0629",
+      "bytes": 787
+    },
+    {
+      "path": "LEIA_PRIMEIRO_V38_2.txt",
+      "sha256": "4f77f9a5ad1b68b66802de2a09fffe68be2b15e595c160876a25fd7470cdd00e",
+      "bytes": 2821
+    },
+    {
+      "path": "VALIDACAO_V38_2.txt",
+      "sha256": "f460a74b237a058e1d927603068c1efcc9d18657f1263078340306b029424186",
+      "bytes": 701
+    }
+  ]
+}

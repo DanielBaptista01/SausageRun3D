@@ -1,0 +1,36 @@
+MARIA 3D - SAUSAGE RUN 3D - UNITY 6.6
+
+1. Feche o Play Mode antes de importar.
+2. Copie a pasta Assets deste ZIP para a raiz do projeto Unity e permita mesclar.
+3. Aguarde a importacao dos FBX (nao copie .blend para Assets).
+4. Clique Maria_Modelo3D.fbx, guia Rig: Animation Type = Generic;
+   Avatar Definition = Create From This Model; clique Apply.
+5. Para cada FBX Maria_Anim_<Nome>.fbx:
+   Rig = Generic; Avatar Definition = Copy From Other Avatar;
+   Source Avatar = Avatar gerado em Maria_Modelo3D.fbx; Apply.
+6. Na guia Animation, marque Loop Time para Idle, Walk, Run, Search, CrouchHold.
+   Os demais estados sao de entrada/saida ou reacoes; use Loop Time desmarcado.
+7. No objeto Maria da cena, use SOMENTE um Skinned Mesh Renderer e um Animator.
+   Substitua o visual antigo sem duplicar personagens ou cameras.
+8. Crie/ajuste o Animator Controller da Maria e associe cada estado ao clip
+   importado correspondente. Nao atribua o mesmo controlador ao Scooby.
+9. Apply Root Motion = OFF inicialmente, pois o controle de movimento e feito pela IA.
+10. Teste Idle, Walk, Run, Search, Alert, Catch, Crouch, Jump e Turn na cena.
+
+AVISO: Os clipes sao arquivos FBX so com armature; NAO arraste cada FBX para a cena.
+Apenas Maria_Modelo3D.fbx contem malha e materiais.
+A exportacao nao modifica a geometria nem os pesos originais.
+Conferir visualmente a face, bracos e pernas antes de substituir o prefab de producao.
+
+SELECAO DE ACTIONS:
+Idle         = Maria_Idle
+Walk         = Maria_Walk
+Run          = Maria_Run
+Search       = Maria_Search_V14_Bracos_Lineares_Naturais
+Alert        = Maria_Alert_V15_Expressivo
+Catch        = Maria_Catch
+CrouchEnter  = Maria_CrouchEnter
+CrouchHold   = Maria_CrouchHold
+CrouchExit   = Maria_CrouchExit
+Jump         = Maria_Jump
+Turn         = Maria_Turn

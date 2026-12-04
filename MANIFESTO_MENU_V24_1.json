@@ -1,0 +1,10 @@
+{
+  "name": "Sausage Run 3D Menu V24.1",
+  "target": "Unity 6.6 / Universal Render Pipeline + UGUI",
+  "mode": "patch_existing_v24_scene",
+  "scene_to_update": "Assets/_SausageRun3D/MenuV24/Scenes/SR_MenuPrincipal_V24.unity",
+  "scene_backup": "Assets/_SausageRun3D/MenuV24/Backups/SR_MenuPrincipal_V24_ANTES_V241.unity",
+  "changes": ["reworked Scooby/Maria low-poly illustration", "better text contrast", "aligned key controls", "actual game view fullscreen toggle", "story replaces credits", "readable loading screen"],
+  "does_not_modify": ["gameplay scenes", "Scooby", "Maria", "MariaAI", "colliders", "audio V23", "Build Profiles"],
+  "validation": "static checks and ZIP integrity only; Unity 6.6 runtime verification required"
+}

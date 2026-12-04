@@ -1,0 +1,12 @@
+V38.2 (corrige V38 e V38.1)
+- Checkpoint inicial totalmente invisivel, inclusive no Scene Editor apos instalar.
+- Exibicao somente quando SR38BallHUD confirma coleta de bolinha.
+- Controle de anel, brilhos, seta e placa em conjunto, sem desativar o componente raiz.
+- Corrige CHEGADA invertido substituindo TextMesh por Canvas world-space com billboard.
+- Texto CHEGADA constante; remove variacao em VOLTE AQUI / VITORIA.
+- Quadro de objetivos na parede interna direita da casinha, com texto claro.
+- Checagem de parede e piso e backup da cena antes de alterar.
+- Melhora deteccao de coleta ao ler os bools originais antes da desativacao visual
+  e validar qualquer flag verdadeira da lista.
+- Incorpora conserto CS0165 da V38.1.
+- Nao altera BolinhaColetavel nem CasinhaScoobyObjetivo.

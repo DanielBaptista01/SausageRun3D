@@ -1,0 +1,8 @@
+VALIDEZ ESTÁTICA / NÃO equivale a compilação Unity ou teste real
+OK Assets/_SausageRun3D/InGameV31/Bowls/Runtime/SR31HealingAdapter.cs — 210 linhas, delimitadores balanceados
+OK Assets/_SausageRun3D/InGameV31/Bowls/Runtime/SR31Bowl.cs — 100 linhas, delimitadores balanceados
+OK Assets/_SausageRun3D/InGameV31/Bowls/Runtime/SR31BowlInteraction.cs — 111 linhas, delimitadores balanceados
+OK Assets/_SausageRun3D/InGameV31/Bowls/Editor/SR31BowlsInstaller.cs — 529 linhas, delimitadores balanceados
+OK Assets/_SausageRun3D/InGameV31/Bowls/Audio/SR31_Scooby_BebendoAgua.wav — 2.18s, mono 44.1kHz PCM16
+OK Assets/_SausageRun3D/InGameV31/Bowls/Audio/SR31_Scooby_ComendoRacao.wav — 2.13s, mono 44.1kHz PCM16
+OK navegação G, detecção de obstrução, referência original ScoobyVida e backup presentes

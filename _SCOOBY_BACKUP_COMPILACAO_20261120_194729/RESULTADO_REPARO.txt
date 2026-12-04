@@ -1,0 +1,7 @@
+﻿PROJETO: D:\unity_games\SausageRun3D
+CORRECAO: restaurados os dois arquivos e atualizadas 2 chamada(s) GetInstanceID() para GetScoobyRuntimeKey66().
+COMPATIBILIDADE: os int sao chaves temporarias unicas durante a sessao, nao IDs persistentes.
+BACKUP: D:\unity_games\SausageRun3D\_SCOOBY_BACKUP_COMPILACAO_20261120_194729
+ARQUIVOS .meta originais preservados quando disponiveis.
+NENHUM modelo FBX, cena Unity, material ou animacao foi alterado.
+Abra a Unity, aguarde recompilar e confira se a Console ficou sem erros vermelhos.

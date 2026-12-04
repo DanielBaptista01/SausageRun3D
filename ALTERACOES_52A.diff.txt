@@ -1,0 +1,88 @@
+--- SR52CameraGuard.cs (Etapa 52)
++++ SR52CameraGuard.cs (Correcao 52A)
+@@ -53,8 +53,10 @@
+             public Mesh meshBake;
+         }
+         private readonly List<Proxy> copias = new List<Proxy>();
+-        private readonly HashSet<int> registrados = new HashSet<int>();
+-        private readonly HashSet<int> falhasRegistradas = new HashSet<int>();
++        // Identidade por referencia dos componentes: preserva unicidade de cada
++        // Renderer sem chamar a API GetInstanceID, removida no Unity 6.6.
++        private readonly HashSet<Renderer> registrados = new HashSet<Renderer>();
++        private readonly HashSet<Renderer> falhasRegistradas = new HashSet<Renderer>();
+         private readonly Collider[] contatos = new Collider[128];
+         private Scene cenaPrivada;
+         private PhysicsScene fisica;
+@@ -91,7 +93,7 @@
+             }
+             try
+             {
+-                cenaPrivada = SceneManager.CreateScene("SR52_Camera_Somente_" + GetInstanceID(),
++                cenaPrivada = SceneManager.CreateScene("SR52_Camera_Somente_" + Guid.NewGuid().ToString("N"),
+                     new CreateSceneParameters(LocalPhysicsMode.Physics3D));
+                 fisica = cenaPrivada.GetPhysicsScene();
+                 if (!fisica.IsValid()) throw new InvalidOperationException("PhysicsScene privada invalida.");
+@@ -187,9 +189,9 @@
+             {
+                 if (r == null || !r.enabled || !r.gameObject.activeInHierarchy || r == modeloScooby) continue;
+                 if (r.transform.IsChildOf(scooby) || r.gameObject.scene == cenaPrivada) continue;
+-                if (registrados.Contains(r.GetInstanceID())) continue;
++                if (registrados.Contains(r)) continue;
+                 if (Vector3.Distance(r.bounds.ClosestPoint(scooby.position), scooby.position) > raioInspecao) continue;
+-                if (copias.Count >= maximoObjetos) { if (falhasRegistradas.Add(r.GetInstanceID())) semProtecao++; continue; }
++                if (copias.Count >= maximoObjetos) { if (falhasRegistradas.Add(r)) semProtecao++; continue; }
+                 Mesh bake = new Mesh { name = "SR52_Bake_Animado" };
+                 try
+                 {
+@@ -199,18 +201,18 @@
+                     {
+                         proxy.rendererAnimado = r;
+                         proxy.meshBake = bake;
+-                        registrados.Add(r.GetInstanceID());
++                        registrados.Add(r);
+                     }
+                     else
+                     {
+                         Destroy(bake);
+-                        if (falhasRegistradas.Add(r.GetInstanceID())) semProtecao++;
++                        if (falhasRegistradas.Add(r)) semProtecao++;
+                     }
+                 }
+                 catch (Exception e)
+                 {
+                     Destroy(bake);
+-                    if (falhasRegistradas.Add(r.GetInstanceID())) semProtecao++;
++                    if (falhasRegistradas.Add(r)) semProtecao++;
+                     if (avisos++ < 8) Debug.LogWarning("[SR52] Skinned Mesh sem proxy: " + r.name + ": " + e.Message, r);
+                 }
+             }
+@@ -224,22 +226,22 @@
+                 if (visual == null || !visual.enabled || !visual.gameObject.activeInHierarchy) continue;
+                 if (visual.transform.IsChildOf(scooby) || visual.gameObject.scene == cenaPrivada) continue;
+                 if (Vector3.Distance(visual.bounds.ClosestPoint(scooby.position), scooby.position) > raioInspecao) continue;
+-                if (registrados.Contains(visual.GetInstanceID())) continue;
+-                if (copias.Count >= maximoObjetos) { if (falhasRegistradas.Add(visual.GetInstanceID())) semProtecao++; continue; }
++                if (registrados.Contains(visual)) continue;
++                if (copias.Count >= maximoObjetos) { if (falhasRegistradas.Add(visual)) semProtecao++; continue; }
+                 MeshFilter mf = visual.GetComponent<MeshFilter>();
+-                if (mf == null || mf.sharedMesh == null) { if (falhasRegistradas.Add(visual.GetInstanceID())) semProtecao++; continue; }
++                if (mf == null || mf.sharedMesh == null) { if (falhasRegistradas.Add(visual)) semProtecao++; continue; }
+                 try
+                 {
+                     // A non-readable mesh cannot be mirrored safely; it is explicitly
+                     // reported as uncovered, never silently accepted as protected.
+-                    if (!mf.sharedMesh.isReadable) { if (falhasRegistradas.Add(visual.GetInstanceID())) semProtecao++; continue; }
++                    if (!mf.sharedMesh.isReadable) { if (falhasRegistradas.Add(visual)) semProtecao++; continue; }
+                     if (Criar(visual.transform, mf.sharedMesh, false, true) != null)
+-                        registrados.Add(visual.GetInstanceID());
+-                    else if (falhasRegistradas.Add(visual.GetInstanceID())) semProtecao++;
++                        registrados.Add(visual);
++                    else if (falhasRegistradas.Add(visual)) semProtecao++;
+                 }
+                 catch (Exception e)
+                 {
+-                    if (falhasRegistradas.Add(visual.GetInstanceID())) semProtecao++;
++                    if (falhasRegistradas.Add(visual)) semProtecao++;
+                     if (avisos++ < 8) Debug.LogWarning("[SR52] Mesh sem proxy: " + visual.name + " | " + e.Message, visual);
+                 }
+             }

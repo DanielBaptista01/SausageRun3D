@@ -1,0 +1,62 @@
+CORRECAO 64A - Giro lateral do bau ampliado para 30 graus por lado.
+
+SAUSAGE RUN 3D - ETAPA 64
+Unity 6.6 / correção exclusiva: saída dos baús e limitação de olhar.
+
+PROBLEMAS OBSERVADOS NO VÍDEO DE 22/11/2026:
+- A visão de baú aberto mantém orientação mas, ao SAIR, o olhar pode permanecer
+  na posição mundial da borda do baú, simulando terceira pessoa.
+- Na saída seguinte, há vista do céu/horizonte, compatível com câmera
+  deslocada para fora do cenário; a causa exata depende do código original.
+- Olhar aberto gira em ângulos excessivos e a lente está muito à frente.
+
+ESTA ETAPA SUBSTITUI OS DOIS SCRIPTS EXISTENTES, NÃO ADICIONA OUTRO CONTROLADOR:
+Assets/SausageRun61/Runtime/SR61VisaoBauAberto.cs
+Assets/SausageRun59/Runtime/SR59BarreiraVisaoExterna.cs
+Assets/SausageRun64/Editor/SR64RestaurarPrimeiraPessoaBaus.cs (novo menu).
+
+INSTALAÇÃO
+1. Faça uma cópia completa do projeto; SAIA DO PLAY MODE.
+2. Extraia o ZIP na RAIZ do projeto Unity, mantendo Assets/... .
+3. SUBSTITUA os dois arquivos .cs existentes.
+   Não apague/mova seus .cs.meta: a Unity preserva as referências atuais.
+4. Aguarde COMPILAÇÃO SEM ERROS vermelhos.
+5. Garanta que Scooby_Visao_Olhos está posicionado corretamente nos olhos
+   do Scooby na cena ANTES da instalação (não dentro de um baú).
+6. Acesse Sausage Run > 64 - BAUS: sair em primeira pessoa e olhar lateral curto
+   (alternativo: Tools > Scooby > 64 - Restaurar primeira pessoa ao sair dos baus).
+7. Clique DETECTAR e confirme 4 baús e referência de câmera filha de Scooby.
+8. Clique BACKUP DA CENA + RESTAURAR FP AO SAIR + LIMITAR OLHAR.
+9. Faça os testes listados na Documentacao/TESTES_DE_ACEITACAO.txt.
+
+O QUE MUDA
+- Olhar com tampa aberta: rotação horizontal +/-25 graus, vertical 0.
+- Lente recua em torno de 0,06 unidade em cada baú, sem trocar seu lado.
+  Em baús pequenos, a posição fica limitada pelo tamanho local do baú.
+- Ao SAIR (inclusive pela tecla Espaço), a câmera retorna ao Transform LOCAL
+  salvo na cena, sua câmera primeira pessoa é reativada e outras câmeras antigas
+  chamadas CameraScooby / Main Camera são desativadas.
+- Por alguns quadros após a saída a SR59 não aplica recuo à raiz do Scooby.
+  A referência de lente segura da SR59 é reiniciada para impedir um recuo
+  baseado no ponto anterior, do interior do baú.
+- Nenhuma rotina desta etapa teleporta a raiz do Scooby.
+- O BauTesouroEsconderijo ORIGINAL não é substituído nem tem campos alterados.
+- Saída, física, tampa, IA Maria e controles no mundo não são reimplementados.
+
+LIMITAÇÕES / HONESTIDADE
+O arquivo-fonte atual do BauTesouroEsconderijo.cs e do controlador principal
+não foi disponibilizado nesta sessão, então não foi possível integrá-los
+nem executar o Unity Editor aqui. Foi realizada auditoria de código, revisão
+sintática estática e validação ZIP; os testes em execução estão PENDENTES.
+Se houver uma rotina desconhecida teletransportando Scooby na lógica original,
+essa causa terá de ser corrigida diretamente no código original.
+
+BACKUP
+A janela cria uma cópia .unity em Assets/SausageRun64/Backups antes de aplicar.
+Os scripts pré-Etapa 64 estão arquivados em Documentacao/Versoes_anteriores
+(com extensão .txt para não entrar na compilação). Para reverter, use backup
+da cena e restaure manualmente os scripts .cs pré-64, preservando .meta.
+
+IMPORTANTE
+NÃO execute novamente etapas 60, 61B, 62, 62R ou 63 após instalar 64,
+pois isso pode sobrescrever o controlador de baús e reintroduzir o defeito.

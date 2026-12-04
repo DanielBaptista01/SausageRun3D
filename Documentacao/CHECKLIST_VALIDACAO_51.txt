@@ -1,0 +1,32 @@
+TESTES DE ACEITACAO - ETAPA 51
+
+[ ] Editor Console: zero erros de compilacao.
+[ ] `Scooby_Visao_Olhos` continua camera Game ativa.
+[ ] WASD esquerdo, direito, frente, tras correspondem a direcao esperada.
+[ ] Olhar acima/abaixo continua funcionando como antes.
+[ ] Encostar a lente na parede do corredor: nao mostrar a sala do outro lado.
+[ ] Encostar em armarios, sofa, mesa: nao enxergar por tras da superficie.
+[ ] Testar rotacao vertical perto da parede, sem saltos de camera.
+[ ] Olhar rente ao teto e ao piso: nao revelar o outro lado.
+[ ] Chegar a objeto SEM Collider legivel: proxy detectado no Console.
+[ ] Testar bau: ao se esconder nao deve mover a camera por causa da 51.
+[ ] Testar saltos, agachamento, pendurada e movimentacao de objetos.
+[ ] Testar cameras secundarias / outras cenas.
+[ ] Verificar e corrigir as malhas ignoradas no Console.
+
+OBSERVACAO: a vista interna do MODELO DO SCOOBY nao fica automaticamente
+corrigida por esta etapa, pois a propria lente pode estar dentro da malha
+SkinnedMeshRenderer. Isso necessita revisao propria do FBX, posicao ocular
+anatomica, rig e malhas renderizadas na primeira pessoa. Nao confundir
+problemas de camera atravessando PAREDES com problemas de camera DENTRO
+DO SCOOBY. Nao repetir recortes que criam triangulos soltos.
+
+COMPORTAMENTOS QUE INVALIDAM A CORRECAO:
+- Aparecer a sala atraves de paredes com Collider/proxy comprovadamente ativo.
+- WASD ou rotacao alterados pela etapa 51.
+- O programa acrescentar geometrias visuais para o Scooby (nao deveria).
+- Proxies registrados na cena principal (deveriam estar isolados).
+- Erros de runtime / spikes de performance.
+
+Se algum teste falhar, ANOTE o nome do objeto, confirme seu Collider/MeshFilter,
+e envie screenshots do Inspector; nao force outra alteracao de coordenadas.

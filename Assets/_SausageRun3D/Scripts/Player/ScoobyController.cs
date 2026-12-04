@@ -17,13 +17,24 @@ public class ScoobyController : MonoBehaviour
     [SerializeField] private float alturaPulo = 0.6f;
     [SerializeField] private float gravidade = -18f;
 
+    // Permite pendurar sem desativar o script (a camera continua seguindo o mouse).
+    public bool MovimentoBloqueadoExternamente { get; private set; }
+
+    public void DefinirBloqueioExterno(bool bloqueado)
+    {
+        MovimentoBloqueadoExternamente = bloqueado;
+        velocidadeVertical = 0f;
+    }
+
     private CharacterController controlador;
+    private ScoobyAgachar agachamento;
     private float velocidadeVertical;
     private float anguloVertical;
 
     private void Awake()
     {
         controlador = GetComponent<CharacterController>();
+        agachamento = GetComponent<ScoobyAgachar>();
 
         if (cameraScooby == null)
             cameraScooby = GetComponentInChildren<Camera>();
@@ -100,14 +111,24 @@ public class ScoobyController : MonoBehaviour
             cameraScooby.transform.localRotation = Quaternion.Euler(anguloVertical, 0f, 0f);
         }
 
+        // Durante a pendurada, o ScoobyPendurar assume a posicao do personagem,
+        // mas esta classe mantem o controle do olhar normalmente.
+        if (MovimentoBloqueadoExternamente || controlador == null || !controlador.enabled)
+            return;
+
         Vector3 movimento = Vector3.ClampMagnitude(
             transform.right * horizontal + transform.forward * vertical, 1f);
-        float velocidadeAtual = correndo ? velocidadeCorrendo : velocidadeAndando;
+        if (agachamento == null) agachamento = GetComponent<ScoobyAgachar>();
+        bool agachado = agachamento != null && agachamento.EstaAgachado;
+        // Agachado caminha devagar mesmo que Shift esteja pressionado.
+        float velocidadeAtual = agachado
+            ? velocidadeAndando * agachamento.FatorVelocidade
+            : (correndo ? velocidadeCorrendo : velocidadeAndando);
 
         if (controlador.isGrounded && velocidadeVertical < 0f)
             velocidadeVertical = -2f;
 
-        if (pular && controlador.isGrounded)
+        if (pular && controlador.isGrounded && (!agachado || agachamento.PodePular))
             velocidadeVertical = Mathf.Sqrt(alturaPulo * -2f * gravidade);
 
         velocidadeVertical += gravidade * Time.deltaTime;

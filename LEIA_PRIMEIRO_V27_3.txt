@@ -1,0 +1,50 @@
+SAUSAGE RUN 3D | ONGUI > CANVAS V27.3 (SOMENTE VISUAL)
+Unity 6.6 / HUD V27
+
+ESCOPO EXCLUSIVO
+Este hotfix NAO cria outra HUD de vida/biscoitos, NAO altera coracoes e NAO altera
+menu ESC, volume, MariaAI, Scooby, cameras, som, comandos, fisica ou gameplay.
+Converte o desenho de caixas e rotulos GUI.Box/GUI.Label de OnGUI simples para
+cartoes visuais de Canvas com estilo verde-azulado, creme, dourado e cantos suaves.
+Nao muda a logica do metodo nem seus dados dinamicos; as chamadas visuais passam
+por um relay local. Caixas sem texto deixam de aparecer.
+
+MODO DE FUNCIONAMENTO
+- O instalador procura scripts de runtime com metodos OnGUI simples.
+- Para scripts que usam somente GUI.Box/GUI.Label, substitui essas chamadas pelo
+  relay local inserido no MESMO arquivo. Nao usa referencias de assembly para a HUD.
+- O relay manda texto dinamico para SRCanvasGuiBridgeV273, que cria os cartoes
+  com Canvas/UGUI e atualiza titulo/acao enquanto a fonte enviar mensagens.
+- Painel de status da Maria: canto superior direito (sem sobrepor os coracoes).
+- Interacoes: uma mensagem contextual no centro inferior, sem barras vazias.
+- Debug tecnico (yaw, pitch, [63 MOUSE], etc.): nao e desenhado.
+- Se a HUD V27 ja estiver mostrando um prompt, o relay nao o duplica.
+- GUI.Button, GUILayout, campos editaveis, mouse e botoes interativos de OnGUI
+  NAO sao alterados automaticamente: precisam revisao dos scripts originais.
+
+INSTALAR
+1. PARE o Play Mode e faca backup do projeto.
+2. Feche a Unity e extraia este ZIP na raiz, por exemplo D:\unity_games\SausageRun3D.
+3. Abra a Unity, aguarde compilar e abra a CENA JOGAVEL salva, nao a cena do menu.
+4. Tools > Sausage Run 3D > Gameplay > 27.3 - Converter paineis OnGUI para Canvas
+5. Clique "1 - DIAGNOSTICAR OnGUI VISUAIS".
+6. Leia o relatorio: arquivos SEGUROS serao convertidos; os demais, nao.
+7. Marque "Confirmo: gerar backup...".
+8. Clique "2 - BACKUP + INSTALAR PAINEIS CANVAS V27.3".
+9. Aguarde recompilacao, pressione Play e verifique os cartoes e as interacoes.
+10. Nao execute a ferramenta antiga 27.1 novamente depois desta migracao.
+
+REVERSAO
+Pare o Play Mode; execute "4 - REVERTER SCRIPTS V27.3 E CANVAS".
+So restaura automaticamente arquivos que nao foram editados apos a instalacao.
+Copias originais ficam em:
+Assets/_SausageRun3D/InGameV27/OnGUIBridgeV273/ScriptBackups
+Copia de cena em:
+Assets/_SausageRun3D/InGameV27/OnGUIBridgeV273/SceneBackups
+
+OBSERVACOES DE VALIDACAO
+- Validacao realizada neste ambiente: inspeccao estatica e integridade do ZIP.
+- Nao ha compilador Unity 6.6 disponivel aqui para executar a cena.
+- A conversao e deliberadamente conservadora: nao afirma remover OnGUI interativo.
+- A interface original que nao usa GUI.Box/Label (ex.: GUILayout, custom GUI.Button)
+  depende de examinar o codigo-fonte correspondente para converter os callbacks.

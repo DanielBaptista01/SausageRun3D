@@ -1,0 +1,20 @@
+CORRIGIDO: Assets\SausageRun52\Runtime\SR52CameraGuard.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\SausageRun52\Runtime\SR52CameraGuard.cs.txt
+CORRIGIDO: Assets\SausageRun53\Runtime\SR53CameraExteriorGuard.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\SausageRun53\Runtime\SR53CameraExteriorGuard.cs.txt
+CORRIGIDO: Assets\SausageRun56\Runtime\SR56ProtecaoProximidade.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\SausageRun56\Runtime\SR56ProtecaoProximidade.cs.txt
+CORRIGIDO: Assets\SausageRun59\Runtime\SR59BarreiraVisaoExterna.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\SausageRun59\Runtime\SR59BarreiraVisaoExterna.cs.txt
+CORRIGIDO: Assets\SausageRun66\Runtime\SR66AgachamentoAnimado.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\SausageRun66\Runtime\SR66AgachamentoAnimado.cs.txt
+CORRIGIDO: Assets\_SausageRun3D\InGameV25\Scripts\SRDoghouseBowlInteractV25.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\_SausageRun3D\InGameV25\Scripts\SRDoghouseBowlInteractV25.cs.txt
+CORRIGIDO: Assets\_SausageRun3D\Scripts\Game\BolinhaColetavel.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\_SausageRun3D\Scripts\Game\BolinhaColetavel.cs.txt
+CORRIGIDO: Assets\_SausageRun3D\Scripts\Game\DesafioBiscoitos.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\_SausageRun3D\Scripts\Game\DesafioBiscoitos.cs.txt
+CORRIGIDO: Assets\_SausageRun3D\Scripts\Game\PercursoJanelaMordida.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\_SausageRun3D\Scripts\Game\PercursoJanelaMordida.cs.txt
+CORRIGIDO: Assets\_SausageRun3D\Scripts\Gameplay\BauTesouroEsconderijo.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\_SausageRun3D\Scripts\Gameplay\BauTesouroEsconderijo.cs.txt
+CORRIGIDO: Assets\_SausageRun3D\Scripts\Player\Scooby44OcultacaoInterna.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\_SausageRun3D\Scripts\Player\Scooby44OcultacaoInterna.cs.txt
+CORRIGIDO: Assets\_SausageRun3D\Scripts\Player\Scooby45VisaoExterna.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\_SausageRun3D\Scripts\Player\Scooby45VisaoExterna.cs.txt
+CORRIGIDO: Assets\_SausageRun3D\Scripts\Player\Scooby51CameraAntiAtravessamento.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\_SausageRun3D\Scripts\Player\Scooby51CameraAntiAtravessamento.cs.txt
+CORRIGIDO: Assets\_SausageRun3D\Scripts\Player\ScoobyAgachar.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\_SausageRun3D\Scripts\Player\ScoobyAgachar.cs.txt
+CORRIGIDO: Assets\_SausageRun3D\Scripts\Player\ScoobyCamera43PrimeiraPessoa.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\_SausageRun3D\Scripts\Player\ScoobyCamera43PrimeiraPessoa.cs.txt
+CORRIGIDO: Assets\_SausageRun3D\Scripts\Player\ScoobyMordida.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\_SausageRun3D\Scripts\Player\ScoobyMordida.cs.txt
+CORRIGIDO: Assets\_SausageRun3D\Scripts\Player\ScoobyPendurar.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\_SausageRun3D\Scripts\Player\ScoobyPendurar.cs.txt
+CORRIGIDO: Assets\_SausageRun3D\Scripts\Player\ScoobyVida.cs | backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913\Assets\_SausageRun3D\Scripts\Player\ScoobyVida.cs.txt
+Backup: D:\unity_games\SausageRun3D\Backup_CS0400_V27_2_20261129_122913
+Nao alterou arquivos .meta, Scene ou demais rotinas da camera.

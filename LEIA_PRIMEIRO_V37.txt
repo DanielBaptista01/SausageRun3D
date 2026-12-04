@@ -1,0 +1,44 @@
+SAUSAGE RUN 3D - MENU DE OPCOES V37 (UNITY 6.6)
+=================================================
+O QUE CORRIGE
+- V36 buscava o menu original apenas quando ja estava ATIVO, produzindo atraso na PRIMEIRA abertura por ESC.
+- O V37 busca os Text/Slider/Button INATIVOS e prepara o overlay antes da primeira abertura.
+- LateUpdate e Canvas.preWillRenderCanvases garantem que os graficos originais sejam ocultos no proprio primeiro frame, inclusive apos Reiniciar Fase.
+- Quatro opcoes na MESMA GRADE: Volume geral / Musica / Efeitos / Tela cheia.
+- Nao altera os callbacks originais: audio, fullscreen, pausa, restart, sair.
+- Mantem os sliders finos, os botoes e o visual do menu inicial.
+
+REQUISITO
+O codigo SRResponsiveOptionsV36.cs da V36 deve existir ou sera fornecido por este ZIP no MESMO CAMINHO.
+Nao duplique o script ou altere seu nome/classe. PRESERVE seu .meta existente.
+
+COMO INSTALAR
+1. PARE o Play Mode, feche o Unity Editor. Salve copia do projeto inteiro.
+2. Extraia o ZIP na RAIZ do projeto D:/unity_games/SausageRun3D.
+3. Ao perguntar, substitua SRResponsiveOptionsV36.cs EXISTENTE no mesmo caminho.
+4. NUNCA remova nem substitua SRResponsiveOptionsV36.cs.meta se ja existir.
+5. Abra Unity e a CENA JOGAVEL (nao a cena de menu principal isolado).
+6. Tools > Sausage Run 3D > Gameplay > 37 - Primeira abertura + alinhamento de opcoes.
+7. Use 1 DIAGNOSTICAR, 2 BACKUP + INSTALAR V37.
+8. Entrar no Play e esperar o menu iniciar FECHADO. ANTES de apertar ESC,
+   executar 3 VALIDAR no instalador (menuFound deve ser SIM quando precriado).
+9. Pressione ESC pela PRIMEIRA VEZ: somente o novo menu aparece, sem 'Fontes detectadas'.
+10. Use Continuar, ESC de novo, Reiniciar Fase, ESC logo apos reiniciar.
+11. Confirmar alinhamento do lado esquerdo nas quatro linhas; sliders, tela cheia e botoes funcionais.
+
+DIAGNOSTICO IMPORTANTE
+- Quando o menu original da fase cria os filhos apenas DURANTE a primeira abertura,
+  a V37 tenta vinculacao no LateUpdate e novamente antes da renderizacao do Canvas.
+- Se o menu original for desenhado por IMGUI OnGUI em vez de uGUI, a V37 NAO o apaga.
+  O proprio jogo precisa retirar a chamada OnGUI do script antigo; diagnostique a origem.
+- Nao desative os scripts V25/V26 de opcoes pois controlam pausa, volume e callbacks.
+- Nao instale o V35 ou V36 antigos APOS o V37, porque reporiam o codigo incorreto.
+
+REVERTER
+O instalador salva a cena em Assets/_SausageRun3D/InGameV37/Options/SceneBackups.
+Para voltar ao comportamento anterior, restaure o arquivo C# do backup do PROJETO
+(trocar somente a cena nao recupera alteracoes no codigo). O arquivo .meta permanece.
+
+LIMITACAO
+Os scripts foram analisados estaticamente. Nao existe Unity Editor neste ambiente;
+a primeira abertura e o reinicio completo devem ser testados no projeto real.

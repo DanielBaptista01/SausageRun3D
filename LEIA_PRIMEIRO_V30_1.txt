@@ -1,0 +1,32 @@
+SAUSAGE RUN 3D | HOTFIX HUD DO BAÚ V30.1 | UNITY 6.6
+
+CORREÇÃO
+Olhar para a esquerda e para a direita DENTRO DO BAÚ é controlado pelo MOUSE.
+O HUD V30 exibia A e D incorretamente. Agora exibe 3 cartões numa linha:
+  MOUSE  | Olhar à esquerda / direita
+  F      | Abrir / fechar tampa
+  ESPAÇO | Sair do baú
+As teclas F/Espaço continuam sendo apenas rótulos visuais configuráveis.
+
+PARA QUEM JÁ INSTALOU A V30
+1. Pare o Play e feche a Unity. Faça backup do projeto.
+2. Extraia o ZIP na raiz do projeto Unity (pasta que contém Assets e ProjectSettings).
+   Aceite sobrescrever APENAS os dois scripts .cs com os MESMOS caminhos.
+   Não apague os arquivos .meta existentes.
+3. Abra a Unity; espere recompilar; entre em Play. Não precisa rodar novamente
+   o instalador V30, porque os cartões são criados em runtime a cada início do Play.
+4. Entre no baú: o HUD deve exibir MOUSE, F e ESPAÇO horizontalmente.
+5. Saia do baú: o HUD deve desaparecer como antes.
+
+PARA INSTALAÇÃO NOVA
+Use Tools > Sausage Run 3D > Gameplay > 30 - Bau HUD interno sem G.
+O instalador também foi atualizado para exibir MOUSE em vez de A/D.
+
+ESCOPO E GARANTIAS
+- Não altera câmera, entrada de mouse, teclado, física, animação ou script do baú.
+- Mantém os nomes e tipos de classes e arquivos, preservando referências da cena.
+- Preserva a lógica V30 de detectar o estado interior e ocultar o HUD G do baú.
+- Mantém antigos campos A/D escondidos na serialização somente para compatibilidade.
+- Não faz alterações automáticas na cena ao importar o ZIP.
+- Scripts verificados estruturalmente; testes de compilação e Play na Unity
+  precisam ser confirmados no seu projeto.

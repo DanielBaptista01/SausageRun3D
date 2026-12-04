@@ -1,0 +1,9 @@
+{
+  "nome": "Sausage Run 3D Audio V28.1 - Hotfix CS0619",
+  "unity": "6000.6.6f1",
+  "arquivo_corrigido": "Assets/_SausageRun3D/AudioV28/Runtime/SRGameplaySfxFixV28.cs",
+  "correcao": "Object.GetInstanceID -> Object.GetEntityId com UnityEngine.EntityId tipado",
+  "eventos_publicos_preservados": ["OnCoinCollected", "OnBallCollected", "OnChestOpened", "OnChestClosed"],
+  "arquivos_da_cena_modificados": false,
+  "wav_modificados": false
+}

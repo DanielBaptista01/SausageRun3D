@@ -1,0 +1,54 @@
+SAUSAGE RUN 3D — MENU V39 | BOTÃO TECLAS + GUIA DE MECÂNICAS
+Unity 6.6 / 6000.6.6f1
+
+OBJETIVO
+- Acrescentar o botão TECLAS imediatamente abaixo de CONTINUAR.
+- Ao clicar, mostrar a página "TECLAS & MECÂNICAS" no mesmo menu de opções.
+- Criar cartões de instruções com rolagem vertical e botão VOLTAR.
+- Ajustar a altura dos quatro botões para não ultrapassar o painel.
+- Preservar a interface V37: alinhamento, volumes, tela cheia, pausa e proteção
+  contra a duplicação do menu original durante o primeiro ESC / reinício.
+
+ARQUIVOS
+1) Assets/_SausageRun3D/InGameV36/Options/Runtime/SRResponsiveOptionsV36.cs
+   -> SUBSTITUI o script V37 com a mesma classe e o mesmo caminho.
+   -> PRESERVE o arquivo SRResponsiveOptionsV36.cs.meta que já existe.
+2) Assets/_SausageRun3D/InGameV39/Options/Editor/SRMenuTeclasInstallerV39.cs
+   -> Adiciona diagnóstico e instalação opcional quando faltar o controlador.
+
+INSTALAÇÃO
+1. Pare o Play Mode e feche a Unity.
+2. Faça backup do projeto, especialmente o script SRResponsiveOptionsV36.cs.
+3. Extraia o ZIP dentro da raiz do projeto (pasta que contém Assets).
+4. Substitua SRResponsiveOptionsV36.cs, mantendo o .meta original.
+5. Reabra a Unity. Aguarde recompilação e confira a Console.
+6. Abra a cena do jogo.
+7. Tools > Sausage Run 3D > Gameplay > 39 - Botao TECLAS e guia de mecanicas.
+8. Use 1 - DIAGNOSTICAR CENA E MENU.
+9. Caso o controlador V37/V36 já exista, NÃO é preciso reinstalar a cena.
+   Caso não exista, use 2 - BACKUP + GARANTIR MENU V39.
+10. Play > ESC > TECLAS > role até o fim > VOLTAR.
+11. Teste CONTINUAR, REINICIAR FASE, ESC e sliders de áudio.
+
+CONTEÚDO DO TUTORIAL (BASEADO NOS CONTROLES JÁ DESCRITOS NO PROJETO)
+MOVIMENTO: W/A/S/D andar; mouse olhar; espaço pular; Ctrl segurar para
+  agachar; C alternar agachamento; Shift correr (padrão, confira na cena).
+INTERAÇÕES: G agarrar/arrastar móveis, comer/beber e interagir com objetos;
+  G morder quando disponível (confira no controlador original).
+PENDURADO: ESPAÇO+Q pendurar; A/D mover; W subir; S descer/soltar;
+  ESPAÇO saltar para outra borda.
+DENTRO DO BAÚ: mouse olhar; F tampa; espaço sair.
+MENU: ESC opções/pausa.
+OBJETIVO: 5 biscoitos -> bolinha -> casinha.
+
+NOTA DE PRECISÃO
+O ZIP altera a EXIBIÇÃO DAS TECLAS, não os Input Actions nem a mecânica real.
+O código-fonte do controlador de correr e de morder não acompanha o material
+inspecionado. Por isso Shift e G (morder) são rótulos de referência editáveis
+pelo Inspector: campos sprintKeyLabel e biteKeyLabel no controlador V36.
+Confirme essas duas entradas no seu gameplay antes de publicar.
+
+VALIDAÇÃO
+- O script foi verificado sintaticamente quanto a delimitadores/estrutura.
+- Os arquivos foram verificados quanto ao conteúdo e integridade ZIP.
+- NÃO foi possível executar ou compilar no Unity Editor deste ambiente.

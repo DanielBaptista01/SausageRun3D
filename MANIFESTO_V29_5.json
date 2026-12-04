@@ -1,0 +1,30 @@
+{
+  "name": "Sausage Run 3D HUD V29.5",
+  "engine": "Unity 6.6 (6000.6.6f1)",
+  "files": [
+    {
+      "path": "LEIA_PRIMEIRO_V29_5.txt",
+      "sha256": "e9a8c74295b60661ee4b9cdea6c319e2934ed59779f75be2b2d215c7c7aee277"
+    },
+    {
+      "path": "Assets/_SausageRun3D/InGameV27/Scripts/SRHUDPromptSourceV27.cs",
+      "sha256": "068ed58ee5eae2db4c26da8be28c94d131952066cc8445e296d7a2232766534e"
+    },
+    {
+      "path": "Assets/_SausageRun3D/GameFixV29/HangHUDV293/Runtime/SRGrabPromptReadyFxV293.cs",
+      "sha256": "30d418355e401f5be9a45b3ea27c1ca7bdcb5e34386378da8733d1fbed093801"
+    },
+    {
+      "path": "Assets/_SausageRun3D/GameFixV29/HangHUDV294/Runtime/SRGrabPhysicalContactV294.cs",
+      "sha256": "a3904fae11358fa2ca9515b5d2c13ce4da489f8f4de4d6547aa414b68e598cb8"
+    },
+    {
+      "path": "Assets/_SausageRun3D/GameFixV29/HangHUDV295/Editor/SRInteractionHUDInstallerV295.cs",
+      "sha256": "9ed4e5b404fbf48d3db1f7ebb9df1bc14f5675adda78930cf47edf95ee6305be"
+    },
+    {
+      "path": "Assets/_SausageRun3D/GameFixV29/HangHUDV291/Runtime/SRHangHintV291.cs",
+      "sha256": "8c341db158b06e795e7a07ee6b01f927733d75a9fd9146cc60556c3e351e40e8"
+    }
+  ]
+}

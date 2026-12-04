@@ -1,0 +1,22 @@
+{
+  "package": "Sausage Run 3D Chest HUD V30",
+  "unity": "6000.6.6f1",
+  "source_support": [
+    "uploaded current_version.unity",
+    "uploaded MP4 2026-11-29 15-45-36"
+  ],
+  "files": [
+    {
+      "path": "Assets/_SausageRun3D/InGameV30/ChestHUD/Editor/SRChestHUDInstallerV30.cs",
+      "sha256": "19fea14a0e51fbe1a263dfab3424d409f7f8b1e6dea22e58d3b8c21ba9e22217"
+    },
+    {
+      "path": "Assets/_SausageRun3D/InGameV30/ChestHUD/Runtime/SRChestHUDV30.cs",
+      "sha256": "243e6f2d22f421cff8f587fb9617e9c322ac81c010e40b4c0ad2a7bcf8b95ce5"
+    }
+  ],
+  "warnings": [
+    "A/D e Espaço sair ainda precisam ser confirmados no controlador original",
+    "Estado exato dentro do baú depende do bool/callback do gameplay quando presente"
+  ]
+}

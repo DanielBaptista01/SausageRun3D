@@ -1,0 +1,67 @@
+SAUSAGE RUN 3D | CORRECAO CHECKPOINT V38.6 | UNITY 6.6
+====================================================
+
+CENA ANALISADA
+- corrigir_checkpoint.unity (fornecida pelo usuario)
+- O arquivo contem os nomes SR38_BallAndVictory, SR38_VictoryPoint,
+  SR38_Seta_Flutuante, SR38_Anel e SR382_ChegadaSempreLegivel.
+- A correcao preserva esses objetos, a casinha e o quadro da missao.
+
+PROBLEMAS CORRIGIDOS
+1. O checkpoint nao reaparecia de forma confiavel quando a bolinha era obtida.
+2. O script ocultava a seta ao ficar a menos de closeDistance da casinha.
+3. Os renderers podiam ficar desabilitados, mesmo apos ballAcquired=true.
+4. CHEGADA podia aparecer espelhada por rotacao contraria a frente do Canvas 3D.
+
+ALTERACOES
+- SR38VictoryBeacon.cs
+  * Visibilidade exclusiva do estado ballAcquired, SEM ocultar por proximidade.
+  * Restaura os renderers da seta/anel quando a coleta for confirmada.
+  * Orienta o Canvas CHEGADA com a rotacao da camera (nao a rotacao inversa).
+  * Detecta Camera.main ou uma camera ativa como fallback.
+- SR38BallHUD.cs
+  * Mantem E - Pegar a bolinha com o mesmo texto e cores da V38.5.
+  * Confirma coleta por evento, campos reais do coletavel/objetivo, objeto
+    desativado ou carregado, ou movimento conjunto por varios frames.
+  * Exibe a fonte de confirmacao em collectionEvidence para diagnostico.
+- SR38CheckpointRecoveryInstallerV386.cs
+  * Diagnostico, backup integral da cena, reparo de referencias e validacao Play.
+  * NAO modifica scripts de gameplay, nao altera o HUD superior e nao recria a casinha.
+
+COMO INSTALAR
+1. Pare o Play, FECHE a Unity e copie um backup do projeto.
+2. Extraia este ZIP na raiz do projeto Unity, na pasta onde esta Assets/.
+3. Substitua os dois scripts Runtime do V38:
+   Assets/_SausageRun3D/InGameV38/BallCheckpoint/Runtime/SR38BallHUD.cs
+   Assets/_SausageRun3D/InGameV38/BallCheckpoint/Runtime/SR38VictoryBeacon.cs
+   O novo script Editor e adicionado automaticamente.
+   NAO altere arquivos .meta existentes.
+4. Reabra a Unity e a cena jogavel que possui SR38_BallAndVictory.
+5. Menu Tools > Sausage Run 3D > Gameplay >
+   38.6 - Recuperar checkpoint e corrigir CHEGADA
+6. Execute 1 - DIAGNOSTICAR CENA E COLETA.
+7. Execute 2 - BACKUP + RECUPERAR CHECKPOINT V38.6.
+8. Entre em Play e teste:
+   A. 5/5 biscoitos: o checkpoint continua oculto enquanto a bolinha nao foi pega.
+   B. Pegue a bolinha usando a mecanica REAL do jogo.
+   C. A seta/anela/placa devem surgir e permanecer visiveis ate a chegada.
+   D. O texto deve ler CHEGADA de qualquer direcao, sem espelhamento.
+9. Use 3 - VALIDAR EM PLAY para ler os estados e a evidencia de coleta.
+
+AVISO DE INTEGRACAO
+O usuario enviou uma cena Unity binaria, nao o fonte original de BolinhaColetavel.
+A V38.6 usa as evidencias disponiveis sem substituir a mecanica original.
+Se o jogo registra a posse da bolinha de maneira proprietaria e nenhuma
+condicao detectada for verdadeira, ligue o evento real de coleta ao metodo
+SR38BallHUD.OnBallCollected() — o diagnostico mostra onde faltou a ligacao.
+A correcao nunca dispara a vitoria original de forma artificial.
+
+BACKUP / REVERSAO
+O instalador salva a copia ANTES_V386 da cena em:
+Assets/_SausageRun3D/InGameV38/BallCheckpoint/SceneBackups/
+Guarde tambem copias dos dois scripts Runtime originais antes de sobrescrever.
+Nao reinstale a V38.2 antiga em seguida; isso pode repor estados visuais antigos.
+
+VALIDACAO
+Verificacao estatica de estrutura, integridade do ZIP e referencias de scripts:
+OK. Compilacao e execucao em Unity 6.6 precisam ser confirmadas no seu projeto.

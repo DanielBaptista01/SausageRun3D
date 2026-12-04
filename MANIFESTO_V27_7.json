@@ -1,0 +1,14 @@
+{
+  "version": "V27.7",
+  "unity": "6000.6.6f1",
+  "goal": "No grabbing movable objects when Scooby feet Y >= furniture top Y, including while standing on other non-grabbable objects",
+  "changes": [
+    "Per-target top-Y height check",
+    "3D distance gate for grab prompts",
+    "Runtime movement barrier updates for elevated Scooby near movable objects",
+    "Existing V27.5 handler guard updated for Y and reach",
+    "Editor installer with scene/source backups and Play diagnostics"
+  ],
+  "files": 6,
+  "compile_tested_in_unity": false
+}

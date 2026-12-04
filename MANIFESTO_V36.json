@@ -1,0 +1,24 @@
+{
+  "version": "36.0",
+  "unity": "6000.6.6f1",
+  "scope": "menu de opções - eliminar duplicação após reiniciar",
+  "scene_provided": "corrigir_menu.unity (somente analisada, não modificada)",
+  "files": [
+    {
+      "path": "Assets/_SausageRun3D/InGameV36/Options/Editor/SRMenuUnicoInstallerV36.cs",
+      "sha256": "3a5d68a276fe4bdd4cabc7fff845eb306d0241a595ae786700a9087fc9907ef9"
+    },
+    {
+      "path": "Assets/_SausageRun3D/InGameV36/Options/Runtime/SRResponsiveOptionsV36.cs",
+      "sha256": "f63e3e96c7f70273bc9a58e6be9e5201a9fa61c4e066de7ead6a13eb017ae512"
+    },
+    {
+      "path": "CHANGELOG_V36.txt",
+      "sha256": "450106aa03bf14d8ab2c1300ce5980e5895bb0b38fa81258292cfe8c65e4b95c"
+    },
+    {
+      "path": "LEIA_PRIMEIRO_V36.txt",
+      "sha256": "92175154030ab6f63ec0bb3b2eae535a18b5d4ac73cdfa923e146319719b43fe"
+    }
+  ]
+}

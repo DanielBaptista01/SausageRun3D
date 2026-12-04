@@ -1,0 +1,6 @@
+VALIDAÇÃO ESTÁTICA DO PACOTE V30
+C# lexer e delimitadores; NÃO equivale à compilação/Play na Unity.
+
+OK: Assets/_SausageRun3D/InGameV30/ChestHUD/Editor/SRChestHUDInstallerV30.cs - 261 linhas, chaves/strings/comentários consistentes
+OK: Assets/_SausageRun3D/InGameV30/ChestHUD/Runtime/SRChestHUDV30.cs - 495 linhas, chaves/strings/comentários consistentes
+ZIP OK; Play na Unity não realizado.

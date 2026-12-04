@@ -1,0 +1,11 @@
+{
+  "version": "29.1",
+  "unity": "6000.6.6f1",
+  "feature": "Mostrar Espaco + Q para pendurar e painel UGUI com controles quando pendurado",
+  "visual_only": true,
+  "does_not_change": ["ScoobyPendurar", "inputs originais", "MariaAI", "audio", "fisica", "HUD V27", "Gameplay Feedback V29"],
+  "files": [
+    "Assets/_SausageRun3D/GameFixV29/HangHUDV291/Runtime/SRHangHintV291.cs",
+    "Assets/_SausageRun3D/GameFixV29/HangHUDV291/Editor/SRHangHintInstallerV291.cs"
+  ]
+}

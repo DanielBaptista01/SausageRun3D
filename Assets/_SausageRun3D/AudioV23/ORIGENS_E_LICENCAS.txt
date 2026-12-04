@@ -1,0 +1,70 @@
+SAUSAGE RUN 3D — AUDIO NATURALISTA V23
+Licencas e fontes verificadas na pagina publica, 28/11/2026.
+IMPORTANTE: O ZIP NAO contem os audios externos. O botao 0 baixa as gravacoes na Unity com internet.
+Se algum servidor bloquear o acesso, baixe manualmente do link abaixo e copie o arquivo para Biblioteca_CC0.
+NUNCA utilize os arquivos V22 sintetizados como substituicao.
+
+ORIGENS:
+• Kenney Impact Sounds — CC0-1.0
+  Pagina: https://kenney.nl/assets/impact-sounds
+  Uso: Passos de madeira, carpete, concreto; impactos para agachar/saltar/morder
+
+• Kenney RPG Audio — CC0-1.0
+  Pagina: https://kenney.nl/assets/rpg-audio
+  Uso: Foley de roupas e movimentos para pendurar quando disponivel
+
+• OpenGameArt: Dog barking mono; Brandon Morris — CC0 (ou OGA-BY alternativa)
+  Pagina: https://opengameart.org/content/dog-barking-mono
+  Uso: Latido gravado do Scooby
+
+• OpenGameArt: Random Sounds Samples; Augmentality — CC0 (ou OGA-BY alternativa)
+  Pagina: https://opengameart.org/content/random-sounds-samples
+  Uso: Latido e passos gravados
+
+• OpenGameArt: Dog Growl; bonebrah — CC0
+  Pagina: https://opengameart.org/content/dog-growl
+  Uso: Rosnado gravado de cachorro
+
+• OpenGameArt: Children voices; Yaroslav_Novikov — CC0
+  Pagina: https://opengameart.org/content/children-voices
+  Uso: Gravacao de vozes de criancas; seis trechos preparados automaticamente, revisar antes de usar
+
+• OpenGameArt: Breathing Tired; mikeask — CC0
+  Pagina: https://opengameart.org/content/breathing-tired
+  Uso: Respiracao humana para investigacao, nao representa necessariamente uma crianca
+
+• SFXMint: dog-whine-05 — CC0 (AI-generated)
+  Pagina: https://sfxmint.com/sounds/dog-whine-05
+  Uso: Som de cachorro naturalista gerado por IA; requer declaracao de AI na plataforma de distribuicao conforme as regras
+
+• SFXMint: dog-panting-05 — CC0 (AI-generated)
+  Pagina: https://sfxmint.com/sounds/dog-panting-05
+  Uso: Som de cachorro naturalista gerado por IA
+
+• SFXMint: dog-sniff-06 — CC0 (AI-generated)
+  Pagina: https://sfxmint.com/sounds/dog-sniff-06
+  Uso: Farejar de cachorro naturalista gerado por IA
+
+• OpenGameArt: Orchestra Loop; Brandon Morris — CC0 (ou OGA-BY alternativa)
+  Pagina: https://opengameart.org/content/orchestra-loop
+  Uso: Musica ambiente orquestral
+
+• OpenGameArt: Minor Piano + Strings Loop; hornpipe2 — CC0
+  Pagina: https://opengameart.org/content/minor-piano-strings-loop
+  Uso: Inspecao piano/cordas
+
+• OpenGameArt: Opening Theme [Action/Suspense]; nene — CC0
+  Pagina: https://opengameart.org/content/opening-theme-actionsuspense
+  Uso: Camada de aumento de tensao; alinhar musicalmente apos ouvir
+
+• OpenGameArt: Determined Pursuit; Emma_MA — CC0
+  Pagina: https://opengameart.org/content/determined-pursuit-epic-orchestra-loop
+  Uso: Perseguicao orquestral loopavel
+
+AVISO DE QUALIDADE:
+Arquivos de voz infantis sao extraidos automaticamente de uma gravacao CC0. Escute cada trecho antes de publicar;
+nao existe garantia de que cada trecho expresse precisamente surpresa, risada ou curiosidade.
+Alguns efeitos de cachorro da SFXMint sao gerados por IA, nao gravacoes reais.
+Os sons de morder, pular, agachar e pendurar usam foley de impactos/pisos, nao capturas fisicas desses gestos exatos.
+Use os botoes Play na janela do instalador, teste locomocao e as transicoes antes de publicar.
+O instalador NAO edita os FBX, Animator Controller, MariaAI ou controladores de movimento.

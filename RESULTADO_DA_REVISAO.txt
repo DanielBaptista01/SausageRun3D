@@ -1,0 +1,13 @@
+REVISAO ESTATICA - V26
+- Arquivos de cena enviados: versao_atual.unity (binario Unity 6.6) e image.png.
+- Identificados na cena pelo conjunto de strings serializadas:
+  SR_InGameOptions_V25, SRAudioDirectorV23 / SRMusicDirectorV23,
+  SRGameplayAudioDirectorV237, varios componentes UnityEngine.UI.Text e UI EventSystem.
+- Slider volume geral: AudioListener.volume aplicado pelo driver em runtime.
+- Slider musica: multiplicador de ganho nas AudioSources classificadas como musica.
+- Slider efeitos: multiplicador em fontes classificadas como SFX.
+- Tela cheia: Editor maximiza GameView; executavel usa Screen.SetResolution.
+- V25: desativada em instalacao para nao haver dois menus ESC concorrentes.
+- HUD: flags visuais/textos UGUI, sem desligar controladores de gameplay.
+- Backup de cena salvo pelo Editor antes de instalar.
+- Completude: scripts e estrutura de projeto verificados; compilacao real depende do Unity 6.6.

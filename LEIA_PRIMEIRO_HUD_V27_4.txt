@@ -1,0 +1,68 @@
+SAUSAGE RUN 3D - CORRECAO VISUAL HUD V27.4
+Unity 6.6 (6000.6.6f1) - pacote de atualizacao sobre HUD V27 + Bridge V27.3
+
+POR QUE OS ERROS ACONTECIAM
+1. As duas barras laranja vazias eram a BORDA externa dos cartoes AvisoInteracao e Notificacao.
+   O CanvasGroup anterior ocultava apenas o interior, nao a borda externa.
+2. O aviso escuro 'MARIA: Patrulhando / Evite fazer barulho' ainda era desenhado
+   por GUI.Box/GUI.Label de um script antigo que nao havia sido convertido.
+3. Os avisos de mecanicas diferentes de G dependem de scripts de interacao;
+   nao e correto inventar prompts so porque um objeto esta perto.
+
+O QUE O PACOTE CORRIGE
+- SRHUDV27.cs: coloca CanvasGroup no cartao EXTERNO para ocultar por completo
+  interacao/notificacao ate haver texto valido; mantem coracoes, biscoitos, objetivos.
+- SRCanvasGuiBridgeV273.cs: layout responsivo, status da Maria no canto superior direito,
+  um prompt por vez na base da tela, nao renderiza caixas vazias nem textos de debug,
+  ignora cartao repetido se a HUD V27 ja mostra a mesma interacao.
+- SROnGUIVisualInstallerV274.cs: NOVO instalador que migra chamadas GUI.Box e
+  GUI.Label do OnGUI para Canvas, inclusive em metodos que tambem contem GUI.Button,
+  mas sem alterar o GUI.Button nem os callbacks. O texto muda dinamicamente e o
+  painel desaparece quando o OnGUI de origem deixa de publicar a mensagem.
+- Se houver guarda OnGUI inserida pelo migrador antigo, so e removida quando
+  o metodo de origem nao tem GUI.Button, GUILayout ou leitura de entrada.
+
+ATENCAO A LIMITACAO IMPORTANTE
+A atualizacao automatiza GUI.Box e GUI.Label. Se o aviso original for desenhado
+por GUILayout, GUI.Window, textura customizada ou metodos de interface que executam
+acoes em resposta a cliques, sera listado no diagnostico mas NAO sera convertido
+sem revisar seu script original. Isso protege as mecanicas contra regressao.
+Portanto, nao e possivel afirmar que todos os sistemas desconhecidos estejam
+convertidos antes de compilar, inspecionar e testar na cena real.
+
+INSTALAR (SEM REINSTALAR A HUD V27)
+1. PARE Play Mode. Faca copia do projeto antes de substituir C#.
+2. Feche a Unity.
+3. Extraia este ZIP na RAIZ do projeto, por exemplo D:\unity_games\SausageRun3D.
+4. Substitua APENAS os .cs existentes. PRESERVE os .meta originais.
+5. Abra Unity e aguarde compilacao. Nao execute de novo o migrador V27.3 anterior.
+6. Abra a cena JOGAVEL e verifique que nao esta em Play Mode.
+7. Menu: Tools > Sausage Run 3D > Gameplay > 27.4 - Corrigir cards OnGUI e prompts
+8. Clique '1 - DIAGNOSTICAR OnGUI DA CENA'. O escopo padrao e apenas os scripts
+   de componentes presentes na cena. Se precisar procurar interacoes criadas em
+   runtime a partir de prefabs, use a opcao de incluir scripts fora da cena.
+9. Leia o diagnostico. Marque a confirmacao de backup e execute '2 - BACKUP + APLICAR'.
+10. Espere compilar. Em Play, confira MARIA no canto direito, as barras laranja
+    ausentes quando nao ha interacao, e os avisos de G / baus / arrastar / coletar.
+11. Confirme que NAO surgiram novos erros de Console.
+
+RECUPERACAO / REVERSAO
+O instalador cria copia da cena e de cada script convertido em:
+- Assets/_SausageRun3D/InGameV27/OnGUIBridgeV274/SceneBackups
+- Assets/_SausageRun3D/InGameV27/OnGUIBridgeV274/ScriptBackups
+O botao 4 restaura somente scripts intactos desde a conversao.
+Se quiser desfazer a atualizacao de HUD, restaure os .cs V27 anteriores do backup.
+
+TESTES IMPORTANTES
+[ ] HUD com 10 coracoes permanece intacto
+[ ] Biscoitos / objetivo continuam variando com gameplay
+[ ] Sem duas faixas laranja ao caminhar sem interacoes
+[ ] MARIA: patrulhando/procurando aparece no card direito, se convertido do OnGUI
+[ ] Prompt do baú somente quando o script original libera a acao
+[ ] Prompt de agarrar / arrastar ao se aproximar do objeto valido
+[ ] Comer / beber somente perto dos potes interativos
+[ ] Biscoitos e bolinha com prompts apenas quando realmente disponiveis
+[ ] Menu ESC, audio e comandos do Scooby seguem funcionando
+
+OBS: scripts que so usam GUILayout/GUI.Button sao LISTADOS para migracao especifica;
+eles nao podem ser substituidos com seguranca sem analisar seus callbacks.

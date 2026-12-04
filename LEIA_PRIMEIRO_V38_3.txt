@@ -1,0 +1,34 @@
+SAUSAGE RUN 3D — CORREÇÃO V38.3 | COMPILAÇÃO UNITY 6.6
+
+Correção pontual para quatro mensagens no mesmo script:
+- CS7036, linha 152: argumento obrigatório 'reason' ausente.
+- CS0165, linha 152: variável 'info' usada antes de atribuição.
+- CS7036, linha 262: argumento obrigatório 'reason' ausente.
+- CS0165, linha 263: variável 'info' usada antes de atribuição.
+
+Correção feita:
+1. Diagnóstico: WallPlacement(..., out h, out info)
+2. Instalação:  WallPlacement(..., out h, out info)
+
+'WallPlacement' atribui o texto de diagnóstico por meio de 'out reason';
+essas duas chamadas passam a receber a mensagem na variável 'info'.
+A lógica de posicionamento, os gráficos, a coleta e a vitória NÃO foram alterados.
+
+INSTALAÇÃO:
+1. Pare o Play Mode e FECHE a Unity.
+2. Faça backup do script original:
+   Assets/_SausageRun3D/InGameV38/BallCheckpoint/Editor/SR38CheckpointFixInstallerV382.cs
+3. Extraia o ZIP na RAIZ DO PROJETO (que contém a pasta Assets).
+4. Permita substituir APENAS o arquivo .cs acima.
+5. NÃO apague nem substitua o arquivo .cs.meta associado.
+6. Reabra Unity, aguarde a recompilação e confirme 0 erros.
+7. Reabra Tools > Sausage Run 3D > Gameplay >
+   38.2 - Checkpoint so apos bolinha + quadro da missao
+8. Rode 1 - DIAGNOSTICAR; em seguida, se não houver novos erros,
+   rode 2 - BACKUP + INSTALAR V38.2.
+
+LIMITAÇÕES:
+- Testes estáticos e de integridade do ZIP feitos neste ambiente.
+- Não foi possível compilar ou executar dentro do Unity Editor.
+- A cena 'corrigir_bugs.unity' não foi alterada.
+- Se surgirem novos erros após a recompilação, capture a Console completa.

@@ -1,0 +1,33 @@
+--- SRAudioV236Installer.cs (V23.6)
++++ SRAudioV236Installer.cs (V23.6.1)
+@@ -21,7 +21,7 @@
+         private AudioClip dragClip;
+         private GameObject selectedFurniture;
+         private readonly List<GameObject> candidates = new List<GameObject>();
+-        private readonly HashSet<int> chosen = new HashSet<int>();
++        private readonly HashSet<GameObject> chosen = new HashSet<GameObject>();
+         private string report = "Clique em DIAGNOSTICAR. Nao altere a cena antes de salvar.";
+         private Vector2 scroll;
+ 
+@@ -70,10 +70,9 @@
+             {
+                 if (!go) continue;
+                 shown++;
+-                int id = go.GetInstanceID();
+-                bool yes = chosen.Contains(id);
++                bool yes = chosen.Contains(go);
+                 bool now = EditorGUILayout.ToggleLeft(go.name + "   [" + HierarchyPath(go.transform) + "]", yes);
+-                if (now != yes) { if (now) chosen.Add(id); else chosen.Remove(id); }
++                if (now != yes) { if (now) chosen.Add(go); else chosen.Remove(go); }
+                 if (shown >= 35) { EditorGUILayout.LabelField("Mais objetos: escolha manualmente na Hierarchy."); break; }
+             }
+             EditorGUILayout.Space(3);
+@@ -271,7 +270,7 @@
+         {
+             var items = new List<GameObject>();
+             foreach (GameObject go in candidates)
+-                if (go && chosen.Contains(go.GetInstanceID())) items.Add(go);
++                if (go && chosen.Contains(go)) items.Add(go);
+             AddTo(items);
+         }
+         private void InstallManual()

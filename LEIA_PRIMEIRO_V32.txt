@@ -1,0 +1,75 @@
+SAUSAGE RUN 3D - POTES V32 - REPOSICIONAR / REMODELAR / HUB VERDE
+===================================================================
+Projeto: Unity 6.6 (6000.6.6f1)
+Cena analisada: corrigir_potes.unity (binaria, enviada pelo usuario).
+ATENCAO: nao e uma cena Unity editada diretamente; o ZIP contem um INSTALADOR DE EDITOR para rodar no projeto original.
+
+DIAGNOSTICO
+- Cena contem os objetos Pote_Agua, Pote_Racao, 38_CasinhaScooby_Corredor,
+  Chao_Corredor e ScoobyVida, alem dos sistemas existentes de HUD/Audio V31.
+- O instalador V31 usava um unico lado da casinha sem VALIDAR se era o lado
+  sobre o piso jogavel. Resultado: potes aparecem fora do mapa.
+- Esta versao procura pares de posicoes junto a casinha, verifica collider ou
+  renderizador de PISO, rejeita altura incorreta e objetos que interceptam o pote.
+- Se nenhum piso seguro for encontrado, NAO MOVE os potes: bloqueia e relata.
+
+VISUAL DA REFERENCIA
+- Ambos: tigela azul vivo, paredes inclinadas, abertura arredondada,
+  base/anel laranja espesso e emblema de patinha branca em alto-relevo.
+- Racao: cheia de pequenos cubos caramelos com cantos arredondados.
+- Agua: nivel cheio azul-claro com reflexos discretos.
+- Meshes e materiais sao criados em Assets/_SausageRun3D/InGameV32/Bowls/Generated.
+- Reaproveita os GameObjects originais Pote_Agua e Pote_Racao e seus componentes
+  SR31Bowl, AudioSource, WAV e ScoobyVida; desabilita somente os visuais/
+  colliders da bandeja antiga (backup da cena permite desfazer).
+
+HUB VERDE
+- A V32 acrescenta uma propriedade somente-leitura ActiveBowl ao
+  SR31BowlInteraction da V31, sem mudar sua logica de G.
+- Um novo SR32BowlHUDGlow observa a MESMA selecao e condicao CanUse utilizada
+  para o G. Se o HUD ativo exibir "G  Beber agua" ou "G  Comer racao", ele
+  fica verde-menta com pulsacao leve. Fora do range, apos mudar o prompt ou
+  ao pausar, a aparencia original e restaurada.
+- Nao altera as cores de Agarrar, Pendurar, HUD de vida ou biscoitos.
+- A deteccao de G continua com o alcance, altura, obstrucao e cooldown V31.
+
+INSTALACAO
+1. Pare o Play Mode, feche Unity, faca BACKUP DO PROJETO.
+2. Extraia o ZIP NA RAIZ do projeto, junto a Assets/ Packages/ ProjectSettings/.
+3. Se solicitar substituicao, sobrescreva APENAS
+   Assets/_SausageRun3D/InGameV31/Bowls/Runtime/SR31BowlInteraction.cs
+   (preserve o arquivo .meta existente; NAO crie uma segunda copia).
+4. Reabra Unity e abra a CENA JOGAVEL mais recente. Nao aplique na cena do menu.
+5. Tools > Sausage Run 3D > Gameplay > 32 - Remodellar potes + posicionar no piso + HUD verde
+6. Clique 1 - DIAGNOSTICAR PISO, POSICOES E INTERACAO.
+   Esperado: piso seguro para AMBOS e objetos V31 vinculados.
+7. Clique 2 - BACKUP + REMODELAR + CORRIGIR POSICAO.
+   O instalador copia a cena para InGameV32/Bowls/SceneBackups/ ANTES da edicao.
+8. Clique 4 - LOCALIZAR POTES NA SCENE. CONFIRME visualmente os dois sobre o
+   Chao_Corredor, do LADO INTERNO da casa e sem atravessar a parede.
+9. Em Play, aproxime Scooby para exibir [G] Comer racao / [G] Beber agua.
+   Quando CanUse for verdadeiro e o cartao visivel, a tecla e moldura
+   devem mudar suavemente para VERDE.
+10. Pressione G, confirme regeneracao dos coracoes e audio de comer/beber.
+    Teste ambos e repita (potes devem continuar cheios).
+11. Use 3 - VALIDAR NO PLAY para ver o estado e a razao da cor verde.
+
+SE NAO HOUVER PISO DETECTAVEL
+- O instalador NAO adivinha uma coordenada: isso poderia colocar de novo os
+  potes fora do mapa. Crie um Empty GameObject sobre Chao_Corredor
+  (centralizado onde deseja o PAR de potes), arraste ao campo
+  "Ponto manual no piso", desmarque o posicionamento automatico e aplique.
+- O Empty deve estar sobre um objeto de piso com Renderer ou Collider.
+- O instalador valida apoio de ambos os potes antes de mover qualquer um.
+
+REVERSAO
+- Restaure a cena *_ANTES_V32_*.unity em InGameV32/Bowls/SceneBackups.
+- Restaure SR31BowlInteraction.cs da V31 para desfazer o getter se quiser.
+- Apague o conteudo de InGameV32 somente apos restaurar a cena, se desejar.
+
+LIMITES DE VALIDACAO
+- O ZIP e os scripts foram validados estaticamente.
+- O instalador nao executa a Unity no ambiente desta conversa; logo, a
+  verificacao final de colisao/piso, som e HUD verde precisa ser feita no Play.
+- Se a vida original ScoobyVida nao possui API de cura reconhecida pelo V31,
+  o V32 nao altera o comportamento do sistema de vida; utilize o diagnostico V31.

@@ -1,0 +1,8 @@
+V36 - CORREÇÃO DE DUPLICAÇÃO APÓS REINICIAR A FASE
+1. Controlador único e persistente entre cenas por DontDestroyOnLoad.
+2. Associação renovada automaticamente à UI do menu quando a cena muda.
+3. Fechamento do menu original via callback de CONTINUAR após reinício.
+4. Esconder Text/Image do menu antigo em LateUpdate sem destruir seus eventos.
+5. Bloqueio de V34/V35 antigos encontrados em cena.
+6. Instalador com diagnóstico, backup, remoção visual de V34/V35 e validação.
+7. Layout V35 preservado: barras, tema e rodapé sem contador técnico.

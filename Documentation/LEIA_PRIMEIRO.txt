@@ -1,0 +1,39 @@
+SCOOBY | CORRECOES FINAIS DE VISUAL + CAMERA FPS
+Versao 1.1 para Unity 6 / URP
+
+O QUE ESTE ZIP FAZ
+- Cria materiais corrigidos para o Scooby com foco em autenticidade visual:
+  pelagem marrom-avermelhada, orelhas mais escuras, peitoral claro,
+  nariz escuro e olhos escuros.
+- Reaplica esses materiais ao Scooby_Visual3D e a objetos extras de olhos,
+  quando existirem.
+- Cria ou atualiza a camera "Scooby_Visao_Olhos" de forma mais recuada,
+  pensada para mostrar o focinho/nariz e facilitar a visao das patinhas ao
+  olhar para baixo.
+- Desativa outras cameras filhas do Scooby para evitar conflito.
+- Faz backup da cena aberta antes de alterar.
+
+COMO USAR
+1) FECHAR o Play Mode na Unity.
+2) Extraia este ZIP e copie a pasta "Assets/_SausageRun3D" para a pasta
+   Assets do seu projeto, mesclando as pastas.
+3) Aguarde a compilacao.
+4) Abra a cena do jogo.
+5) Menu:
+   Tools > Sausage Run 3D > Scooby > 40 - Corrigir visual autentico + camera FPS
+6) Confira os campos detectados automaticamente:
+   - Jogador Scooby
+   - Scooby_Visual3D
+   - Objeto extra de olhos (se existir)
+7) Clique em "APLICAR TODAS AS CORRECOES".
+8) Salve a cena com Ctrl+S.
+
+OBSERVACOES
+- O script gera materiais novos dentro de:
+  Assets/_SausageRun3D/Materials/ScoobyAuthentic
+- O backup da cena vai para:
+  Assets/_SausageRun3D/Backups
+- Caso queira ajuste fino, selecione o objeto Scooby_Visao_Olhos e altere:
+  localEyePosition / localEyeEuler no componente Scooby Eye View Settings.
+- Se a frente do personagem ficar invertida por causa da orientacao do seu rig,
+  ajuste apenas o eixo Y da rotacao local da camera.

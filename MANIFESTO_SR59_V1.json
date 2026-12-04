@@ -1,0 +1,16 @@
+{
+  "nome": "Sausage Run 3D - Diagnostico e protecao de camera SR59 V1",
+  "unity": "6000.6.6f1",
+  "instalacao": "Assets/_SausageRun3D/SR59CameraSafetyV1/",
+  "arquivos": [
+    "Assets/_SausageRun3D/SR59CameraSafetyV1/Runtime/SR59LensPreflightV1.cs",
+    "Assets/_SausageRun3D/SR59CameraSafetyV1/Editor/SR59CameraSafetyInstallerV1.cs"
+  ],
+  "backup": "SR59_Backups/ (fora de Assets)",
+  "limites": [
+    "Nao substitui o codigo-fonte original de SR59",
+    "Corrige colisao da lente identificavel por Collider e executa SR59 apos demais cameras",
+    "Nao afirma cobertura sobre malhas sem Collider ou verificacoes internas especificas de SR59",
+    "Precisa de compilacao e Play na Unity local para validacao"
+  ]
+}

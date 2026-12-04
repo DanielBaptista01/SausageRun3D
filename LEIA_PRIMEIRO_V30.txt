@@ -1,0 +1,87 @@
+SAUSAGE RUN 3D — HUD DO BAÚ V30 — UNITY 6.6 (6000.6.6f1)
+========================================================
+ESCOPO
+- Remover APENAS a dica visual "G - Interagir com o baú"; não remover
+  a mecânica real de entrar/sair, abertura de tampa ou colisor.
+- Adicionar HUD horizontal DENTRO do baú com quatro campos:
+  A: olhar à esquerda | D: olhar à direita | F: abrir/fechar tampa |
+  ESPAÇO: sair do baú.
+- Os textos das teclas são EDITÁVEIS no instalador e Inspector. No vídeo,
+  foi possível confirmar "Espaço entrar" e "F fechar" quando aberto.
+  O vídeo NÃO comprova A/D para olhar nem Espaço para sair. Confirme as
+  teclas reais em BauTesouroEsconderijo.cs antes de publicar o jogo.
+
+EVIDÊNCIAS OBTIDAS
+- Cena current_version.unity contém 4 componentes SRHUDPromptSourceV27
+  com actionLabel exato "Interagir com o baú".
+- O script de gameplay original é BauTesouroEsconderijo.
+- A versão atual também tem SR61VisaoBauAberto, que cuida da visão
+  no interior, e a cena tem o campo 'pontoInterior' no componente do baú.
+- O vídeo mostra o prompt de entrar/fechar e o antigo aviso G concorrendo.
+
+INSTALAÇÃO (cena jogável, NÃO menu SR_MenuPrincipal_V24)
+1. Pare Play e feche Unity.
+2. Faça backup de TODO o projeto.
+3. Extraia o ZIP na raiz D:/unity_games/SausageRun3D (junto de Assets
+   e ProjectSettings), sem duplicar a pasta Assets.
+4. Abra Unity 6.6 e a cena jogável atual.
+5. Menu Tools > Sausage Run 3D > Gameplay > 30 - Bau HUD interno sem G
+6. Clique 1 - DIAGNOSTICAR BAÚ + 4 PROMPTS G. Confira a cena e as
+   fontes G existentes; podem ser quatro na cena estudada.
+7. Confira ou altere as teclas de olhar e sair.
+8. Clique 2 - BACKUP + INSTALAR HUD V30.
+9. Na janela do instalador, ao entrar em Play, use 3 - VALIDAR ESTADO
+   DO BAÚ e depois verifique dentro e fora dos baús.
+10. Se não aparecer o painel, clique 4 - PREVISUALIZAR HUD POR 3s.
+    Se essa prévia aparecer, o layout está correto e a detecção de
+    "dentro" precisa ser ligada ao estado real do BauTesouroEsconderijo.
+
+COMO O ESTADO INTERIOR É DETERMINADO (ordem de prioridade)
+1. EVENTO explícito ReportEnteredChest(chest) e ReportExitedChest().
+2. Campo bool verdadeiro/falso do script BauTesouroEsconderijo com nome
+   relacionado a estar dentro/escondido (lido por reflection).
+3. Se não existir bool reconhecível, Scooby próximo do pontoInterior,
+   ou câmera realmente no pontoInterior com Scooby próximo.
+4. Sem nenhuma confirmação, painel permanece oculto. NÃO mostrar
+   o painel permanentemente por aproximação com a parte externa do baú.
+
+PARA GARANTIA EXATA DO ESTADO DO GAMEPLAY
+Se o diagnóstico não detectar corretamente a entrada e saída, o
+código-fonte BauTesouroEsconderijo.cs é necessário para conectar os
+momentos REAIS de transição:
+  var hud = FindFirstObjectByType<SausageRun3D.InGameV30.SRChestHUDV30>();
+  if (hud) hud.ReportEnteredChest(this);  // quando a entrada realmente termina
+  if (hud) hud.ReportExitedChest();       // quando a saída realmente termina
+Chamadas são informativas; não alteram o estado de gameplay.
+NÃO adicione essas chamadas no input por tentativa: use os callbacks
+corretos do script original após confirmar o resultado da animação.
+
+INSTALAÇÃO SEGURA
+- O instalador só desativa os componentes SRHUDPromptSourceV27 cujo
+  actionLabel contém "Interagir" e "baú". Ele não desativa scripts
+  BauTesouroEsconderijo, HUD de agarrar, pendurar ou qualquer outra UI.
+- O OnGUI original do baú pode ser temporariamente ocultado somente
+  quando Scooby está dentro e é restaurado ao sair. A opção é editável.
+- Todas as novas imagens têm raycastTarget=false; não capturam o mouse.
+- Não há uso de UnityEngine.Input legado ou qualquer remapeamento.
+- O instalador salva backup da cena em Assets/_SausageRun3D/InGameV30/
+  ChestHUD/SceneBackups, antes de alterar qualquer componente.
+- Botão 5 reativa as fontes G que a V30 havia desativado, remove
+  apenas o HUD V30 e mantém o backup intacto.
+
+TESTES OBRIGATÓRIOS
+- Fora do baú: nenhum G "Interagir com o baú"; outros HUDs intactos.
+- Perto do baú aberto: Espaço ainda permite entrar; F ainda fecha.
+- Dentro do baú: aparece uma única barra legível com quatro controles
+  em uma linha, sem sobrepor o contador de biscoitos.
+- Tampa fechada/aberta: controles de gameplay continuam funcionando.
+- Saiu do baú: barra some; elementos temporariamente ocultados voltam.
+- Testar os quatro baús da cena, reinício de fase e pausa/ESC.
+
+VALIDAÇÃO REALIZADA
+- Fontes de baú, tipo de script e campos serializados foram inspecionados
+  diretamente no arquivo de cena Unity e no vídeo enviado.
+- Os 2 scripts do ZIP passaram na verificação estrutural C# (sintaxe de
+  chaves/parênteses/strings/comentários) e o ZIP foi testado.
+- NÃO foi possível executar nem compilar o projeto completo na Unity
+  local; o comportamento dinâmico deve ser confirmado no Play Mode.

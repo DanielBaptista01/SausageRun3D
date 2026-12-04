@@ -1,0 +1,53 @@
+SAUSAGE RUN 3D - MENU ÚNICO V36 - UNITY 6.6 (6000.6.6f1)
+==============================================================
+
+PROBLEMA OBSERVADO
+O menu V35 é exibido corretamente antes de reiniciar; ao clicar em REINICIAR
+FASE, a interface antiga reaparece e mostra "Fontes detectadas". A cena
+corrigir_menu.unity contém referências aos menus V25, V26 e ao adaptador V35.
+
+ESTA CORREÇÃO
+* Mantém apenas a interface visual V36 quando as opções estão abertas.
+* Esconde completamente os gráficos do painel original (Text/Image/UI),
+  SEM desligar os botões/sliders que gerenciam música, efeitos, pausa etc.
+* Desativa os adaptadores V34/V35 antigos para evitar sobreposição.
+* O novo controlador usa DontDestroyOnLoad. Após reiniciar a fase, ele continua
+  vivo, reconecta os controles da nova cena e evita que o menu antigo volte.
+* Ao clicar em REINICIAR FASE, o controlador solicita o fechamento pelo botão
+  CONTINUAR ORIGINAL, que é o proprietário do estado de pausa/cursor.
+* Não modifica scripts da IA da Maria, movimentação do Scooby, áudio ou HUD.
+
+INSTALAÇÃO
+1. Feche o Play Mode. Faça cópia de segurança do projeto.
+2. Extraia este ZIP na RAIZ do seu projeto Unity (a pasta que contém Assets).
+   O ZIP não inclui ou substitui cenas e NÃO apaga os scripts V25/V26.
+3. Abra sua cena jogável mais recente (não o menu principal).
+4. Acesse Tools > Sausage Run 3D > Gameplay >
+   36 - Corrigir menu antigo apos reinicio.
+5. Execute 1 - DIAGNOSTICAR MENUS E SCENE.
+6. Execute 2 - BACKUP + REMOVER ADAPTADORES ANTIGOS + INSTALAR V36.
+   O instalador salva backup da cena e remove os componentes visuais V34/V35
+   dessa cena; mantém scripts V25/V26 com a lógica do menu.
+7. Entre em Play: ESC > REINICIAR FASE > aguarde a fase > ESC.
+8. Execute 3 - VALIDAR REINICIO EM PLAY.
+
+CRITÉRIOS DE ACEITE
+- Apenas um menu de opções visual, sem textos de opções vazando nas laterais.
+- Após REINICIAR FASE, o jogo retorna à fase, sem painel de opções aberto.
+- Ao pressionar ESC novamente, somente o menu novo aparece.
+- Nenhum texto "Fontes detectadas: ...".
+- Volume geral, Música, Efeitos e Tela cheia continuam acionando os controles
+  originais; CONTINUAR, REINICIAR FASE e SAIR DO JOGO continuam acionáveis.
+- HUD da fase não muda quando o menu está fechado.
+
+DESINSTALAÇÃO
+- Pare o Play. Restaure o backup da cena que o instalador criou.
+- Exclua SOMENTE a pasta Assets/_SausageRun3D/InGameV36/Options do projeto
+  caso queira desfazer completamente o controlador auto-inicializável.
+- Os scripts do menu antigo V25/V26 não foram excluídos.
+
+LIMITES DA VERIFICAÇÃO
+A cena enviada é binária, não uma exportação do projeto inteiro. Os fontes
+originais V25/V26 não foram fornecidos; esta correção preserva seus callbacks.
+O ZIP foi verificado por análise estática e integridade. É indispensável
+compilar e testar em Play na Unity para confirmar o ciclo real de reinício.

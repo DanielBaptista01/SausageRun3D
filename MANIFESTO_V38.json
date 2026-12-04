@@ -1,0 +1,31 @@
+{
+  "version": "38",
+  "unity": "6.6 6000.6.6f1",
+  "objective": "HUD da bolinha + checkpoint animado",
+  "files": [
+    {
+      "name": "Assets/_SausageRun3D/InGameV38/BallCheckpoint/Editor/SR38BallCheckpointInstaller.cs",
+      "sha256": "476f271caaf67bdebdffe430e46785248263bbe0a77e2981776d8f330a7ffd1a"
+    },
+    {
+      "name": "Assets/_SausageRun3D/InGameV38/BallCheckpoint/Runtime/SR38BallHUD.cs",
+      "sha256": "d59baa7c8050560f3562ab379ac5de0ce4b79844ce1e970e373e5c06a40688e1"
+    },
+    {
+      "name": "Assets/_SausageRun3D/InGameV38/BallCheckpoint/Runtime/SR38VictoryBeacon.cs",
+      "sha256": "5db03ec181bef67e5e01346ef9a17ed3e420b0306afc119ff30240ac4e4960e3"
+    },
+    {
+      "name": "CHANGELOG_V38.txt",
+      "sha256": "d66b6d85f0206c9702cd7ff8658ec4fc1697083c0afc3c062b1c7fd9f2601cda"
+    },
+    {
+      "name": "LEIA_PRIMEIRO_V38.txt",
+      "sha256": "4b32770f83585abad9befd8475f28b4dbad402d2eced5ad61d1a031d7d7b0add"
+    },
+    {
+      "name": "VALIDACAO_ESTRUTURAL_V38.txt",
+      "sha256": "c77c9ee016b4b5ff25ecc7867973e461cb9fa5be9605bf1e240d837bca55cdec"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "character": "Maria",
+  "exporter": "Maria Unity V16",
+  "unity": "6.6",
+  "rig": "Maria_Rig_Estavel_V4_1",
+  "mesh": "Maria_Mesh_Estavel_V4_1",
+  "avatar_type": "Generic",
+  "size_unit": "meters",
+  "actions": [
+    {
+      "state": "Idle",
+      "action": "Maria_Idle",
+      "start": 0,
+      "end": 48,
+      "fps": 30,
+      "loop": true,
+      "filename": "Maria_Anim_Idle.fbx"
+    },
+    {
+      "state": "Walk",
+      "action": "Maria_Walk",
+      "start": 0,
+      "end": 24,
+      "fps": 30,
+      "loop": true,
+      "filename": "Maria_Anim_Walk.fbx"
+    },
+    {
+      "state": "Run",
+      "action": "Maria_Run",
+      "start": 0,
+      "end": 16,
+      "fps": 30,
+      "loop": true,
+      "filename": "Maria_Anim_Run.fbx"
+    },
+    {
+      "state": "Search",
+      "action": "Maria_Search_V14_Bracos_Lineares_Naturais",
+      "start": 1,
+      "end": 157,
+      "fps": 30,
+      "loop": true,
+      "filename": "Maria_Anim_Search.fbx"
+    },
+    {
+      "state": "Alert",
+      "action": "Maria_Alert_V15_Expressivo",
+      "start": 1,
+      "end": 75,
+      "fps": 30,
+      "loop": false,
+      "filename": "Maria_Anim_Alert.fbx"
+    },
+    {
+      "state": "Catch",
+      "action": "Maria_Catch",
+      "start": 0,
+      "end": 22,
+      "fps": 30,
+      "loop": false,
+      "filename": "Maria_Anim_Catch.fbx"
+    },
+    {
+      "state": "CrouchEnter",
+      "action": "Maria_CrouchEnter",
+      "start": 0,
+      "end": 14,
+      "fps": 30,
+      "loop": false,
+      "filename": "Maria_Anim_CrouchEnter.fbx"
+    },
+    {
+      "state": "CrouchHold",
+      "action": "Maria_CrouchHold",
+      "start": 0,
+      "end": 48,
+      "fps": 30,
+      "loop": true,
+      "filename": "Maria_Anim_CrouchHold.fbx"
+    },
+    {
+      "state": "CrouchExit",
+      "action": "Maria_CrouchExit",
+      "start": 0,
+      "end": 14,
+      "fps": 30,
+      "loop": false,
+      "filename": "Maria_Anim_CrouchExit.fbx"
+    },
+    {
+      "state": "Jump",
+      "action": "Maria_Jump",
+      "start": 0,
+      "end": 26,
+      "fps": 30,
+      "loop": false,
+      "filename": "Maria_Anim_Jump.fbx"
+    },
+    {
+      "state": "Turn",
+      "action": "Maria_Turn",
+      "start": 0,
+      "end": 24,
+      "fps": 30,
+      "loop": false,
+      "filename": "Maria_Anim_Turn.fbx"
+    }
+  ],
+  "source_blend": "Maria_SausageRun_Diagnostico_corrigirBracos.blend",
+  "warning": "Validar retarget/clip no Unity antes de aplicar ao projeto de producao"
+}

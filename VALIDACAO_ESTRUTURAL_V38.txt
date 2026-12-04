@@ -1,0 +1,4 @@
+SR38BallCheckpointInstaller.cs: delimiters and forbidden APIs OK, 358 lines
+SR38BallHUD.cs: delimiters and forbidden APIs OK, 294 lines
+SR38VictoryBeacon.cs: delimiters and forbidden APIs OK, 270 lines
+AVISO: nao compilado no Unity; validar localmente antes de considerar pronto.
